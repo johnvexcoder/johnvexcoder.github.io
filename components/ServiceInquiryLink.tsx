@@ -9,7 +9,7 @@ export default function ServiceInquiryLink({
   service?: string;
   label?: string;
   className?: string;
-  location?: "service-hero" | "service-footer" | "service-detail";
+  location?: "service-hero" | "service-footer" | "service-detail" | "services";
 }) {
   return (
     <Link

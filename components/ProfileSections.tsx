@@ -1,9 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
-import { serviceIcon } from "@/lib/service-icons";
 import { profile, skills, tagline } from "@/lib/content";
 import Link from "next/link";
-import services from "@/content/service-routes.json";
 import Reveal from "./Reveal";
+import ServiceDirectory from "./ServiceDirectory";
+import ServiceInquiryLink from "./ServiceInquiryLink";
 import SkillIcon from "./SkillIcon";
 import ExperienceTimelineMotion from "./ExperienceTimelineMotion";
 import LearningHistory from "./LearningHistory";
@@ -126,44 +126,13 @@ export function Services() {
           complexity.
         </p>
       </Reveal>
-      <div className="services-list premium-services">
-        {services.map(({ id, name, summary: copy, route }, i) => {
-          const enquiry =
-            id === "custom-solutions"
-              ? "Maintenance or automation"
-              : "Website project";
-          const Icon = serviceIcon(id);
-          return (
-            <Reveal key={name} className="service premium-service">
-              <span className="service-number">0{i + 1}</span>
-              <Icon size={26} />
-              <Link
-                className="service-stretched-link service-card-primary"
-                href={route}
-              >
-                <h3>{name}</h3>
-                <span className="service-learn-more text-link">
-                  Learn More <ArrowUpRight size={15} aria-hidden="true" />
-                </span>
-              </Link>
-              <p>{copy}</p>
-              <div className="service-home-actions service-card-actions">
-                <a
-                  className="button primary service-contact-button"
-                  href={`/contact/?service=${id}`}
-                  aria-label={`Contact Me about ${name}`}
-                  data-ga-event="service_enquiry"
-                  data-ga-service={enquiry}
-                  data-ga-location="services"
-                >
-                  Contact Me <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              </div>
-            </Reveal>
-          );
-        })}
-      </div>
+      <ServiceDirectory compact />
       <div className="services-home-footer premium-care">
+        <ServiceInquiryLink
+          label="Discuss Your Project"
+          className="button primary"
+          location="services"
+        />
         <Link className="text-link" href="/services/">
           Explore Services and Solutions <ArrowUpRight size={15} />
         </Link>

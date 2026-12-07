@@ -71,6 +71,8 @@ export default function PremiumPageMotion({
       ".consultation-note",
       ".service-card",
       ".premium-service",
+      ".service-tile",
+      ".service-family-head",
       ".selected-work-card",
       ".service-detail-body section",
       ".service-scope",
@@ -146,7 +148,7 @@ export default function PremiumPageMotion({
             continue;
           }
           const card = element.matches(
-            ".service-card, .premium-service, .selected-work-card, .skill-group, .profile-evidence-grid > a, .engineering-steps > li, .verification-grid > div",
+            ".service-card, .premium-service, .service-tile, .selected-work-card, .skill-group, .profile-evidence-grid > a, .engineering-steps > li, .verification-grid > div",
           );
           const ledger = element.matches(
             ".timeline-entry, .experience-ledger li, .service-process > div > div",
