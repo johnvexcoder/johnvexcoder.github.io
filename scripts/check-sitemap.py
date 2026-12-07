@@ -23,4 +23,7 @@ for node in root:
  assert parts.path.endswith('/') and not parts.path.startswith('/markdown/')
  assert Path('out'+parts.path,'index.html').is_file(),url+' missing exported HTML'
  if (date:=node.findtext(ns+'lastmod')):datetime.fromisoformat(date.replace('Z','+00:00'))
-print('Sitemap XML validated:',len(urls),'canonical HTML URLs; namespace, duplicates, dates and route coverage checked.')
+ for img in node.iter('{http://www.google.com/schemas/sitemap-image/1.1}loc'):
+  ip=urlsplit(img.text)
+  assert ip.netloc=='johnvexcoder.github.io' and Path('out'+ip.path).is_file(),img.text+' image missing from export'
+print('Sitemap XML validated:',len(urls),'canonical HTML URLs; namespace, duplicates, dates, image files and route coverage checked.')

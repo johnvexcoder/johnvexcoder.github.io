@@ -16,7 +16,8 @@
     "prepare:social": "node scripts/prepare-social.mjs",
     "postbuild": "python3 scripts/check-sitemap.py",
     "prepare:work-thumbnails": "node scripts/prepare-work-thumbnails.mjs",
-    "check:hygiene": "node scripts/check-hygiene.mjs"
+    "check:hygiene": "node scripts/check-hygiene.mjs",
+    "verify:production": "node --experimental-strip-types scripts/verify-production.mjs"
   },
   "dependencies": {
     "@hcaptcha/react-hcaptcha": "^2.2.0",
