@@ -4,15 +4,16 @@ import PremiumPageMotion from "@/components/PremiumPageMotion";
 /* eslint-disable @next/next/no-img-element -- Static export uses pre-generated responsive WebP variants without an image server. */
 import ServiceInquiryLink from "@/components/ServiceInquiryLink";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import { serviceIcon } from "@/lib/service-icons";
-import { serviceContent, servicePages, serviceMetadata } from "@/lib/services";
+import { serviceContent, serviceMetadata } from "@/lib/services";
+import ServiceDirectory from "@/components/ServiceDirectory";
 import {
   ServiceCTA,
   ServiceExamples,
   ServiceSchema,
 } from "@/components/ServiceContent";
-export const metadata = serviceMetadata(serviceContent.main);
+export const metadata: Metadata = serviceMetadata(serviceContent.main);
 export default function ServicesPage() {
   const { main, care } = serviceContent;
   return (
@@ -63,42 +64,7 @@ export default function ServicesPage() {
           <h2 id="service-areas">Built around the actual problem.</h2>
           <p>{main.scopeNote}</p>
         </div>
-        <div className="service-grid premium-services">
-          {servicePages.map((page) => {
-            const Icon = serviceIcon(page.id);
-            return (
-              <article key={page.id} className="premium-service">
-                <Icon
-                  className="service-ledger-icon"
-                  size={22}
-                  aria-hidden="true"
-                />
-                <Link
-                  className="service-stretched-link service-card-primary"
-                  href={page.route}
-                >
-                  <h3>{page.name}</h3>
-                  <span className="service-learn-more text-link">
-                    Learn More <ArrowUpRight size={15} aria-hidden="true" />
-                  </span>
-                </Link>
-                <p>{page.summary}</p>
-                <div className="service-card-actions">
-                  <Link
-                    className="button primary service-contact-button"
-                    href={`/contact/?service=${page.id}`}
-                    aria-label={`Contact Me about ${page.name}`}
-                    data-ga-event="service_inquiry_click"
-                    data-ga-service-id={page.id}
-                    data-ga-location="service-detail"
-                  >
-                    Contact Me <ArrowUpRight size={15} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+        <ServiceDirectory />
       </section>
       <ServiceExamples
         ids={["atlas-enterprise", "jenica-portfolio", "taitechmarine"]}

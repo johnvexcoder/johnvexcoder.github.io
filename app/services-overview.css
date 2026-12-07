@@ -1,0 +1,244 @@
+/* Services overview — grouped service index. Scoped to .service-directory only. */
+.service-directory .service-family {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 2fr);
+  gap: clamp(24px, 4vw, 64px);
+  padding-block: clamp(28px, 3.4vw, 44px);
+  border-top: 1px solid var(--line);
+}
+.service-directory .service-family:first-of-type {
+  margin-top: clamp(20px, 2.6vw, 32px);
+}
+.service-directory .service-family-head {
+  align-self: start;
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 14px;
+}
+.service-directory .service-family-eyebrow {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.service-directory .service-family-head h3 {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.22;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.service-directory .service-family-head > p:not(.service-family-eyebrow) {
+  margin: 0;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 38ch;
+}
+.service-directory .service-family-cta {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.service-directory .service-index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.service-directory .service-tile {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 24px 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface2) 70%, transparent), transparent 70%),
+    var(--surface);
+  transition:
+    border-color var(--motion-feedback) ease,
+    transform var(--motion-layout) var(--ease-arrive),
+    background-color var(--motion-feedback) ease;
+}
+.service-directory .service-tile-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+.service-directory .service-tile-meta svg {
+  color: var(--blue);
+  transition: transform var(--motion-layout) var(--ease-arrive);
+}
+.service-directory .service-tile h4 {
+  margin: 0;
+  font-size: clamp(19px, 1.5vw, 22px);
+  line-height: 1.25;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.service-directory .service-tile-link {
+  color: var(--text);
+  text-decoration: none;
+}
+.service-directory .service-tile-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 1;
+}
+.service-directory .service-tile-link:focus-visible {
+  outline: none;
+}
+.service-directory .service-tile:has(.service-tile-link:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.service-directory .service-tile-summary {
+  margin: 0;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.service-directory .service-tile-scope {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px dashed var(--line);
+  display: grid;
+  gap: 7px;
+}
+.service-directory .service-tile-scope li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--soft);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.service-directory .service-tile-scope li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.68em;
+  width: 8px;
+  height: 1px;
+  background: var(--cyan);
+}
+.service-directory .service-tile-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.service-directory .service-tile-foot p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.service-directory .service-tile-foot p span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.service-directory .service-tile-more {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.service-directory .service-tile-more svg {
+  transition: transform var(--motion-layout) var(--ease-arrive);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-directory .service-tile:hover {
+    border-color: color-mix(in srgb, var(--blue) 55%, var(--line));
+    transform: translateY(-2px);
+  }
+  .service-directory .service-tile:hover .service-tile-more svg {
+    transform: translate(3px, -3px);
+  }
+  .service-directory .service-tile:hover .service-tile-meta svg {
+    transform: rotate(-6deg) scale(1.06);
+  }
+}
+.service-directory .service-tile:focus-within {
+  border-color: color-mix(in srgb, var(--blue) 55%, var(--line));
+}
+
+@media (max-width: 1100px) {
+  .service-directory .service-family {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .service-directory .service-family-head {
+    position: static;
+  }
+  .service-directory .service-family-head > p:not(.service-family-eyebrow) {
+    max-width: 62ch;
+  }
+}
+@media (max-width: 760px) {
+  .service-directory .service-index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .service-directory .service-tile {
+    padding: 20px 18px 18px;
+  }
+  .service-directory .service-tile-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* An odd final tile spans the row instead of leaving an orphan gap. */
+.service-directory .service-index > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+@media (max-width: 760px) {
+  .service-directory .service-index > li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
+/* Compact homepage variant. */
+.service-directory-compact .service-family {
+  padding-block: clamp(22px, 2.6vw, 34px);
+}
+.service-directory-compact .service-family-head h3 {
+  font-size: clamp(20px, 1.7vw, 24px);
+}
+.service-directory-compact .service-tile {
+  padding: 20px 20px 18px;
+  gap: 12px;
+}
+.service-directory-compact .service-tile-summary {
+  font-size: 14px;
+}
+.service-directory-compact .service-tile-foot {
+  justify-content: flex-end;
+}
