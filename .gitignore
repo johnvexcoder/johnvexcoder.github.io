@@ -75,3 +75,4 @@ __pycache__/
 /docs/seo/PERFORMANCE-MEASUREMENTS.json
 /docs/seo/PRODUCTION-ROUTES.json
 /docs/seo/PROJECT-ASSETS.json
+/.playwright-mcp/
