@@ -1,0 +1,55 @@
+/*
+ * /services/ overview only: let the browser skip style, layout and paint for
+ * offscreen sections until they approach the viewport. Content stays in the DOM
+ * (crawlable, searchable, accessible). Intrinsic sizes are measured heights;
+ * `auto` keeps the real size once a section has rendered, so scrollbars settle.
+ */
+.services-page:not(.service-detail) > :is(
+    .service-offerings,
+    .service-examples,
+    .service-process,
+    .service-care,
+    .service-faq
+  ) {
+  content-visibility: auto;
+}
+.services-page:not(.service-detail) > .service-offerings {
+  contain-intrinsic-size: auto 2560px;
+}
+.services-page:not(.service-detail) > .service-examples {
+  contain-intrinsic-size: auto 1050px;
+}
+.services-page:not(.service-detail) > .service-process {
+  contain-intrinsic-size: auto 320px;
+}
+.services-page:not(.service-detail) > .service-care {
+  contain-intrinsic-size: auto 350px;
+}
+.services-page:not(.service-detail) > .service-faq {
+  contain-intrinsic-size: auto 380px;
+}
+@media (max-width: 1100px) {
+  .services-page:not(.service-detail) > .service-offerings {
+    contain-intrinsic-size: auto 2920px;
+  }
+  .services-page:not(.service-detail) > .service-examples {
+    contain-intrinsic-size: auto 1810px;
+  }
+}
+@media (max-width: 760px) {
+  .services-page:not(.service-detail) > .service-offerings {
+    contain-intrinsic-size: auto 5580px;
+  }
+  .services-page:not(.service-detail) > .service-examples {
+    contain-intrinsic-size: auto 2540px;
+  }
+  .services-page:not(.service-detail) > .service-process {
+    contain-intrinsic-size: auto 720px;
+  }
+  .services-page:not(.service-detail) > .service-care {
+    contain-intrinsic-size: auto 540px;
+  }
+  .services-page:not(.service-detail) > .service-faq {
+    contain-intrinsic-size: auto 390px;
+  }
+}

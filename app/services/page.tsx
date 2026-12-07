@@ -1,4 +1,5 @@
 import "@/app/faq-motion.css";
+import "@/app/services-performance.css";
 import { premiumStyles } from "@/lib/premium-styles";
 import PremiumPageMotion from "@/components/PremiumPageMotion";
 /* eslint-disable @next/next/no-img-element -- Static export uses pre-generated responsive WebP variants without an image server. */
