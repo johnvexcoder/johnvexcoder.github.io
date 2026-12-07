@@ -1,3 +1,4 @@
+import "@/app/home-performance.css";
 import PremiumPageMotion from "@/components/PremiumPageMotion";
 import TechnologyMarquee from "@/components/TechnologyMarquee";
 import { premiumStyles } from "@/lib/premium-styles";

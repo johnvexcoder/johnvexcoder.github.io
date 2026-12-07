@@ -1,0 +1,38 @@
+/*
+ * Below-the-fold homepage sections skip style, layout and paint until they
+ * approach the viewport. Content stays in the static HTML (crawlable, findable).
+ * Intrinsic sizes are measured section heights; `auto` keeps the real size
+ * after first render so scroll position stays stable. The hero and the
+ * introduction (which straddles the fold) are intentionally excluded.
+ */
+#projects,
+#homelab,
+#system,
+#skills,
+#experience,
+#services,
+#testimonials,
+#about,
+#contact {
+  content-visibility: auto;
+}
+#projects { contain-intrinsic-size: auto 2890px; }
+#homelab { contain-intrinsic-size: auto 1040px; }
+#system { contain-intrinsic-size: auto 920px; }
+#skills { contain-intrinsic-size: auto 1090px; }
+#experience { contain-intrinsic-size: auto 1650px; }
+#services { contain-intrinsic-size: auto 1890px; }
+#testimonials { contain-intrinsic-size: auto 800px; }
+#about { contain-intrinsic-size: auto 1500px; }
+#contact { contain-intrinsic-size: auto 780px; }
+@media (max-width: 760px) {
+  #projects { contain-intrinsic-size: auto 3320px; }
+  #homelab { contain-intrinsic-size: auto 1080px; }
+  #system { contain-intrinsic-size: auto 1150px; }
+  #skills { contain-intrinsic-size: auto 1750px; }
+  #experience { contain-intrinsic-size: auto 2510px; }
+  #services { contain-intrinsic-size: auto 3270px; }
+  #testimonials { contain-intrinsic-size: auto 780px; }
+  #about { contain-intrinsic-size: auto 2210px; }
+  #contact { contain-intrinsic-size: auto 1430px; }
+}
