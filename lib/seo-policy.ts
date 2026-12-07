@@ -33,14 +33,14 @@ export const homeSearchTitle = pages[0].title;
 export const homeSearchDescription = pages[0].description;
 
 export const projectTopics: Record<string, string> = {
-  "atlas-enterprise": "Multi-industry operations simulation",
+  "atlas-enterprise": "Operations simulation demo",
   "homelab-os": "Self-hosted infrastructure dashboard",
   "homelab-agent": "Linux telemetry agent",
   compressme: "Python image compression tool",
-  "jenica-portfolio": "Client Next.js portfolio website",
+  "jenica-portfolio": "Client portfolio website",
   movieflix: "Self-hosted media streaming platform",
   "donut-house": "Interactive bakery storefront demo",
-  "jaron-portfolio": "Client engineering portfolio website",
+  "jaron-portfolio": "Client engineering portfolio",
   "your-coffee": "Café ordering website demo",
   "python-keybr": "Python terminal typing trainer",
   distrozsh: "Linux ZSH configuration",
@@ -55,7 +55,7 @@ export const projectTopics: Record<string, string> = {
   archeon: "Interactive 3D architecture visualization",
   bedrock: "Event services website concept",
   aurvel: "Watch collection website concept",
-  "rajt-marine-services": "Marine website redesign concept",
+  "rajt-marine-services": "Marine redesign concept",
   aurevia: "Travel website and itinerary demo",
   voyara: "Travel operations workspace demo",
   aurelia: "Hotel website and stay-planning demo",
