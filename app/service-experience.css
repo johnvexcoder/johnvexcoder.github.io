@@ -996,6 +996,13 @@
 .portfolio-seo-record li {
   padding: 7px 0;
 }
+.portfolio-seo-record a {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 @media (max-width: 1100px) {
   .service-detail .service-detail-hero {
     gap: 30px;
