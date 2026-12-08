@@ -48,10 +48,28 @@ export default function PremiumPageMotion({
         element.closest("form, .review-dialog-backdrop")
       )
         return;
-      const animation = element.animate(keyframes, {
-        duration,
-        delay,
-        easing,
+      // With fill "none" a start delay would show the settled state, then snap
+      // back to the first frame. Holding the first frame inside the timeline
+      // keeps staggered entrances continuous.
+      const total = duration + Math.max(0, delay);
+      const last = keyframes.length - 1;
+      const frames =
+        delay > 0
+          ? [
+              { ...keyframes[0], offset: 0 },
+              ...keyframes.map((frame, index) => ({
+                easing,
+                ...frame,
+                offset:
+                  (delay + Number(frame.offset ?? index / last) * duration) /
+                  total,
+              })),
+            ]
+          : keyframes;
+      const animation = element.animate(frames, {
+        duration: total,
+        // Delayed entrances ease per keyframe so the hold segment stays a hold.
+        easing: delay > 0 ? "linear" : easing,
         fill: "none",
       });
       animations.add(animation);
@@ -62,6 +80,9 @@ export default function PremiumPageMotion({
     };
     const selector = [
       "[data-service-illustration]",
+      ".project-schematic",
+      ".project-plate .preview",
+      ".work-card",
       ".section-heading",
       ".profile-section-heading",
       ".capability-ledger > section",
@@ -145,6 +166,138 @@ export default function PremiumPageMotion({
                 Math.min(index * 55, 440),
               );
             }
+            continue;
+          }
+          if (element.matches(".project-schematic")) {
+            // Diagrams draw their connections source-to-destination, then settle.
+            const links = [
+              ...element.querySelectorAll<SVGPathElement>(
+                ".schematic-links path",
+              ),
+            ];
+            for (const [index, link] of links.entries())
+              play(
+                link,
+                [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+                620,
+                120 + index * 70,
+              );
+            const nodes = [
+              ...element.querySelectorAll<SVGGElement>(
+                ".schematic-node, .schematic-hub",
+              ),
+            ];
+            for (const [index, node] of nodes.entries())
+              play(node, [{ opacity: 0.35 }, { opacity: 1 }], 380, index * 40);
+            continue;
+          }
+          if (
+            element.matches(
+              ".section-heading, .profile-section-heading, .service-engineering-heading",
+            )
+          ) {
+            // Headline lifts out of its own line box; supporting copy follows.
+            const title = element.querySelector<HTMLElement>("h1, h2");
+            if (title)
+              play(
+                title,
+                [
+                  {
+                    clipPath: "inset(100% -0.3em -0.3em -0.3em)",
+                    transform: "translateY(.28em)",
+                  },
+                  {
+                    clipPath: "inset(-0.3em -0.3em -0.3em -0.3em)",
+                    transform: "translateY(0)",
+                  },
+                ],
+                density === "compact" ? 420 : 620,
+              );
+            const copy = [...element.querySelectorAll<HTMLElement>("p")].filter(
+              (node) => !title?.contains(node),
+            );
+            for (const [index, node] of copy.entries())
+              play(
+                node,
+                [
+                  { opacity: 0.4, transform: "translateY(6px)" },
+                  { opacity: 1, transform: "translateY(0)" },
+                ],
+                420,
+                160 + index * 60,
+              );
+            continue;
+          }
+          if (element.matches(".project-plate .preview, .work-card")) {
+            // Media opens from its centre like an aperture; work thumbnails settle inside.
+            const frame = element.matches(".work-card")
+              ? element.querySelector<HTMLElement>(".work-card-image")
+              : element;
+            const position = element.parentElement
+              ? [...element.parentElement.children].indexOf(element)
+              : 0;
+            const delay = element.matches(".work-card")
+              ? (position % 3) * 70
+              : 80;
+            if (frame)
+              play(
+                frame,
+                [
+                  { clipPath: "inset(7% 5% 7% 5% round 10px)", opacity: 0.55 },
+                  { clipPath: "inset(0% 0% 0% 0% round 10px)", opacity: 1 },
+                ],
+                680,
+                delay,
+              );
+            const image = element.matches(".work-card")
+              ? element.querySelector<HTMLElement>(".work-card-image img")
+              : null;
+            if (image)
+              play(
+                image,
+                [{ transform: "scale(1.06)" }, { transform: "scale(1)" }],
+                900,
+                delay,
+              );
+            if (element.matches(".work-card")) {
+              const copy =
+                element.querySelector<HTMLElement>(".work-card-copy");
+              if (copy)
+                play(
+                  copy,
+                  [
+                    { opacity: 0.4, transform: "translateY(10px)" },
+                    { opacity: 1, transform: "translateY(0)" },
+                  ],
+                  460,
+                  delay + 120,
+                );
+            }
+            continue;
+          }
+          if (element.matches(".skill-group")) {
+            // The group arrives, then its tools register one after another.
+            play(
+              element,
+              [
+                { opacity: 0.65, transform: "translateY(14px)" },
+                { opacity: 1, transform: "translateY(0)" },
+              ],
+              360,
+            );
+            const icons = [
+              ...element.querySelectorAll<HTMLElement>(".skill-icon"),
+            ];
+            for (const [index, icon] of icons.entries())
+              play(
+                icon,
+                [
+                  { opacity: 0.2, transform: "scale(.84)" },
+                  { opacity: 1, transform: "scale(1)" },
+                ],
+                300,
+                120 + Math.min(index * 30, 300),
+              );
             continue;
           }
           const card = element.matches(
