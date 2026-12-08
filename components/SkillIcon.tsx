@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import {
   AppWindow,
   Cable,
@@ -75,16 +74,10 @@ const concepts: Record<string, typeof Database> = {
   "Business Applications": AppWindow,
   Networking: Network,
 };
-// Read geometry only when a tooltip is opened, keeping initial rendering unchanged.
-function positionTooltip(element: HTMLButtonElement) {
-  const tooltip = element.querySelector<HTMLElement>(".skill-tooltip");
-  if (!tooltip) return;
-  const bounds = element.getBoundingClientRect();
-  const center = bounds.left + bounds.width / 2;
-  const half = tooltip.getBoundingClientRect().width / 2;
-  const clamped = Math.max(12 + half, Math.min(innerWidth - 12 - half, center));
-  element.style.setProperty("--skill-tooltip-offset", `${clamped - center}px`);
-}
+/**
+ * Static skill mark. Standalone icons toggle their tooltip through one delegated
+ * listener (SkillIconController); marquee icons are managed by MarqueeMotion.
+ */
 export default function SkillIcon({
   name,
   decorative = false,
@@ -96,7 +89,6 @@ export default function SkillIcon({
   tabIndex?: number;
   managed?: boolean;
 }) {
-  const [pinned, setPinned] = useState(false);
   const logo = logos[name];
   const Generic = concepts[name] || Database;
   if (decorative)
@@ -122,29 +114,8 @@ export default function SkillIcon({
       className="skill-icon"
       aria-label={name}
       data-tool={managed ? name : undefined}
-      aria-pressed={managed ? undefined : pinned}
-      onPointerEnter={
-        managed ? undefined : (event) => positionTooltip(event.currentTarget)
-      }
-      onFocus={
-        managed ? undefined : (event) => positionTooltip(event.currentTarget)
-      }
-      onClick={
-        managed
-          ? undefined
-          : (event) => {
-              positionTooltip(event.currentTarget);
-              setPinned(!pinned);
-            }
-      }
-      onBlur={managed ? undefined : () => setPinned(false)}
-      onKeyDown={
-        managed
-          ? undefined
-          : (event) => {
-              if (event.key === "Escape") setPinned(false);
-            }
-      }
+      data-skill-toggle={managed ? undefined : ""}
+      aria-pressed={managed ? undefined : false}
     >
       {logo ? (
         <span

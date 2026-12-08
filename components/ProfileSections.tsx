@@ -5,6 +5,7 @@ import Reveal from "./Reveal";
 import ServiceDirectory from "./ServiceDirectory";
 import ServiceInquiryLink from "./ServiceInquiryLink";
 import SkillIcon from "./SkillIcon";
+import SkillIconController from "./SkillIconController";
 import ExperienceTimelineMotion from "./ExperienceTimelineMotion";
 import LearningHistory from "./LearningHistory";
 export function Skills() {
@@ -37,6 +38,7 @@ export function Skills() {
           </Reveal>
         ))}
       </div>
+      <SkillIconController />
     </section>
   );
 }

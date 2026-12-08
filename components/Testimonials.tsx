@@ -17,7 +17,8 @@ export default function Testimonials() {
   const viewport = useRef<HTMLDivElement>(null),
     track = useRef<HTMLDivElement>(null),
     original = useRef<HTMLDivElement>(null),
-    [repeat, setRepeat] = useState(1),
+    // Decorative loop copies are added once the track is measured in view.
+    [repeat, setRepeat] = useState(0),
     [open, setOpen] = useState(false);
   const reduced = useReducedMotion();
   useFeedbackMotion(viewport, track, original, reduced, setRepeat);
