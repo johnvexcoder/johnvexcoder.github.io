@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/content";
 import { panPhase, panPosition } from "@/lib/motion";
 import { useReducedMotion } from "@/hooks/useMedia";
-import { ArrowDown, ArrowUp, Terminal, Layers } from "lucide-react";
+import { ArrowDown, ArrowUp } from "lucide-react";
+import ProjectSchematic from "./ProjectSchematic";
 import media from "@/content/media.json";
 export default function Preview({
   project,
@@ -138,31 +139,7 @@ export default function Preview({
       control.current = () => {};
     };
   }, [project.id, project.scrollImage, reduced]);
-  if (!project.image)
-    return (
-      <div className="project-symbol">
-        <div>
-          {project.category === "CLI" ? (
-            <Terminal size={42} />
-          ) : (
-            <Layers size={42} />
-          )}
-        </div>
-        <strong>{project.name}</strong>
-        <span>
-          {project.category === "CLI"
-            ? "Terminal-native software"
-            : project.imageWithheld
-              ? "Self-hosted infrastructure dashboard"
-              : "Dedicated telemetry service"}
-        </span>
-        <small>
-          {project.imageWithheld
-            ? "Interface illustration · private telemetry screenshot withheld"
-            : "Interface illustration · no screenshot provided"}
-        </small>
-      </div>
-    );
+  if (!project.image) return <ProjectSchematic project={project} />;
   const size = (
     media as Record<
       string,
