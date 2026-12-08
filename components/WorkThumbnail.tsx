@@ -43,8 +43,8 @@ export default function WorkThumbnail({
           <SchematicGraphic project={project} />
           <small>
             {project.imageWithheld
-              ? "Architecture diagram · private telemetry screenshot withheld"
-              : "Architecture diagram · no screenshot provided"}
+              ? "Diagram · telemetry screenshot withheld"
+              : "Diagram · no screenshot provided"}
           </small>
         </>
       )}

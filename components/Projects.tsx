@@ -57,8 +57,9 @@ export default function Projects({
   const renderProject = (p: Project, i: number) =>
     directory ? (
       <article key={p.id} className="work-card" data-ga-project={p.id}>
-        {/* The title link is the card's one keyboard stop; image and "Case study"
-            repeat it for pointer users only. */}
+        {/* The title link is the card's one keyboard stop. The image link is a
+            pointer-only duplicate; "Case study" stays in the accessibility tree
+            so speech input and screen-reader browsing can still reach it. */}
         <Link
           className="work-card-image"
           href={`/work/${p.id}/`}
@@ -101,7 +102,6 @@ export default function Projects({
               href={`/work/${p.id}/`}
               prefetch={false}
               tabIndex={-1}
-              aria-hidden="true"
             >
               Case study <ArrowUpRight size={14} aria-hidden="true" />
             </Link>
