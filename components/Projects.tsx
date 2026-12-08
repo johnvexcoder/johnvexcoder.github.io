@@ -118,70 +118,7 @@ export default function Projects({
         </div>
       </article>
     ) : (
-      <details key={p.id} className="archive-project" data-ga-project={p.id}>
-        <summary>
-          <span className="archive-number">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <span className="archive-name">
-            <span className="archive-title">
-              {p.logo && <ProjectLogo src={p.logo} />}
-              {p.name}
-            </span>
-            <small>{p.shortDescription}</small>
-          </span>
-          <span className="archive-category">{p.category}</span>
-          <span className="archive-status">
-            {p.classification === "Client work"
-              ? "Client work"
-              : statusLabel(p.status)}
-          </span>
-          <span className="archive-expand" aria-hidden="true">
-            +
-          </span>
-        </summary>
-        <div className="archive-expanded">
-          <Preview project={p} />
-          <div>
-            <p>{p.description}</p>
-            {p.disclaimer && <p className="disclaimer">{p.disclaimer}</p>}
-            <div className="technology-tags">
-              {p.technologies.map((t) => (
-                <span key={t}>{t}</span>
-              ))}
-            </div>
-            <Link
-              prefetch={false}
-              className="text-link"
-              href={`/work/${p.id}/`}
-              data-ga-event="project_explore"
-              data-ga-project={p.id}
-              data-ga-action="Case study"
-              data-ga-location="project-archive"
-            >
-              {p.name} case study <ArrowUpRight size={14} />
-            </Link>
-            {actions(p).map(([name, url]) => (
-              <a
-                key={name}
-                className="text-link"
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-ga-event={
-                  isDemoAction(name) ? "project_demo" : "project_reference"
-                }
-                data-ga-project={p.id}
-                data-ga-action={name}
-                data-ga-location="project-archive"
-              >
-                {name}
-                <ArrowUpRight size={13} />
-              </a>
-            ))}
-          </div>
-        </div>
-      </details>
+      <ArchiveRow key={p.id} project={p} index={i} />
     );
   const selected = ["homelab-os", "jenica-portfolio", "compressme"].map(
     (id) => projects.find((p) => p.id === id)!,
@@ -581,5 +518,91 @@ export default function Projects({
         </details>
       </div>
     </section>
+  );
+}
+
+/**
+ * Collection rows are closed disclosures: the interactive screenshot preview is
+ * mounted on first open instead of hydrating one per row on page load.
+ */
+function ArchiveRow({
+  project: p,
+  index,
+}: {
+  project: Project;
+  index: number;
+}) {
+  const [opened, setOpened] = useState(false);
+  return (
+    <details
+      className="archive-project"
+      data-ga-project={p.id}
+      onToggle={(event) => {
+        if (event.currentTarget.open) setOpened(true);
+      }}
+    >
+      <summary onClick={() => setOpened(true)}>
+        <span className="archive-number">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <span className="archive-name">
+          <span className="archive-title">
+            {p.logo && <ProjectLogo src={p.logo} />}
+            {p.name}
+          </span>
+          <small>{p.shortDescription}</small>
+        </span>
+        <span className="archive-category">{p.category}</span>
+        <span className="archive-status">
+          {p.classification === "Client work"
+            ? "Client work"
+            : statusLabel(p.status)}
+        </span>
+        <span className="archive-expand" aria-hidden="true">
+          +
+        </span>
+      </summary>
+      <div className="archive-expanded">
+        {opened && <Preview project={p} />}
+        <div>
+          <p>{p.description}</p>
+          {p.disclaimer && <p className="disclaimer">{p.disclaimer}</p>}
+          <div className="technology-tags">
+            {p.technologies.map((t) => (
+              <span key={t}>{t}</span>
+            ))}
+          </div>
+          <Link
+            prefetch={false}
+            className="text-link"
+            href={`/work/${p.id}/`}
+            data-ga-event="project_explore"
+            data-ga-project={p.id}
+            data-ga-action="Case study"
+            data-ga-location="project-archive"
+          >
+            {p.name} case study <ArrowUpRight size={14} />
+          </Link>
+          {actions(p).map(([name, url]) => (
+            <a
+              key={name}
+              className="text-link"
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ga-event={
+                isDemoAction(name) ? "project_demo" : "project_reference"
+              }
+              data-ga-project={p.id}
+              data-ga-action={name}
+              data-ga-location="project-archive"
+            >
+              {name}
+              <ArrowUpRight size={13} />
+            </a>
+          ))}
+        </div>
+      </div>
+    </details>
   );
 }
