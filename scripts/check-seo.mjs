@@ -256,17 +256,24 @@ for (const [route, { nodes, ids }] of pages) {
       ).length,
       58,
     );
-    const repeats = nodes.filter((n) =>
-      attributes(n).class?.split(" ").includes("marquee-copy"),
+    // Decorative loop copies are cloned client-side only while the marquee
+    // moves (components/MarqueeMotion.tsx); the export ships one live half.
+    const marqueeClass = (name) =>
+      nodes.filter((n) => attributes(n).class?.split(" ").includes(name));
+    assert.equal(
+      marqueeClass("marquee-copy").length,
+      0,
+      "Decorative marquee repeats are not exported",
     );
-    assert.equal(repeats.length, 2, "Two decorative marquee repeats");
-    for (const repeat of repeats) {
-      assert.equal(attributes(repeat)["aria-hidden"], "true");
+    const live = marqueeClass("marquee-live");
+    assert.ok(live.length > 0, "Marquee exports its live tools");
+    for (const half of live) {
+      assert.notEqual(attributes(half)["aria-hidden"], "true");
       assert.ok(
-        ![...walk(repeat)].some((n) =>
-          ["button", "a", "input"].includes(n.tagName),
-        ),
-        "Decorative repeats must not add keyboard stops",
+        [...walk(half)].filter(
+          (n) => n.tagName === "button" && attributes(n).tabindex === "0",
+        ).length <= 1,
+        "Each marquee adds at most one keyboard stop",
       );
     }
     const aboutImage = nodes.find(
