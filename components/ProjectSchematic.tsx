@@ -202,6 +202,16 @@ function TerminalDiagram({ project }: { project: Project }) {
   );
 }
 
+/** The diagram alone, for thumbnails that caption it themselves. */
+export function SchematicGraphic({ project }: { project: Project }) {
+  const flow = flows[project.id];
+  return flow ? (
+    <FlowDiagram flow={flow} />
+  ) : (
+    <TerminalDiagram project={project} />
+  );
+}
+
 /**
  * Stand-in for projects without a publishable screenshot: a diagram of what the
  * project connects, built only from its published description and labelled as such.
