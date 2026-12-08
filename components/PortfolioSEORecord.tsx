@@ -9,6 +9,7 @@ export default function PortfolioSEORecord({
     actions: string[];
     results: string[][];
     limits: string;
+    source?: string[];
   };
 }) {
   return (
@@ -35,6 +36,13 @@ export default function PortfolioSEORecord({
         ))}
       </div>
       <p>{record.limits}</p>
+      {record.source?.[1] && (
+        <p>
+          <a href={record.source[1]} rel="noopener">
+            {record.source[0]}
+          </a>
+        </p>
+      )}
     </section>
   );
 }

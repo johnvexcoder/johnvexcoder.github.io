@@ -125,6 +125,11 @@ export function publicDocuments() {
                 ([value, label]) => `- ${value} ${label}`,
               ),
               s.portfolioCase.limits,
+              ...(s.portfolioCase.source?.[1]
+                ? [
+                    `[${s.portfolioCase.source[0]}](${s.portfolioCase.source[1]})`,
+                  ]
+                : []),
             ]
           : []),
         "",
