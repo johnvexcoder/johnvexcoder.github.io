@@ -133,13 +133,18 @@ export default async function Work({
           }).replaceAll("<", "\\u003c"),
         }}
       />
-      <Link prefetch={false} className="text-link" href="/#projects">
+      <Link prefetch={false} className="text-link" href="/work/">
         <ArrowLeft size={14} />
         All projects
       </Link>
+      {/* Mirrors the BreadcrumbList in the structured data above. */}
       <nav className="case-breadcrumbs" aria-label="Breadcrumb">
         <Link prefetch={false} href="/">
           Portfolio
+        </Link>
+        <span aria-hidden="true">/</span>
+        <Link prefetch={false} href="/work/">
+          Work
         </Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{p.name}</span>
