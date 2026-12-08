@@ -1,6 +1,6 @@
 import { resumeFileName, resumeHref } from "@/lib/resume";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import { profile, contacts } from "@/lib/content";
 import Reveal from "./Reveal";
 import InquiryForm from "./InquiryForm";

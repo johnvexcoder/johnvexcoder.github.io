@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import EditorialPage, { editorialMetadata } from "@/components/EditorialPage";
 import WorkThumbnail from "@/components/WorkThumbnail";
 import { publicPage } from "@/lib/public-pages";

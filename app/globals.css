@@ -5219,7 +5219,10 @@ input[type="radio"] {
   rotate: -7deg;
   scale: 1.12;
 }
-.skill-tooltip {
+.skill-icon::after {
+  content: attr(data-tool);
+  /* auto width: no layout change; makes the computed width include padding+border for edge clamping */
+  box-sizing: border-box;
   position: absolute;
   bottom: calc(100% + 9px);
   left: calc(50% + var(--skill-tooltip-offset, 0px));
@@ -5239,7 +5242,7 @@ input[type="radio"] {
     translate 200ms,
     visibility 200ms;
 }
-.skill-icon:is(:hover, :focus-visible, [aria-pressed="true"]) .skill-tooltip {
+.skill-icon:is(:hover, :focus-visible, [aria-pressed="true"])::after {
   opacity: 1;
   visibility: visible;
   translate: -50% 0;
@@ -5357,9 +5360,13 @@ input[type="radio"] {
     scale: 1 !important;
     translate: none !important;
   }
-  .skill-tooltip {
+  .skill-icon::after {
     left: calc(50% + var(--skill-tooltip-offset, 0px));
     transform: translateX(-50%);
+    /* `.skill-icon *` above no longer reaches the tooltip, now a pseudo-element. */
+    rotate: 0deg !important;
+    scale: 1 !important;
+    translate: none !important;
   }
 }
 /* Beyond the Fix: one timeline changes the underlying hero topology itself. */
@@ -7226,7 +7233,10 @@ html:not([data-intro-boot="playing"])
   align-items: baseline;
   gap: 0 calc(var(--space) * 1.5);
   color: var(--muted);
-  font: 13px/1.6 Signature, Arial, sans-serif;
+  font:
+    13px/1.6 Signature,
+    Arial,
+    sans-serif;
 }
 :is(.case-breadcrumbs, .editorial-breadcrumb) > :is(a, span) {
   padding-block: calc(var(--space) / 2);
@@ -9118,4 +9128,7 @@ html:not([data-intro-boot="playing"])
   inset: auto;
   margin: 0;
 }
-.inquiry-form .captcha { margin: 20px 0 0; min-height: 76px; }
+.inquiry-form .captcha {
+  margin: 20px 0 0;
+  min-height: 76px;
+}

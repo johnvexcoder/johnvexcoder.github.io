@@ -1,7 +1,8 @@
 import { serviceCatalog, serializeJsonLd } from "@/lib/structured-data";
 import ServiceInquiryLink from "./ServiceInquiryLink";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import WorkThumbnail from "./WorkThumbnail";
 import { projects } from "@/lib/content";
 import { caseStudy } from "@/lib/case-studies";

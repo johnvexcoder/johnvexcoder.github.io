@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ArrowLeft, Search, Compass } from "lucide-react";
+import { ArrowLeft, Search, Compass } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import projects from "@/content/project-search.json";
 export default function LostRoute() {
   const [query, setQuery] = useState(""),

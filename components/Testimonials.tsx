@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
-import { Star, ArrowUpRight } from "lucide-react";
+import { Star } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import { useFeedbackMotion } from "@/hooks/useFeedbackMotion";
 import { reviews } from "@/lib/content";
 import { useReducedMotion } from "@/hooks/useMedia";

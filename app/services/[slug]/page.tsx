@@ -6,7 +6,7 @@ import PremiumPageMotion from "@/components/PremiumPageMotion";
 import { notFound } from "next/navigation";
 import ServiceInquiryLink from "@/components/ServiceInquiryLink";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import { servicePages, serviceMetadata } from "@/lib/services";
 import {
   ServiceSchema,

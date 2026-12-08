@@ -1,6 +1,6 @@
 import "@/app/services-overview.css";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import { serviceIcon } from "@/lib/service-icons";
 import { servicePages } from "@/lib/services";
 import { projects } from "@/lib/content";

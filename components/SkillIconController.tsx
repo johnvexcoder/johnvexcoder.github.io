@@ -3,11 +3,10 @@ import { useEffect, useRef } from "react";
 
 // Read geometry only when a tooltip is opened, keeping initial rendering unchanged.
 function positionTooltip(element: HTMLElement) {
-  const tooltip = element.querySelector<HTMLElement>(".skill-tooltip");
-  if (!tooltip) return;
+  const half = parseFloat(getComputedStyle(element, "::after").width) / 2;
+  if (!half) return;
   const bounds = element.getBoundingClientRect();
   const center = bounds.left + bounds.width / 2;
-  const half = tooltip.getBoundingClientRect().width / 2;
   const clamped = Math.max(12 + half, Math.min(innerWidth - 12 - half, center));
   element.style.setProperty("--skill-tooltip-offset", `${clamped - center}px`);
 }

@@ -1,6 +1,6 @@
 import { resumeFileName, resumeHref } from "@/lib/resume";
 /* eslint-disable @next/next/no-img-element -- Pre-generated portrait variants support static hosting. */
-import { ArrowUpRight } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import Link from "next/link";
 import type { Metadata } from "next";
 import PortraitNetwork from "./PortraitNetwork";

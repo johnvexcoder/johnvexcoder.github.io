@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import { profile, skills, tagline } from "@/lib/content";
 import Link from "next/link";
 import Reveal from "./Reveal";
