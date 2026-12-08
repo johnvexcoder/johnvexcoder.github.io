@@ -75,8 +75,9 @@ const concepts: Record<string, typeof Database> = {
   Networking: Network,
 };
 /**
- * Static skill mark. Standalone icons toggle their tooltip through one delegated
- * listener (SkillIconController); marquee icons are managed by MarqueeMotion.
+ * Static skill mark. The tooltip is the icon's ::after, drawn from data-tool, so
+ * no tooltip node is rendered or hydrated. Standalone icons toggle it through one
+ * delegated listener (SkillIconController); marquee icons via MarqueeMotion.
  */
 export default function SkillIcon({
   name,
@@ -102,9 +103,6 @@ export default function SkillIcon({
         ) : (
           <Generic size={24} />
         )}
-        <span className="skill-tooltip" aria-hidden="true">
-          {name}
-        </span>
       </span>
     );
   return (
@@ -113,7 +111,7 @@ export default function SkillIcon({
       type="button"
       className="skill-icon"
       aria-label={name}
-      data-tool={managed ? name : undefined}
+      data-tool={name}
       data-skill-toggle={managed ? undefined : ""}
       aria-pressed={managed ? undefined : false}
     >
@@ -126,9 +124,6 @@ export default function SkillIcon({
       ) : (
         <Generic size={24} aria-hidden="true" />
       )}
-      <span className="skill-tooltip" aria-hidden="true">
-        {name}
-      </span>
     </button>
   );
 }

@@ -6,7 +6,7 @@ import PremiumPageMotion from "@/components/PremiumPageMotion";
 import ServiceInquiryLink from "@/components/ServiceInquiryLink";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import { serviceContent, serviceMetadata } from "@/lib/services";
 import ServiceDirectory from "@/components/ServiceDirectory";
 import {

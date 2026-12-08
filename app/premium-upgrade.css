@@ -65,7 +65,7 @@
   height: 38px;
   cursor: pointer;
 }
-.technology-marquee .skill-icon .skill-tooltip {
+.technology-marquee .skill-icon::after {
   opacity: 0;
   visibility: hidden;
   top: calc(100% + 6px);
@@ -76,7 +76,7 @@
   z-index: 2;
   border-color: #79bfff;
 }
-.technology-marquee .skill-icon[data-inspected] .skill-tooltip {
+.technology-marquee .skill-icon[data-inspected]::after {
   opacity: 1;
   visibility: visible;
   translate: -50% 0;

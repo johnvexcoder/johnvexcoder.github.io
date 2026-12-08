@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ArrowUp, Terminal, ShieldCheck } from "lucide-react";
+import { ArrowUp, Terminal, ShieldCheck } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import Dialog from "./Dialog";
 import PrivacySettings from "./PrivacySettings";
 import profile from "@/content/profile.json";

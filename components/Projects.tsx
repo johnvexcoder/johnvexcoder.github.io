@@ -1,7 +1,8 @@
 "use client";
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import {
   type Project,
   projects,

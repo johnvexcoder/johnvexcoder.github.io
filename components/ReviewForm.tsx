@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import config from "@/content/review-config.json";
 import { track } from "@/lib/analytics";
 import ReviewDialog from "./ReviewDialog";

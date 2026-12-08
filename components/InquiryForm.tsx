@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowUpRight, LoaderCircle, CheckCircle2 } from "lucide-react";
+import { LoaderCircle, CheckCircle2 } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import {
   inquiryServices,
   inquiryTimelines,

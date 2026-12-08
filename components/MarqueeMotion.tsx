@@ -96,11 +96,10 @@ export default function MarqueeMotion({
       const previous = el.querySelector<HTMLElement>("[data-inspected]");
       if (previous !== item) previous?.removeAttribute("data-inspected");
       if (!item) return;
-      const tip = item.querySelector<HTMLElement>(".skill-tooltip");
-      if (tip) {
+      const width = parseFloat(getComputedStyle(item, "::after").width) / 2;
+      if (width) {
         const viewport = window.getBoundingClientRect(),
           box = item.getBoundingClientRect();
-        const width = tip.getBoundingClientRect().width / 2;
         const center = box.left + box.width / 2;
         const x = Math.max(
           viewport.left + width + 4,

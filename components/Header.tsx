@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, Search, ArrowUpRight, Sun, Moon, Github } from "lucide-react";
+import { Menu, Search, Sun, Moon, Github } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import { navigation } from "@/lib/navigation";
 import Dialog from "./Dialog";
 export default function Header() {

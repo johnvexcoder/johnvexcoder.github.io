@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Server, HardDrive, Layers, Network } from "lucide-react";
+import { Server, HardDrive, Layers, Network } from "lucide-react";
+import ArrowUpRight from "@/components/ArrowUpRight";
 import { profile } from "@/lib/content";
 import Reveal from "./Reveal";
 const tabs = [
