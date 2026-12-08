@@ -35,6 +35,10 @@ export function Skills() {
                 <SkillIcon key={s} name={s} />
               ))}
             </div>
+            {/* Readable without hover; the icon buttons carry the accessible names. */}
+            <p className="skill-names" aria-hidden="true">
+              {items.join(" · ")}
+            </p>
           </Reveal>
         ))}
       </div>

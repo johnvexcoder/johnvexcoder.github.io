@@ -11,6 +11,7 @@ import {
   homeSearchDescription,
 } from "@/lib/seo";
 import "./globals.css";
+import "./signature-edition.css";
 import { introBootstrap } from "@/lib/intro";
 import WebVitals from "@/components/WebVitals";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
