@@ -267,7 +267,11 @@
           ["69", "automated tests passed"],
           ["6", "service FAQs added"]
         ],
-        "limits": "These are recorded results from the completed local keyword-expansion phase. The service hero and motion upgrade remains unpublished. Local checks do not establish Google indexing, ranking gains, inquiry delivery or field Core Web Vitals."
+        "limits": "These are recorded results from the completed local keyword-expansion phase; at the time of this record the service hero and motion upgrade had not yet been published. Local checks do not establish Google indexing, ranking gains, inquiry delivery or field Core Web Vitals.",
+        "source": [
+          "Inspect the public verification scripts",
+          "https://github.com/johnvexcoder/johnvexcoder.github.io/tree/main/scripts"
+        ]
       },
       "engineering": {
         "heading": "From a finding to a verified change.",
