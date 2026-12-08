@@ -93,6 +93,10 @@ test("each work card exposes one keyboard stop for its case study", () => {
     caseLinks.filter((link) => !/tabIndex=\{-1\}/.test(link)).length,
     1,
   );
-  for (const link of caseLinks.filter((l) => /tabIndex=\{-1\}/.test(l)))
-    assert.match(link, /aria-hidden="true"/);
+  // Only the image duplicate leaves the accessibility tree; the visible
+  // "Case study" text link stays reachable for speech input.
+  assert.equal(
+    caseLinks.filter((link) => /aria-hidden="true"/.test(link)).length,
+    1,
+  );
 });

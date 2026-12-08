@@ -22,6 +22,7 @@ export default function ArrowUpRight({
       strokeLinecap="round"
       strokeLinejoin="round"
       className={`lucide lucide-arrow-up-right${className ? ` ${className}` : ""}`}
+      aria-hidden={props["aria-label"] ? undefined : true}
       {...props}
     >
       <path d="M7 7h10v10M7 17 17 7" />
