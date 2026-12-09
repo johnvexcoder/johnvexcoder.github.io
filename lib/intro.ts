@@ -16,8 +16,14 @@ export const introProgress = (milliseconds: number) => {
   const p = Math.max(0, Math.min(1, (milliseconds - 1150) / 1050));
   return p * p * (3 - 2 * p);
 };
+/**
+ * Prototype: the intro's first frame paints immediately but playback waits for
+ * the page to load and go idle (at most INTRO_HOLD_MAX ms), so its per-frame
+ * SVG geometry work no longer competes with hydration.
+ */
+export const INTRO_HOLD_MAX = 2000;
 /** Bootstrap runs before first paint; CSS also completes safely if hydration fails. */
-export const introBootstrap = `(()=>{try{const r=document.documentElement;const replay=${process.env.NODE_ENV === "development"}&&new URLSearchParams(location.search).has('preview-intro');const play=!matchMedia('(prefers-reduced-motion:reduce)').matches&&(replay||!sessionStorage.getItem('signature-v2-visited'));sessionStorage.setItem('signature-v2-visited','1');if(play){r.dataset.introBoot='playing';r.dataset.introStarted=String(performance.now());const stop=()=>{r.dataset.introBoot='complete';document.removeEventListener('keydown',key);document.removeEventListener('pointerdown',pointer)};const key=e=>{if(e.key==='Escape')stop()};const pointer=e=>{if(e.target.closest?.('a,button,input'))stop()};document.addEventListener('keydown',key);document.addEventListener('pointerdown',pointer,{passive:true});setTimeout(stop,4200)}}catch{}})();`;
+export const introBootstrap = `(()=>{try{const r=document.documentElement;const replay=${process.env.NODE_ENV === "development"}&&new URLSearchParams(location.search).has('preview-intro');const play=!matchMedia('(prefers-reduced-motion:reduce)').matches&&(replay||!sessionStorage.getItem('signature-v2-visited'));sessionStorage.setItem('signature-v2-visited','1');if(play){r.dataset.introBoot='playing';r.dataset.introHold='';r.dataset.introStarted=String(performance.now());const stop=()=>{delete r.dataset.introHold;r.dataset.introBoot='complete';document.removeEventListener('keydown',key);document.removeEventListener('pointerdown',pointer)};const key=e=>{if(e.key==='Escape')stop()};const pointer=e=>{if(e.target.closest?.('a,button,input'))stop()};const release=()=>{if(!('introHold' in r.dataset))return;delete r.dataset.introHold;r.dataset.introStarted=String(performance.now());document.dispatchEvent(new Event('j0-intro-start'));setTimeout(stop,4200)};document.addEventListener('keydown',key);document.addEventListener('pointerdown',pointer,{passive:true});addEventListener('load',()=>window.requestIdleCallback?requestIdleCallback(release,{timeout:400}):setTimeout(release,0),{once:true});setTimeout(release,${INTRO_HOLD_MAX})}}catch{}})();`;
 
 export type NetworkPoint = readonly [number, number];
 export const NETWORK_START: NetworkPoint[] = [
@@ -155,6 +161,8 @@ export const networkGeometryCss = (() => {
   const mobileVerify = [0, 1, 6, 10, 7, 8, 3, 4];
   css += `@keyframes j0-mobile-verify{${samples.map((t) => `${t / 36}%{d:path("${shape(networkPoints(t), mobileVerify)}")}`).join("")}}`;
   css += `@media(max-width:600px){${prefix} .story-verify{animation:j0-mobile-verify 3.6s linear both,story-verify 3.6s both}}`;
+  css +=
+    "html[data-intro-hold] .hero,html[data-intro-hold] .hero *,html[data-intro-hold] .hero *::before,html[data-intro-hold] .hero *::after{animation-play-state:paused!important}";
   css +=
     "@media(prefers-reduced-motion:reduce){.story-network path,.story-network circle{animation:none!important}}";
   return css;
