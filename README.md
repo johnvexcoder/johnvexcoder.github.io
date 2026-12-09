@@ -68,7 +68,7 @@ After changing content, build locally and commit `content/lastmod.json` with you
 
 ## Publish
 
-Publishing is manual. In GitHub, open **Actions → Validate and publish (manual) → Run workflow**, tick **publish** and type `replace the live site`. The workflow runs every check and test first and only publishes if all of them pass.
+Every push to `main` publishes automatically. The **Validate and publish** workflow runs every check and browser test first and only publishes if all of them pass; if anything fails, the live site stays as it was. It can also be started by hand from the **Actions** tab.
 
 The previous version of the site is kept as release `v2.1.5` and branch `portfolio-v2.1.5-backup`.
 

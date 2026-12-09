@@ -1,22 +1,13 @@
-# Validates the static export and, only when explicitly asked, publishes it to GitHub Pages.
+# Validates the static export and publishes it to GitHub Pages.
 #
-# This workflow has no automatic trigger. Pushing this repository runs nothing; it starts only when
-# someone presses "Run workflow" in the Actions tab. Publishing additionally needs both inputs below,
-# because it replaces the live site at https://johnvexcoder.github.io/.
-# Publishing replaces the live site. It runs only when started by hand with the typed confirmation.
-name: Validate and publish (manual)
+# Runs on every push to main, and can also be started by hand from the Actions tab.
+# The site is published only if every check and browser test passes; otherwise the live site stays as it was.
+name: Validate and publish
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      publish:
-        description: "Publish to GitHub Pages after validation (replaces the live site)"
-        type: boolean
-        default: false
-      confirm:
-        description: 'To publish, type exactly: replace the live site'
-        type: string
-        default: ""
 
 permissions:
   contents: read
@@ -78,7 +69,6 @@ jobs:
           path: playwright-report
           retention-days: 7
       - name: Package the export for Pages
-        if: ${{ inputs.publish && inputs.confirm == 'replace the live site' }}
         uses: actions/upload-pages-artifact@v3
         with:
           path: out
@@ -86,7 +76,6 @@ jobs:
   publish:
     name: Publish to GitHub Pages
     needs: validate
-    if: ${{ inputs.publish && inputs.confirm == 'replace the live site' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
