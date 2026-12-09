@@ -1,320 +1,88 @@
-import {
-  GA_MEASUREMENT_ID,
-  ANALYTICS_ORIGIN,
-  ANALYTICS_SCRIPT_ID,
-  ANALYTICS_COOKIE_PREFIX,
-  ANALYTICS_CONSENT_STORAGE_KEY,
-  analyticsPages,
-  projectIds,
-} from "./analytics-config.mjs";
-export {
-  GA_MEASUREMENT_ID,
-  ANALYTICS_CONSENT_STORAGE_KEY,
-} from "./analytics-config.mjs";
-export type AnalyticsConsent = "granted" | "denied";
-export type AnalyticsParams = Record<string, unknown>;
-declare global {
-  interface Window {
-    dataLayer?: unknown[];
-    gtag?: (...args: unknown[]) => void;
-    [key: `ga-disable-${string}`]: boolean | undefined;
-  }
-}
-const choices = (value: string | null): AnalyticsConsent | null =>
-  value === "granted" || value === "denied" ? value : null;
+"use client";
+import { integrations } from "./site";
+import { CONSENT_KEY, parseConsent, sanitizeEvent, sanitizePath, ownedCookie, type Consent } from "./analytics-core";
 
-// URLs/titles come only from the public catalog, never query strings, hashes,
-// document.title, form values, user-generated paths or full outbound URLs.
-export function analyticsPage(path: string) {
-  const clean = path.split(/[?#]/)[0];
-  const normalized = clean.endsWith("/") ? clean : `${clean}/`;
-  const route = Object.hasOwn(analyticsPages, normalized)
-    ? normalized
-    : "/404/";
-  return {
-    page_location: ANALYTICS_ORIGIN + route,
-    page_title: analyticsPages[route],
-  };
+const ID = integrations.gaMeasurementId;
+const COOKIE_PREFIX = "j0portfolio";
+const SCRIPT_ID = "j0-ga4";
+type Gtag = (...args: unknown[]) => void;
+declare global { interface Window { dataLayer?: unknown[]; gtag?: Gtag } }
+
+let memory: Consent | null = null;
+let initialized = false;
+let lastPath: string | null = null;
+const listeners = new Set<() => void>();
+
+export function getConsent(): Consent | null {
+  if (typeof window === "undefined") return null;
+  try { return parseConsent(localStorage.getItem(CONSENT_KEY)) ?? memory; } catch { return memory; }
 }
-export function safeReferrer(value: string) {
-  try {
-    const url = new URL(value);
-    return /^(https?:)$/.test(url.protocol) ? url.origin : "";
-  } catch {
-    return "";
-  }
-}
-const enums: Record<string, Set<string>> = {
-  form_source: new Set(["homepage", "contact_page"]),
-  service_id: new Set([
-    "overview",
-    ...Object.keys(analyticsPages)
-      .filter((route) => /^\/services\/[^/]+\/$/.test(route))
-      .map((route) => route.split("/")[2]),
-  ]),
-  action: new Set([
-    "Live site",
-    "Local demo",
-    "Self-hosted demo",
-    "Repository",
-    "Documentation",
-    "Releases",
-    "Case study",
-    "Expand details",
-  ]),
-  location: new Set([
-    "featured-build",
-    "project-archive",
-    "case-study",
-    "contact",
-    "header",
-    "footer",
-    "privacy",
-    "services",
-    "service-hero",
-    "service-footer",
-    "service-detail",
-  ]),
-  network: new Set([
-    "LinkedIn",
-    "GitHub",
-    "WhatsApp",
-    "Telegram",
-    "X / Twitter",
-  ]),
-  method: new Set(["email_app"]),
-  service: new Set([
-    "Website project",
-    "Maintenance or automation",
-    "Infrastructure and deployment",
-    "Technical support",
-    "Portfolio Website",
-    "Business Website",
-    "Web Development",
-    "WordPress",
-    "E-Commerce",
-    "Website Maintenance",
-    "UI / Web Design",
-    "Infrastructure / Deployment",
-    "Technical Support",
-    "Other",
-  ]),
+export const subscribeConsent = (fn: () => void) => {
+  listeners.add(fn);
+  const onStorage = (e: StorageEvent) => { if (e.key === CONSENT_KEY || e.key === null) fn(); };
+  window.addEventListener("storage", onStorage);
+  return () => { listeners.delete(fn); window.removeEventListener("storage", onStorage); };
 };
-const eventKeys: Record<string, string[]> = {
-  service_inquiry_click: ["service_id", "location"],
-  project_demo: ["project", "action", "location"],
-  project_reference: ["project", "action", "location"],
-  project_explore: ["project", "action", "location"],
-  contact_submission_success: ["form_source"],
-  contact_email_click: ["location"],
-  contact_social_click: ["network", "location"],
-  contact_email_prepare: ["method"],
-  contact_copy_email: ["location"],
-  resume_download: ["location"],
-  service_enquiry: ["service", "location"],
-  review_submitted: ["service"],
-  terminal_open: ["location"],
-  support_click: ["location"],
-  privacy_open: ["location"],
-};
-export function safeEvent(event: string, params: AnalyticsParams) {
-  if (!Object.hasOwn(eventKeys, event)) return null;
-  const safe: Record<string, string> = {};
-  for (const key of eventKeys[event]) {
-    const value = params[key];
-    if (typeof value !== "string") continue;
-    if ((key === "project" && projectIds.has(value)) || enums[key]?.has(value))
-      safe[key] = value;
-  }
-  return safe;
+
+/** Measurement only runs on the production host. A session flag lets automated tests exercise the flow against a stubbed network. */
+function hostAllowed() {
+  if (location.origin === integrations.gaOrigin) return true;
+  try { return sessionStorage.getItem("j0-analytics-e2e") === "1"; } catch { return false; }
 }
 
-// A small injectable controller makes the actual lifecycle testable without
-// loading Google's tag or sending test traffic to the production property.
-export function createAnalyticsController({
-  getWindow = () => (typeof window === "undefined" ? undefined : window),
-  production = process.env.NODE_ENV === "production",
-}: { getWindow?: () => Window | undefined; production?: boolean } = {}) {
-  let consent: AnalyticsConsent | null | undefined;
-  let initialized = false;
-  let lastPage = "";
-  const listeners = new Set<() => void>();
-  const disabledKey = `ga-disable-${GA_MEASUREMENT_ID}` as const;
-  const read = () => {
-    try {
-      return choices(
-        getWindow()?.localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY) ??
-          null,
-      );
-    } catch {
-      return null;
-    }
-  };
-  const snapshot = () => {
-    if (consent === undefined) consent = read();
-    return consent;
-  };
-  const notify = () => {
-    for (const listener of listeners) listener();
-  };
-  const allowedHost = () => {
-    const w = getWindow();
-    return !!w && production && w.location.origin === ANALYTICS_ORIGIN;
-  };
-  const clearCookies = () => {
-    const w = getWindow();
-    if (!w) return;
-    // Only this integration's cookies, including the known previous tag's names.
-    const names = w.document.cookie
-      .split(";")
-      .map((p) => p.trim().split("=")[0])
-      .filter(
-        (n) =>
-          n === "_ga" ||
-          n === `_ga_${GA_MEASUREMENT_ID.slice(2)}` ||
-          n === `${ANALYTICS_COOKIE_PREFIX}_ga` ||
-          n.startsWith(`${ANALYTICS_COOKIE_PREFIX}_ga_`),
-      );
-    const paths = new Set([
-      "/",
-      ...w.location.pathname
-        .split("/")
-        .filter(Boolean)
-        .map((_, i, parts) => "/" + parts.slice(0, i + 1).join("/") + "/"),
-    ]);
-    for (const name of names)
-      for (const path of paths)
-        for (const domain of [
-          "",
-          w.location.hostname,
-          `.${w.location.hostname}`,
-        ]) {
-          w.document.cookie = `${name}=; Max-Age=0; path=${path};${domain ? ` domain=${domain};` : ""} SameSite=Lax`;
-        }
-  };
-  const stop = () => {
-    const w = getWindow();
-    if (!w) return;
-    w[disabledKey] = true; // Synchronous block before cookie cleanup or reload.
-    clearCookies();
-    w.document.getElementById(ANALYTICS_SCRIPT_ID)?.remove();
-    if (initialized) {
-      w.dataLayer?.splice(0);
-      initialized = false;
-      lastPage = "";
-      // The loaded third-party library cannot be reliably unloaded. Reload the
-      // current location after persisting withdrawal to terminate its timers.
-      w.location.reload();
-    }
-  };
-  const update = (value: AnalyticsConsent) => {
-    if (value !== "granted" && value !== "denied") return;
-    consent = value;
-    try {
-      getWindow()?.localStorage.setItem(ANALYTICS_CONSENT_STORAGE_KEY, value);
-    } catch {
-      /* session-only choice */
-    }
-    if (value === "denied") stop();
-    notify();
-  };
-  const onStorage = (event: StorageEvent) => {
-    if (event.key !== ANALYTICS_CONSENT_STORAGE_KEY && event.key !== null)
-      return;
-    const next = read();
-    if (next === consent) return;
-    consent = next;
-    if (next !== "granted") stop();
-    notify();
-  };
-  const subscribe = (listener: () => void) => {
-    if (!listeners.size) getWindow()?.addEventListener("storage", onStorage);
-    listeners.add(listener);
-    return () => {
-      listeners.delete(listener);
-      if (!listeners.size)
-        getWindow()?.removeEventListener("storage", onStorage);
-    };
-  };
-  const initialize = (path: string) => {
-    const w = getWindow();
-    if (!w || snapshot() !== "granted" || !allowedHost()) return false;
-    const page = analyticsPage(path);
-    if (!initialized) {
-      w[disabledKey] = false;
-      w.dataLayer = w.dataLayer || [];
-      w.gtag = function () {
-        // gtag.js consumes Arguments commands. Plain arrays are interpreted as
-        // data-layer messages and silently fail to configure/send GA4 events.
-        // eslint-disable-next-line prefer-rest-params -- Google's required queue protocol
-        w.dataLayer!.push(arguments);
-      };
-      // Nothing in this queue exists before opt-in, and the tag is appended last.
-      w.gtag("consent", "default", {
-        analytics_storage: "granted",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-      });
-      w.gtag("set", {
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-        ...page,
-        page_referrer: safeReferrer(w.document.referrer),
-      });
-      w.gtag("js", new Date());
-      w.gtag("config", GA_MEASUREMENT_ID, {
-        send_page_view: false,
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-        cookie_prefix: ANALYTICS_COOKIE_PREFIX,
-        cookie_domain: "none",
-        ...page,
-        page_referrer: safeReferrer(w.document.referrer),
-      });
-      initialized = true;
-      if (!w.document.getElementById(ANALYTICS_SCRIPT_ID)) {
-        const script = w.document.createElement("script");
-        script.id = ANALYTICS_SCRIPT_ID;
-        script.async = true;
-        script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-        w.document.head.appendChild(script);
-      }
-    }
-    if (page.page_location !== lastPage) {
-      w.gtag?.("set", {
-        ...page,
-        page_referrer: lastPage || safeReferrer(w.document.referrer),
-      });
-      w.gtag?.("event", "page_view", {
-        ...page,
-        page_referrer: lastPage || safeReferrer(w.document.referrer),
-        send_to: GA_MEASUREMENT_ID,
-      });
-      lastPage = page.page_location;
-    }
-    return true;
-  };
-  const trackEvent = (event: string, params: AnalyticsParams = {}) => {
-    const w = getWindow(),
-      safe = safeEvent(event, params);
-    if (
-      !w ||
-      !initialized ||
-      snapshot() !== "granted" ||
-      !allowedHost() ||
-      w[disabledKey] ||
-      !safe
-    )
-      return;
-    w.gtag?.("event", event, { ...safe, send_to: GA_MEASUREMENT_ID });
-  };
-  return { snapshot, subscribe, update, initialize, track: trackEvent };
+function start() {
+  if (initialized || !hostAllowed()) return;
+  initialized = true;
+  (window as unknown as Record<string, unknown>)[`ga-disable-${ID}`] = false;
+  window.dataLayer = window.dataLayer || [];
+  // gtag.js requires the Arguments object itself on the data layer.
+  window.gtag = function gtag() { window.dataLayer!.push(arguments); };
+  window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  window.gtag("js", new Date());
+  window.gtag("config", ID, {
+    send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
+    cookie_prefix: COOKIE_PREFIX, cookie_domain: "none", cookie_flags: "SameSite=Lax;Secure",
+  });
+  const script = document.createElement("script");
+  script.id = SCRIPT_ID; script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`;
+  document.head.appendChild(script); // A blocked or failed script leaves the site fully functional.
 }
-const controller = createAnalyticsController();
-export const getAnalyticsConsentSnapshot = controller.snapshot;
-export const getAnalyticsConsentServerSnapshot = () => undefined;
-export const subscribeAnalyticsConsent = controller.subscribe;
-export const updateAnalyticsConsent = controller.update;
-export const initializeAnalytics = controller.initialize;
-export const track = controller.track;
+
+function stop() {
+  (window as unknown as Record<string, unknown>)[`ga-disable-${ID}`] = true;
+  document.getElementById(SCRIPT_ID)?.remove();
+  window.dataLayer = []; window.gtag = undefined;
+  for (const pair of document.cookie.split(";")) {
+    const name = pair.split("=")[0].trim();
+    if (name && ownedCookie(name, COOKIE_PREFIX, ID))
+      for (const domain of ["", `domain=${location.hostname};`]) document.cookie = `${name}=; Max-Age=0; path=/; ${domain} SameSite=Lax`;
+  }
+}
+
+export function setConsent(value: Consent) {
+  const wasRunning = initialized;
+  memory = value;
+  try { localStorage.setItem(CONSENT_KEY, value); } catch { /* choice lasts for this page only */ }
+  if (value === "granted") start();
+  else { stop(); initialized = false; lastPath = null; }
+  listeners.forEach((fn) => fn());
+  // The loaded library keeps timers alive; a reload is the only reliable way to end them after withdrawal.
+  if (value === "denied" && wasRunning) location.reload();
+}
+
+/** Call on every route change. Sends at most one view per distinct pathname transition. */
+export function trackPageView(pathname: string, knownRoutes: readonly string[]) {
+  if (getConsent() !== "granted") return;
+  start();
+  if (!initialized || pathname === lastPath) return;
+  lastPath = pathname;
+  const path = sanitizePath(pathname, knownRoutes);
+  window.gtag?.("event", "page_view", { page_location: `${integrations.gaOrigin}${path}`, page_title: path === "/404/" ? "Page not found" : document.title, send_to: ID });
+}
+
+export function track(name: string, params: Record<string, unknown> = {}) {
+  if (!initialized || getConsent() !== "granted") return;
+  const clean = sanitizeEvent(name, params);
+  if (clean) window.gtag?.("event", name, { ...clean, send_to: ID });
+}

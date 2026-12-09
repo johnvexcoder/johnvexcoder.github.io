@@ -1,129 +1,131 @@
-import "@/app/faq-motion.css";
-import "@/app/services-performance.css";
-import { premiumStyles } from "@/lib/premium-styles";
-import PremiumPageMotion from "@/components/PremiumPageMotion";
-/* eslint-disable @next/next/no-img-element -- Static export uses pre-generated responsive WebP variants without an image server. */
-import ServiceInquiryLink from "@/components/ServiceInquiryLink";
-import Link from "next/link";
 import type { Metadata } from "next";
-import ArrowUpRight from "@/components/ArrowUpRight";
-import { serviceContent, serviceMetadata } from "@/lib/services";
-import ServiceDirectory from "@/components/ServiceDirectory";
-import {
-  ServiceCTA,
-  ServiceExamples,
-  ServiceSchema,
-} from "@/components/ServiceContent";
-export const metadata: Metadata = serviceMetadata(serviceContent.main);
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import "@/styles/scene.css";
+import "@/styles/pages.css";
+import "@/styles/services.css";
+import ClosingCta from "@/components/shell/ClosingCta";
+import A from "@/components/ui/A";
+import Crumbs from "@/components/ui/Crumbs";
+import Head from "@/components/ui/Head";
+import JsonLd from "@/components/ui/JsonLd";
+import ServiceIcon from "@/components/ui/ServiceIcon";
+import ServiceScene from "@/components/services/Scenes";
+import { services, servicesOverview, websiteCare } from "@/lib/content";
+import { absoluteUrl, contactHref } from "@/lib/site";
+import { breadcrumbSchema, graph, pageMetadata, refs, webPageSchema } from "@/lib/seo";
+
+const { title, description } = servicesOverview;
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services/" },
+];
+
+export const metadata: Metadata = pageMetadata({ title, description, path: "/services/", card: "services" });
+
 export default function ServicesPage() {
-  const { main, care } = serviceContent;
   return (
-    <article className="services-page section">
-      <style>{premiumStyles}</style>
-      <PremiumPageMotion />
-      <ServiceSchema
-        route={main.route}
-        name={main.h1}
-        description={main.description}
+    <>
+      <JsonLd
+        json={graph(
+          { ...webPageSchema({ path: "/services/", name: title, description, type: "CollectionPage" }), author: refs.person },
+          breadcrumbSchema(trail),
+          { "@type": "ItemList", "@id": absoluteUrl("/services/#list"), itemListElement: services.map((s, n) => ({ "@type": "ListItem", position: n + 1, name: s.name, url: absoluteUrl(`/services/${s.id}/`) })) },
+          { "@type": "FAQPage", "@id": absoluteUrl("/services/#faq"), mainEntity: servicesOverview.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+        )}
       />
-      <header className="services-hero">
-        <div>
-          <h1>Services and solutions.</h1>
-          <p className="services-lead">{main.headline}</p>
-          <p>{main.intro}</p>
-          <Link className="button primary" href="/contact/">
-            Discuss Your Project <ArrowUpRight size={16} />
-          </Link>
-        </div>
-        <div className="services-hero-proof">
-          <span className="service-proof-label">
-            Personal project · ARCHÉON
-          </span>
-          <Link href="/work/archeon/">
-            <img
-              src="/services/work/archeon-960.webp"
-              srcSet="/services/work/archeon-480.webp 480w, /services/work/archeon-960.webp 960w"
-              sizes="(max-width:760px) calc(100vw - 44px), 42vw"
-              width={1600}
-              height={900}
-              alt="ARCHÉON architecture visualization showing the original house concept"
-              fetchPriority="high"
-              decoding="async"
-            />
-            <span>
-              Original 3D experience <ArrowUpRight size={17} />
-            </span>
-          </Link>
-          <p>
-            A frontend demonstration with staged construction, floor exploration
-            and local brief download.
-          </p>
+      <header className="page-head">
+        <div className="wrap page-split">
+          <div className="page-split__copy">
+            <Crumbs trail={trail} />
+            <h1>{servicesOverview.headline}</h1>
+            <p className="lede">Web development services for businesses in the Philippines and remote teams: new websites, redesigns, technical SEO, and the content, customer and operations systems behind them.</p>
+            <div className="actions">
+              <Link href={contactHref()} className="btn btn--primary" data-ev="service_inquiry_click" data-ev-service_id="overview" data-ev-location="services-hero">
+                Start a project
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+              <a className="link" href="#all-services">
+                Compare the nine services
+              </a>
+            </div>
+          </div>
+          <div className="page-split__art">
+            <ServiceScene id="overview" />
+          </div>
         </div>
       </header>
-      <section className="service-offerings" aria-labelledby="service-areas">
-        <div className="service-section-title">
-          <h2 id="service-areas">Built around the actual problem.</h2>
-          <p>{main.scopeNote}</p>
-        </div>
-        <ServiceDirectory />
-      </section>
-      <ServiceExamples
-        ids={["atlas-enterprise", "jenica-portfolio", "taitechmarine"]}
-        evidence="A personal operations demonstration and two confirmed client website projects. Each case study explains its implemented features, project status and integration limits."
-      />
-      <section className="service-process">
-        <h2>Define it before building it.</h2>
-        <div>
-          {[
-            [
-              "Understand",
-              "Review the audience, existing content, workflow and systems. Identify the problem and what a useful outcome looks like.",
-            ],
-            [
-              "Shape the scope",
-              "Agree on pages, content, permissions, integrations and the checks needed to accept the work.",
-            ],
-            [
-              "Build and verify",
-              "Develop the agreed solution, test its real behavior, and review the desktop and mobile experience.",
-            ],
-            [
-              "Plan the handover",
-              "Clarify deployment, content editing and any agreed care, with working and unfinished functionality recorded clearly.",
-            ],
-          ].map(([title, copy]) => (
-            <div key={title}>
-              <h3>{title}</h3>
-              <p>{copy}</p>
-            </div>
-          ))}
+
+      <section className="section section--tight" id="all-services" aria-labelledby="all-services-title">
+        <div className="wrap">
+          <Head label="All services" title="Nine services, each with its own scope." id="all-services-title" split>
+            <p>{servicesOverview.scopeNote}</p>
+          </Head>
+          <ul className="svc-grid">
+            {services.map((service) => (
+              <li key={service.id} className="svc-card card card--link" data-reveal>
+                <div className="svc-card__top">
+                  <ServiceIcon id={service.id} size={26} />
+                  <span className="card__go" aria-hidden="true">
+                    <ArrowUpRight size={16} />
+                  </span>
+                </div>
+                <h2>
+                  <A href={`/services/${service.id}/`} className="stretch" data-ev="service_explore" data-ev-service_id={service.id} data-ev-location="services-grid">
+                    {service.name}
+                  </A>
+                </h2>
+                <p>{service.summary}</p>
+                <ul>
+                  {service.scope.slice(0, 3).map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-      <section id="website-care" className="service-care">
-        <h2>{care.name}</h2>
-        <p>{care.copy}</p>
-        <p>{care.boundary}</p>
-        <ServiceInquiryLink
-          service="website-care"
-          label="Discuss website care"
-          className="text-link"
-        />
-      </section>
-      <section className="service-faq">
-        <h2>A few useful distinctions.</h2>
-        {main.faq.map(([q, a]) => (
-          <details key={q}>
-            <summary>
-              {q}
-              <span aria-hidden="true">+</span>
-            </summary>
-            <div className="faq-answer">
-              <p>{a}</p>
+
+      <section className="section section--tight" aria-labelledby="care-title">
+        <div className="wrap">
+          <div className="care card" data-reveal>
+            <div className="care__copy">
+              <h2 id="care-title">{websiteCare.name}</h2>
+              <p>{websiteCare.copy}</p>
+              <Link href={contactHref("website-care")} className="btn btn--ghost" data-ev="service_inquiry_click" data-ev-service_id="website-care" data-ev-location="services-care">
+                Ask about website care
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
             </div>
-          </details>
-        ))}
+            <div className="care__note">
+              <h3>What it covers, and what it does not</h3>
+              <p>{websiteCare.boundary}</p>
+            </div>
+          </div>
+        </div>
       </section>
-      <ServiceCTA />
-    </article>
+
+      <section className="section" aria-labelledby="services-faq-title">
+        <div className="wrap svc-faq">
+          <header>
+            <h2 id="services-faq-title">Common questions</h2>
+            <p>{servicesOverview.intro}</p>
+          </header>
+          <div className="faq">
+            {servicesOverview.faq.map((item) => (
+              <details key={item.q} data-disclose>
+                <summary>{item.q}</summary>
+                <div>
+                  <p>{item.a}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ClosingCta text="Tell me which of these is closest to what you need. If you are not sure, describe the problem and I will suggest where to start." location="services" />
+    </>
   );
 }

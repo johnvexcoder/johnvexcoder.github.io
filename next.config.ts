@@ -1,12 +1,12 @@
 import type { NextConfig } from "next";
-import { execFileSync } from "node:child_process";
+
+// Static export for GitHub Pages: no server runtime, no image optimizer.
 const config: NextConfig = {
   output: "export",
-  generateBuildId: async () =>
-    execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
   reactStrictMode: true,
+  productionBrowserSourceMaps: false,
 };
 export default config;

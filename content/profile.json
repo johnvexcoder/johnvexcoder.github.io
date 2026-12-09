@@ -1,62 +1,73 @@
 {
   "name": "John Angelo De Joya",
   "alias": "J0hnvexcoder",
+  "handle": "johnvexcoder",
+  "shortName": "John De Joya",
   "email": "johnangelodejoya@gmail.com",
+  "location": "Bulacan, Philippines",
+  "timezone": "UTC+8",
   "experience": [
     {
-      "date": "OCT 2026 — PRESENT",
+      "period": "OCT 2026 — PRESENT",
       "title": "Full-Stack Web Developer",
-      "place": "TAITECH Marine Services",
-      "copy": "Developing and maintaining the company website, responsive service pages, technical SEO and performance. Building a custom CMS and providing ongoing technical support; the CMS is not presented as deployed."
+      "place": "TAITECH Marine Services (client)",
+      "summary": "Developing and maintaining the company website, responsive service pages, technical SEO and performance. Building a custom CMS and providing ongoing technical support; the CMS is not presented as deployed.",
+      "current": true
     },
     {
-      "date": "OCT 2026 — PRESENT",
+      "period": "OCT 2026 — PRESENT",
       "title": "Full-Stack Web Developer",
       "place": "Private Client (NDA)",
-      "copy": "Delivered a responsive custom website from planning and UI/UX through development, testing and deployment. Continuing private maintenance and technical support under confidentiality obligations."
+      "summary": "Delivered a responsive custom website from planning and UI/UX through development, testing and deployment. Continuing private maintenance and technical support under confidentiality obligations.",
+      "current": true
     },
     {
-      "date": "MAY 2021 — PRESENT",
+      "period": "MAY 2021 — PRESENT",
       "title": "Web Developer",
       "place": "Private Client",
-      "copy": "Completed and delivered the initial website project in five months, covering planning, UI and full-stack development. The engagement continues through website maintenance and support."
+      "summary": "Completed and delivered the initial website project in five months, covering planning, UI and full-stack development. The engagement continues through website maintenance and support.",
+      "current": true
     },
     {
-      "date": "OCT — NOV 2026",
+      "period": "OCT — NOV 2026",
       "title": "Web Developer",
       "place": "Jenica’s Portfolio",
-      "copy": "Designed and delivered a responsive personal portfolio with accessible navigation, polished UI/UX and interactive project presentation."
+      "summary": "Designed and delivered a responsive personal portfolio with accessible navigation, polished UI/UX and interactive project presentation.",
+      "current": false
     },
     {
-      "date": "SEP 2026",
+      "period": "SEP 2026",
       "title": "Web Developer",
       "place": "Mark Jaron’s Portfolio",
-      "copy": "Built a responsive personal portfolio focused on clear project presentation, modern UI/UX, accessibility and performance."
+      "summary": "Built a responsive personal portfolio focused on clear project presentation, modern UI/UX, accessibility and performance.",
+      "current": false
     },
     {
-      "date": "MAR — AUG 2026",
+      "period": "MAR — AUG 2026",
       "title": "WordPress / Full-Stack Developer, UI/UX & IT Support",
       "place": "HundredFold Digital Solution",
-      "copy": "Worked on-site for six months on WordPress, frontend/backend projects, UI/UX, technical SEO and IT support. Left to pursue independent freelance development."
+      "summary": "Worked on-site for six months on WordPress, frontend/backend projects, UI/UX, technical SEO and IT support. Left to pursue independent freelance development.",
+      "current": false
     },
     {
-      "date": "FEB 2024 — SEP 2025",
+      "period": "FEB 2024 — SEP 2025",
       "title": "Web Developer",
       "place": "Web Solution · India client projects",
-      "copy": "Delivered multiple remote web projects for private clients in India, from requirements and UI/UX to development, testing and deployment."
+      "summary": "Delivered multiple remote web projects for private clients in India, from requirements and UI/UX to development, testing and deployment.",
+      "current": false
     },
     {
-      "date": "AUG — OCT 2023",
+      "period": "AUG — OCT 2023",
       "title": "Web Developer",
       "place": "Web Solution · Freelance projects",
-      "copy": "Delivered freelance web development, networking and deployment work."
+      "summary": "Delivered freelance web development, networking and deployment work.",
+      "current": false
     }
   ],
   "capabilities": [
     {
       "id": "interface",
       "label": "Interface",
-      "code": "01",
       "title": "The part people experience.",
       "copy": "Responsive frontend interfaces and UI/UX implementation for websites and applications, with clear navigation, accessible controls and maintainable components.",
       "tech": [
@@ -73,7 +84,6 @@
     {
       "id": "application",
       "label": "Application",
-      "code": "02",
       "title": "From interaction to logic.",
       "copy": "Full-stack web applications, backend APIs, database integration and administration tools. CRM, CMS and business workflows are scoped around the records and actions people need.",
       "tech": [
@@ -91,7 +101,6 @@
     {
       "id": "infrastructure",
       "label": "Infrastructure",
-      "code": "03",
       "title": "Give the software a home.",
       "copy": "Linux servers, containers, virtualization and deployment workflows that give websites and self-hosted applications an appropriate runtime.",
       "tech": [
@@ -108,7 +117,6 @@
     {
       "id": "operations",
       "label": "Operations",
-      "code": "04",
       "title": "Understand what happens next.",
       "copy": "Workflow automation, operational visibility, networking, monitoring and technical troubleshooting, supported by hands-on projects and clearly identified learning work.",
       "tech": [
@@ -128,7 +136,7 @@
       "id": "host",
       "label": "pve0",
       "title": "The physical foundation",
-      "copy": "Lenovo ThinkCentre M710q · Intel Core i5-7500 · 16 GB DDR4 · 2 TB SSD. Running Proxmox VE to explore virtualization, storage, deployment, monitoring, and backups."
+      "copy": "Lenovo ThinkCentre M710q · Intel Core i5-7500 · 32 GB DDR4 · 2 TB SSD. Running Proxmox VE to explore virtualization, storage, deployment, monitoring, and backups."
     },
     {
       "id": "guests",
@@ -147,6 +155,124 @@
       "label": "Storage & backup",
       "title": "Building for continuity",
       "copy": "A 2 TB SSD on the host, NFS in the service environment, and TrueNAS for backup. A practical learning environment for storage and system reliability."
+    }
+  ],
+  "learning": [
+    {
+      "period": "2025–2026",
+      "provider": "Skillshare",
+      "focus": "Backend Development & API Integration",
+      "category": "Computer Science coursework",
+      "description": "Developed practical backend and API integration skills, covering server-side programming, databases, authentication and secure connections between applications and external services.",
+      "skills": [
+        "Backend development",
+        "Server-side programming",
+        "RESTful APIs",
+        "Database management",
+        "Authentication",
+        "Secure data exchange",
+        "Third-party service integration",
+        "Full-stack application integration"
+      ]
+    },
+    {
+      "period": "2023–2024",
+      "provider": "Skillshare",
+      "focus": "API Development & Integration",
+      "category": "Computer Science coursework",
+      "description": "Focused on RESTful API development, JSON, authentication and third-party integrations, including payment services, database connections and workflow automation.",
+      "skills": [
+        "API development",
+        "RESTful APIs",
+        "JSON",
+        "API integration",
+        "Payment gateway integration",
+        "Authentication",
+        "Database connections",
+        "Backend services",
+        "Workflow automation"
+      ]
+    },
+    {
+      "period": "2023",
+      "provider": "Hack The Box",
+      "focus": "Cybersecurity Training",
+      "category": "Free online coursework",
+      "description": "Explored cybersecurity concepts through free Hack The Box training and self-directed practical learning.",
+      "skills": [
+        "General cybersecurity learning and practice"
+      ]
+    },
+    {
+      "period": "2021–2022",
+      "provider": "Skillshare",
+      "focus": "WordPress Development",
+      "category": "Coursework",
+      "description": "Built a foundation in WordPress development, including themes, plugins, CMS customization, responsive design, performance optimization and troubleshooting.",
+      "skills": [
+        "WordPress development",
+        "Website design",
+        "Theme management",
+        "WordPress plugins",
+        "Website customization",
+        "Content Management Systems",
+        "Responsive design",
+        "Performance optimization",
+        "Troubleshooting"
+      ]
+    },
+    {
+      "period": "2020",
+      "provider": "Skillshare",
+      "focus": "Full-Stack Web Development Foundations",
+      "category": "Computer Science coursework",
+      "description": "Studied full-stack web development fundamentals and applied frontend, backend and database concepts to build a first full-stack website.",
+      "skills": [
+        "Full-stack web development",
+        "Frontend development",
+        "Backend development",
+        "Database fundamentals",
+        "Programming fundamentals",
+        "Problem-solving",
+        "Project development"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "name": "EmailBlast - SMTP",
+      "stage": "Planned",
+      "description": "A customizable enterprise email campaign management system designed for sending templated emails to contact groups, managing multiple SMTP senders, tracking delivery status, and running paced campaigns automatically in the background.",
+      "capabilities": [
+        "Templated emails",
+        "Multiple SMTP senders",
+        "Delivery tracking",
+        "Automated campaigns"
+      ]
+    },
+    {
+      "name": "VaultNote",
+      "stage": "In Development",
+      "description": "A privacy-focused web application for storing notes, documents, credentials, and important information in an organized and encrypted workspace.",
+      "capabilities": [
+        "Categories",
+        "Search",
+        "Tagging",
+        "Attachments",
+        "Encryption"
+      ]
+    },
+    {
+      "name": "InvoiceFlow",
+      "stage": "Planned",
+      "description": "A modern client and invoice management platform for freelancers and small businesses.",
+      "capabilities": [
+        "Quotations",
+        "Invoices",
+        "Payment tracking",
+        "Client records",
+        "Document generation"
+      ]
     }
   ]
 }

@@ -1,51 +1,81 @@
-import EditorialPage, { editorialMetadata } from "@/components/EditorialPage";
-import InquiryForm from "@/components/InquiryForm";
+import type { Metadata } from "next";
+import { ArrowUpRight, Mail } from "lucide-react";
+import "@/styles/pages.css";
+import "@/styles/contact.css";
+import A from "@/components/ui/A";
+import Crumbs from "@/components/ui/Crumbs";
+import JsonLd from "@/components/ui/JsonLd";
+import InquiryForm from "@/components/forms/InquiryForm";
 import { profile } from "@/lib/content";
-export const metadata = editorialMetadata("contact");
+import { contactChannels } from "@/lib/site";
+import { breadcrumbSchema, graph, pageMetadata, refs, webPageSchema } from "@/lib/seo";
+
+const title = "Hire a Web Developer in the Philippines | J0hnvexcoder";
+const description = "Hire a freelance full-stack web developer in the Philippines. Send John Angelo De Joya your project scope, budget and timeline; remote clients welcome.";
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Contact", path: "/contact/" },
+];
+
+export const metadata: Metadata = pageMetadata({ title, description, path: "/contact/", card: "contact" });
+
 export default function ContactPage() {
   return (
-    <EditorialPage id="contact">
-      <div className="consultation-layout">
-        <aside className="consultation-note">
-          <h2>A considered start.</h2>
-          <p>
-            A useful brief explains the audience, the goal and what is getting
-            in the way. Links to your current site or reference work help.
-          </p>
-          <p>
-            Share a budget range and currency if useful. These details help
-            scope a conversation; they are not a service price or commitment.
-          </p>
-          <a
-            className="text-link"
-            href={`mailto:${profile.email}`}
-            data-ga-event="contact_email_click"
-            data-ga-location="contact"
-          >
-            {profile.email} ↗
-          </a>
-          <div className="consultation-steps">
-            <h3>What happens next</h3>
-            <ol>
-              <li>I review your goals and existing work.</li>
-              <li>We clarify scope, constraints and fit.</li>
-              <li>We discuss a practical next step.</li>
-            </ol>
+    <>
+      <JsonLd json={graph({ ...webPageSchema({ path: "/contact/", name: title, description, type: "ContactPage" }), about: refs.person }, breadcrumbSchema(trail))} />
+      <header className="page-head page-head--short">
+        <div className="wrap">
+          <Crumbs trail={trail} />
+          <h1>Tell me about the project.</h1>
+          <p className="lede">Choose what you need and describe it in your own words. Budget, timeline and the rest are optional; send what you know and I will ask about anything missing. I work remotely from Bulacan, Philippines (UTC+8) with businesses in the Philippines and teams abroad.</p>
+        </div>
+      </header>
+      <section className="section--list" aria-label="Project inquiry">
+        <div className="wrap contact">
+          <div className="contact__form">
+            <InquiryForm />
           </div>
-          <p className="contact-note">
-            Philippines · UTC+8
-            <br />
-            Remote collaboration by arrangement.
-          </p>
-        </aside>
-        <section className="consultation-form" aria-labelledby="brief-title">
-          <h2 id="brief-title">Your project brief.</h2>
-          <p className="inquiry-hint">
-            Fields marked * are required. Planning details are optional.
-          </p>
-          <InquiryForm source="contact_page" />
-        </section>
-      </div>
-    </EditorialPage>
+          <aside className="contact__side" aria-label="Other ways to reach me">
+            <section aria-labelledby="after-title">
+              <h2 id="after-title">After you send it</h2>
+              <ol className="contact__steps">
+                <li>Your inquiry is delivered to my inbox.</li>
+                <li>I read it and reply to the email address you gave.</li>
+                <li>We agree the scope together before any work starts.</li>
+              </ol>
+            </section>
+            <section aria-labelledby="direct-title">
+              <h2 id="direct-title">Or reach me directly</h2>
+              <ul className="contact__channels">
+                {contactChannels.map((channel) => (
+                  <li key={channel.id}>
+                    <a
+                      href={channel.href}
+                      {...(channel.id === "email"
+                        ? { "data-ev": "contact_email_click", "data-ev-location": "contact-page" }
+                        : { target: "_blank", rel: "noopener noreferrer", "data-ev": "contact_social_click", "data-ev-network": channel.id, "data-ev-location": "contact-page" })}
+                    >
+                      <span>{channel.label}</span>
+                      <b>{channel.text}</b>
+                      {channel.id === "email" ? <Mail size={16} aria-hidden="true" /> : <ArrowUpRight size={16} aria-hidden="true" />}
+                      {channel.id !== "email" && <span className="sr-only"> (opens in a new tab)</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section aria-labelledby="where-title">
+              <h2 id="where-title">Where I work</h2>
+              <p>
+                {profile.location}, {profile.timezone}. I work with businesses in the Philippines and with remote teams.
+              </p>
+              <p>
+                Not sure which service fits? <A href="/services/">Compare the services</A> first, or just describe the problem.
+              </p>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </>
   );
 }

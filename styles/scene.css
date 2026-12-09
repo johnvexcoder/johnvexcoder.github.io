@@ -1,0 +1,225 @@
+/* Shared drawing language for diagrams, service scenes and the hero environment. */
+.dg,
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-body);
+  overflow: visible;
+}
+.wire {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.25;
+}
+.sig {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 1;
+  stroke-dashoffset: 0.1;
+  opacity: 0;
+}
+.sig--amber {
+  stroke: var(--amber);
+}
+/* Signals start only once their diagram has finished drawing. */
+html[data-motion="full"] [data-drawn] .sig {
+  animation: sig 4.4s linear infinite;
+}
+@keyframes sig {
+  0% {
+    stroke-dashoffset: 0.1;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  68%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+.node rect,
+.term rect {
+  fill: #0f1a2a;
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+}
+.node--strong > rect:first-child {
+  fill: #13233a;
+  stroke: var(--blue);
+}
+.node__t {
+  fill: var(--text);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.node__t--s {
+  font-size: 14px;
+}
+.node__s,
+.dg-cap {
+  fill: var(--text-mute);
+  font-size: 12px;
+}
+.term path {
+  fill: none;
+  stroke: var(--line);
+}
+.term circle {
+  fill: #23344d;
+}
+.dg-line {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.dg-area {
+  fill: rgba(118, 183, 255, 0.1);
+}
+.dg-dot {
+  fill: #13233a;
+  stroke: var(--blue);
+  stroke-width: 1.5;
+}
+.dg-dot--on {
+  fill: var(--blue);
+}
+html[data-motion="full"] .dg-dot--on {
+  animation: pulse 2.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.node rect.dg-chip {
+  fill: rgba(118, 183, 255, 0.22);
+  stroke: var(--blue);
+  stroke-width: 1;
+}
+.dg--compact .node__s,
+.dg--compact .dg-cap {
+  display: none;
+}
+.dg--compact .node__t {
+  font-size: 18px;
+}
+
+/* Python-Keybr */
+.keybr__line {
+  fill: #5d6d85;
+  font-family: var(--font-mono);
+  font-size: 20px;
+}
+.keybr__line--typed {
+  fill: var(--blue);
+}
+.keybr__reveal {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  transform: scaleX(0.45);
+}
+.keybr__caret {
+  fill: var(--text);
+  transform: translateX(167px);
+}
+html[data-motion="full"] .keybr__reveal {
+  animation: keybr-type 9s steps(31) infinite;
+}
+html[data-motion="full"] .keybr__caret {
+  animation: keybr-caret 9s steps(31) infinite;
+}
+@keyframes keybr-type {
+  0% {
+    transform: scaleX(0);
+  }
+  78%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes keybr-caret {
+  0% {
+    transform: translateX(0);
+  }
+  78%,
+  100% {
+    transform: translateX(372px);
+  }
+}
+.keybr__key rect {
+  fill: #0d1522;
+  stroke: var(--line);
+}
+.keybr__key text {
+  fill: #5d6d85;
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+.keybr__key--on rect {
+  fill: rgba(118, 183, 255, 0.1);
+  stroke: var(--blue);
+}
+.keybr__key--on text {
+  fill: var(--text);
+}
+
+/* DistroZSH */
+.zsh__distro {
+  opacity: 0;
+}
+.zsh__distro[data-first] {
+  opacity: 1;
+}
+.zsh__distro rect {
+  fill: rgba(118, 183, 255, 0.14);
+  stroke: var(--blue);
+}
+.zsh__distro text {
+  fill: var(--text);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+}
+html[data-motion="full"] .zsh__distro {
+  opacity: 0;
+  animation: zsh-cycle 12s linear infinite;
+}
+@keyframes zsh-cycle {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  25%,
+  97% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.zsh__path,
+.zsh__mark,
+.zsh__ghost {
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+.zsh__path {
+  fill: var(--text-soft);
+}
+.zsh__mark {
+  fill: var(--blue);
+}
+.zsh__ghost {
+  fill: #54647c;
+}

@@ -1,85 +1,53 @@
-import http from "node:http";
-import fs from "node:fs/promises";
-import path from "node:path";
-const root = path.resolve("out");
-const port = Number(process.env.PORT || 3003);
-if (!Number.isInteger(port) || port < 1 || port > 65535)
-  throw new Error("Invalid PORT");
-try {
-  await fs.access(path.join(root, "index.html"));
-} catch {
-  throw new Error("Run npm run build before npm start.");
-}
+// Serves the static export the way GitHub Pages does: directory indexes, a redirect to the
+// trailing-slash form, and 404.html with a real 404 status. Usage: node scripts/serve.mjs [port]
+import { createServer } from "node:http";
+import { createReadStream, existsSync, statSync } from "node:fs";
+import { extname, join, normalize, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(fileURLToPath(new URL("../out", import.meta.url)));
 const types = {
-  ".html": "text/html; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".json": "application/json",
-  ".txt": "text/plain; charset=utf-8",
-  ".md": "text/markdown; charset=utf-8",
-  ".xml": "application/xml",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".webp": "image/webp",
-  ".woff2": "font/woff2",
-  ".ttf": "font/ttf",
-  ".pdf": "application/pdf",
-  ".ico": "image/x-icon",
-  ".mp4": "video/mp4",
+  ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8", ".xml": "application/xml; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
+  ".webp": "image/webp", ".avif": "image/avif", ".ico": "image/x-icon", ".woff2": "font/woff2", ".pdf": "application/pdf", ".webmanifest": "application/manifest+json",
 };
-const server = http.createServer(async (req, res) => {
-  try {
-    if (!["GET", "HEAD"].includes(req.method)) {
-      res.writeHead(405, { Allow: "GET, HEAD" });
-      res.end();
-      return;
-    }
-    const pathname = decodeURIComponent(
-      new URL(req.url, "http://localhost").pathname,
-    );
-    let target = path.resolve(root, `.${pathname}`);
-    if (target !== root && !target.startsWith(root + path.sep)) {
-      res.writeHead(403);
-      res.end();
-      return;
-    }
-    let stat;
+
+export function startServer(port = 4173, host = "127.0.0.1") {
+  const server = createServer((req, res) => {
+    const url = new URL(req.url ?? "/", "http://localhost");
+    let pathname;
     try {
-      stat = await fs.stat(target);
-      if (stat.isDirectory()) target = path.join(target, "index.html");
-      stat = await fs.stat(target);
+      pathname = decodeURIComponent(url.pathname);
     } catch {
-      res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
-      res.end(
-        req.method === "HEAD"
-          ? undefined
-          : await fs.readFile(path.join(root, "404.html")),
-      );
-      return;
+      pathname = "/";
     }
-    if (!stat.isFile()) {
-      res.writeHead(404);
-      res.end();
-      return;
+    const target = normalize(join(root, pathname));
+    const send = (file, status = 200) => {
+      res.writeHead(status, { "content-type": types[extname(file)] ?? "application/octet-stream", "cache-control": "no-store" });
+      if (req.method === "HEAD") return void res.end();
+      createReadStream(file).pipe(res);
+    };
+    if (target !== root && !target.startsWith(root + "/")) return send(join(root, "404.html"), 404);
+    if (existsSync(target) && statSync(target).isDirectory()) {
+      if (!pathname.endsWith("/")) {
+        res.writeHead(301, { location: pathname + "/" + url.search });
+        return void res.end();
+      }
+      const index = join(target, "index.html");
+      return existsSync(index) ? send(index) : send(join(root, "404.html"), 404);
     }
-    res.writeHead(200, {
-      "Content-Type": types[path.extname(target)] || "application/octet-stream",
-      "Content-Length": stat.size,
-      "Cache-Control": pathname.startsWith("/_next/static/")
-        ? "public, max-age=31536000, immutable"
-        : "no-cache",
-      "X-Content-Type-Options": "nosniff",
-    });
-    res.end(req.method === "HEAD" ? undefined : await fs.readFile(target));
-  } catch {
-    res.writeHead(400);
-    res.end("Bad request");
+    if (existsSync(target)) return send(target);
+    send(join(root, "404.html"), 404);
+  });
+  return new Promise((done) => server.listen(port, host, () => done(server)));
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  if (!existsSync(root)) {
+    console.error("No export found. Run `npm run build` first.");
+    process.exit(1);
   }
-});
-server.listen(port, "127.0.0.1", () =>
-  console.log(`Static portfolio preview: http://127.0.0.1:${port}`),
-);
-for (const signal of ["SIGINT", "SIGTERM"])
-  process.on(signal, () => server.close(() => process.exit(0)));
+  const port = Number(process.argv[2] || process.env.PORT || 4173);
+  await startServer(port);
+  console.log(`Serving out/ at http://127.0.0.1:${port}`);
+}

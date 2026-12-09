@@ -1,0 +1,132 @@
+/* ---------- 404: Signal Lost ---------- */
+.lost {
+  display: grid;
+  align-items: center;
+  min-height: min(760px, calc(100dvh - var(--header-h) - var(--header-top)));
+  padding-block: clamp(28px, 5vw, 64px) var(--section);
+}
+.lost__inner {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.lost__scene {
+  width: min(720px, 100%);
+  height: auto;
+  margin-bottom: 4px;
+}
+.lost__wire {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+.lost__wire--dead {
+  stroke-dasharray: 3 7;
+  opacity: 0.7;
+}
+.lost__sig {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.16 1;
+  stroke-dashoffset: -0.84;
+}
+.lost__spark path {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.lost__node rect {
+  fill: #0f1a2a;
+  stroke: var(--blue);
+  stroke-width: 1.4;
+}
+.lost__node circle {
+  fill: var(--blue);
+}
+.lost__node--missing rect {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-dasharray: 5 6;
+}
+.lost__node--missing path {
+  fill: none;
+  stroke: #4a5d7a;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.lost__code {
+  fill: #1a2740;
+  font-family: var(--font-display);
+  font-size: 84px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.lost__label {
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+.lost h1 {
+  font-size: var(--step-5);
+}
+.lost .lede {
+  max-width: 48ch;
+}
+.lost .actions {
+  justify-content: center;
+  margin-top: 6px;
+}
+.lost__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 22px;
+  margin-top: 6px;
+}
+.lost__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-soft);
+  text-underline-offset: 0.3em;
+}
+.lost__links a:hover {
+  color: var(--text);
+}
+html[data-motion="full"] .lost__sig {
+  animation: lost-sig 3.8s var(--ease-in-out) infinite;
+}
+html[data-motion="full"] .lost__spark {
+  animation: lost-spark 3.8s linear infinite;
+}
+@keyframes lost-sig {
+  0% {
+    stroke-dashoffset: 0.16;
+    opacity: 1;
+  }
+  52% {
+    stroke-dashoffset: -0.84;
+    opacity: 1;
+  }
+  58%,
+  100% {
+    stroke-dashoffset: -0.84;
+    opacity: 0;
+  }
+}
+@keyframes lost-spark {
+  0%,
+  50%,
+  66%,
+  100% {
+    opacity: 0;
+  }
+  54%,
+  60% {
+    opacity: 1;
+  }
+}

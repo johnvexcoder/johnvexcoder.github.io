@@ -1,0 +1,45 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { parseConsent, sanitizeEvent, sanitizePath, ownedCookie, events } from "../../lib/analytics-core.ts";
+
+test("only an explicit stored choice counts as consent", () => {
+  assert.equal(parseConsent("granted"), "granted");
+  assert.equal(parseConsent("denied"), "denied");
+  for (const value of [null, undefined, "", "true", "yes", "GRANTED", 1, {}]) assert.equal(parseConsent(value), null);
+});
+
+test("events outside the allowlist are dropped", () => {
+  assert.equal(sanitizeEvent("form_message", { text: "hello" }), null);
+  assert.equal(sanitizeEvent("__proto__", {}), null);
+  assert.deepEqual(sanitizeEvent("review_submitted", { anything: "x" }), {});
+});
+
+test("only allowlisted parameters with identifier-like values are kept", () => {
+  assert.deepEqual(sanitizeEvent("service_inquiry_click", { service_id: "business-websites", location: "hero", email: "ana@example.com" }), { service_id: "business-websites", location: "hero" });
+});
+
+test("personal or free-text values can never be sent", () => {
+  const personal = ["ana@example.com", "Ana Reyes", "+63 933 104 5271", "https://example.com/?email=a@b.co", "hello world", "x".repeat(61), "", 42, null, { a: 1 }];
+  for (const value of personal) assert.deepEqual(sanitizeEvent("contact_submission_success", { form_source: value }), {}, String(value));
+});
+
+test("no event accepts a parameter that could carry personal data", () => {
+  const names = new Set(Object.values(events).flat());
+  for (const name of names) assert.doesNotMatch(name, /name|email|phone|message|text|query|url|address|ip/i, name);
+});
+
+test("page views report known routes only, never the raw address", () => {
+  const known = ["/", "/about/", "/projects/alpha/"];
+  assert.equal(sanitizePath("/", known), "/");
+  assert.equal(sanitizePath("/about", known), "/about/");
+  assert.equal(sanitizePath("/projects/alpha/", known), "/projects/alpha/");
+  for (const path of ["/reset/token-123/", "/contact/?email=ana@example.com", "/about/ana@example.com", "/nope"]) assert.equal(sanitizePath(path, known), "/404/");
+});
+
+test("only this site's analytics cookies are removed on withdrawal", () => {
+  assert.ok(ownedCookie("j0portfolio_ga", "j0portfolio", "G-ABC123"));
+  assert.ok(ownedCookie("j0portfolio_ga_ABC123", "j0portfolio", "G-ABC123"));
+  assert.ok(ownedCookie("_ga", "j0portfolio", "G-ABC123"));
+  assert.ok(ownedCookie("_ga_ABC123", "j0portfolio", "G-ABC123"));
+  for (const name of ["session", "_ga_OTHER", "j0portfolio", "theme", "_gid_other"]) assert.equal(ownedCookie(name, "j0portfolio", "G-ABC123"), false, name);
+});

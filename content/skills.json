@@ -1,0 +1,26 @@
+{
+  "categories": [
+    { "id": "frontend", "name": "Frontend Development", "items": ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Vite", "GSAP", "Three.js", "Motion (Framer Motion)", "Zustand"] },
+    { "id": "backend", "name": "Backend & APIs", "items": ["Node.js", "Express.js", "Python", "PHP", "Java", "REST APIs", "WebSockets", "Authentication", "Zod"] },
+    { "id": "data", "name": "Databases & Storage", "items": ["PostgreSQL", "MySQL", "SQLite", "Redis", "IndexedDB", "localStorage"] },
+    { "id": "cms", "name": "CMS & Business Systems", "items": ["WordPress", "CMS", "CRM", "Admin Dashboards", "Internal Tools", "Business Applications"] },
+    { "id": "design", "name": "UI/UX & Design Tools", "items": ["Figma", "Canva", "UI/UX Design", "Responsive Design", "Design Systems"] },
+    { "id": "infrastructure", "name": "Servers & Infrastructure", "items": ["Linux", "Fedora", "Debian", "Ubuntu", "Docker", "Proxmox", "Nginx", "Bash", "Cloudflare", "Vercel", "Netlify", "Hostinger", "GitHub Pages"] },
+    { "id": "security", "name": "Security & Networking", "items": ["Tailscale", "AdGuard Home", "Uptime Kuma", "Networking"] },
+    { "id": "tooling", "name": "Development & AI Tools", "items": ["Git", "GitHub", "VS Code", "Playwright", "ChatGPT", "Codex", "Claude", "OpenCode"] }
+  ],
+  "icons": {
+    "HTML5": "html5", "CSS3": "css3", "JavaScript": "javascript", "TypeScript": "typescript", "React": "react", "Next.js": "nextjs",
+    "Tailwind CSS": "tailwindcss", "Vite": "vite", "GSAP": "gsap", "Three.js": "threejs", "Motion (Framer Motion)": "framermotion", "Zustand": "zustand",
+    "Node.js": "nodejs", "Express.js": "express", "Python": "python", "PHP": "php", "Java": "java", "Zod": "zod",
+    "PostgreSQL": "postgresql", "MySQL": "mysql", "SQLite": "sqlite", "Redis": "redis", "WordPress": "wordpress",
+    "Figma": "figma", "Linux": "linux", "Fedora": "fedora", "Debian": "debian", "Ubuntu": "ubuntu", "Docker": "docker", "Proxmox": "proxmox",
+    "Nginx": "nginx", "Bash": "bash", "Cloudflare": "cloudflare", "Vercel": "vercel", "Netlify": "netlify", "Hostinger": "hostinger",
+    "GitHub Pages": "github", "Tailscale": "tailscale", "AdGuard Home": "adguard", "Uptime Kuma": "uptimekuma",
+    "Git": "git", "GitHub": "github", "VS Code": "vscode", "Playwright": "playwright", "ChatGPT": "chatgpt", "Codex": "codex", "Claude": "claude", "OpenCode": "opencode"
+  },
+  "marquee": {
+    "top": ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Vite", "GSAP", "Three.js", "Node.js", "Express.js", "Python", "PHP", "Java", "WordPress", "Figma", "PostgreSQL", "MySQL", "SQLite", "Redis"],
+    "bottom": ["Linux", "Fedora", "Debian", "Ubuntu", "Docker", "Proxmox", "Nginx", "Bash", "Tailscale", "Cloudflare", "Vercel", "Netlify", "Hostinger", "Git", "GitHub", "VS Code", "Playwright", "ChatGPT", "Codex", "Claude", "OpenCode"]
+  }
+}

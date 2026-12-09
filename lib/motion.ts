@@ -1,48 +1,58 @@
-/** Measured, continuous down/hold/up screenshot cycle. */
-export function panPosition(maximum: number, phase: number): number {
-  if (maximum <= 20) return 0;
-  const travel = Math.max(12000, (maximum / 42) * 1000);
-  const cycle = travel * 2 + 3200;
-  const t = ((phase % cycle) + cycle) % cycle;
-  if (t < 1600) return 0;
-  if (t < 1600 + travel) return ((t - 1600) / travel) * maximum;
-  if (t < 3200 + travel) return maximum;
-  return (1 - (t - 3200 - travel) / travel) * maximum;
+/** Set only when a visitor asks this site to reduce animation. Absent means "follow the device setting". */
+export const MOTION_KEY = "j0-motion";
+/** The homepage introduction plays once per browser session. */
+export const INTRO_KEY = "j0-intro";
+
+/**
+ * Runs before first paint (inlined in <head>). Animation is reduced when the device asks for it
+ * (prefers-reduced-motion) or when the visitor chose it in the footer's Accessibility dialog.
+ */
+export const motionBootstrap = `(()=>{try{var d=document.documentElement,s=null;try{s=localStorage.getItem('${MOTION_KEY}')}catch(e){}var r=s==='reduce'||matchMedia('(prefers-reduced-motion: reduce)').matches;d.dataset.motion=r?'reduce':'full';if(!r){d.dataset.reveal='pending';setTimeout(function(){if(d.dataset.reveal==='pending')d.dataset.reveal='off'},3500);if(location.pathname==='/'){try{if(!sessionStorage.getItem('${INTRO_KEY}')){sessionStorage.setItem('${INTRO_KEY}','1');d.dataset.intro='run';setTimeout(function(){d.dataset.intro='done'},2600)}}catch(e){}}}}catch(e){}})();`;
+
+export const motionAllowed = () => typeof document !== "undefined" && document.documentElement.dataset.motion !== "reduce";
+
+const deviceQuery = () => window.matchMedia("(prefers-reduced-motion: reduce)");
+const stored = () => {
+  try {
+    return localStorage.getItem(MOTION_KEY) === "reduce";
+  } catch {
+    return false;
+  }
+};
+
+/** Applies the device setting and the stored choice to the document, then tells every listener. */
+function apply() {
+  const reduce = stored() || deviceQuery().matches;
+  const root = document.documentElement;
+  root.dataset.motion = reduce ? "reduce" : "full";
+  if (reduce) root.dataset.reveal = "off";
+  window.dispatchEvent(new Event("j0:motion"));
 }
-/** Resume from the actual user position, rather than jumping to an old frame. */
-export function panPhase(maximum: number, position: number): number {
-  const travel = Math.max(12000, (maximum / 42) * 1000);
-  return (
-    1600 + travel * Math.max(0, Math.min(1, maximum ? position / maximum : 0))
-  );
+
+/** The one site-wide choice: reduce animation here, or go back to following the device. */
+export function setReduceAnimation(reduce: boolean) {
+  try {
+    if (reduce) localStorage.setItem(MOTION_KEY, "reduce");
+    else localStorage.removeItem(MOTION_KEY);
+  } catch {
+    /* the choice lasts for this page only */
+  }
+  apply();
 }
-export function loopCopies(groupWidth: number, viewportWidth: number): number {
-  return groupWidth > 0
-    ? Math.max(1, Math.ceil(viewportWidth / groupWidth))
-    : 1;
+
+let watchingDevice = false;
+
+/** Listeners hear one "j0:motion" event per change, however many of them there are. */
+export function subscribeMotion(callback: () => void) {
+  if (!watchingDevice) {
+    // One listener for the device setting, for the life of the page. It re-applies and announces the change once.
+    watchingDevice = true;
+    deviceQuery().addEventListener("change", apply);
+  }
+  window.addEventListener("j0:motion", callback);
+  return () => window.removeEventListener("j0:motion", callback);
 }
-export function loopDuration(groupWidth: number): number {
-  return (groupWidth / 28) * 1000;
-}
-/** Identical neighboring groups let either scrub direction cross the seam. */
-export function loopOffset(offset: number, width: number): number {
-  return width > 0 ? ((offset % width) + width) % width : 0;
-}
-/** Converging sections meet with a bounded rebound, then settle without drift. */
-export function assemblyState(input: number): {
-  progress: number;
-  offset: number;
-  impact: number;
-} {
-  const progress = Math.max(0, Math.min(1, input));
-  if (progress === 1) return { progress: 1, offset: 0, impact: 0 };
-  const eased = 1 - Math.pow(1 - progress, 3);
-  const contact = Math.max(0, (progress - 0.55) / 0.45);
-  const rebound =
-    Math.sin(contact * Math.PI * 2) * Math.pow(1 - contact, 2) * 0.12;
-  return {
-    progress,
-    offset: 1 - eased - rebound,
-    impact: Math.sin(contact * Math.PI) * (1 - contact),
-  };
-}
+/** True when the visitor has asked this site to reduce animation. */
+export const reduceChosen = () => stored();
+/** True when the device itself asks for reduced motion. */
+export const deviceReduces = () => deviceQuery().matches;

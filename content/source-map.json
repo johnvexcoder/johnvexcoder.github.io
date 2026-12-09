@@ -1,0 +1,559 @@
+{
+  "projects": {
+    "atlas-enterprise": {
+      "projects": "content/projects.json#atlas-enterprise",
+      "caseStudy": "content/case-studies.json#atlas-enterprise"
+    },
+    "homelab-os": {
+      "projects": "content/projects.json#homelab-os",
+      "caseStudy": "content/case-studies.json#homelab-os"
+    },
+    "homelab-agent": {
+      "projects": "content/projects.json#homelab-agent",
+      "caseStudy": "content/case-studies.json#homelab-agent"
+    },
+    "compressme": {
+      "projects": "content/projects.json#compressme",
+      "caseStudy": "content/case-studies.json#compressme"
+    },
+    "jenica-portfolio": {
+      "projects": "content/projects.json#jenica-portfolio",
+      "caseStudy": "content/case-studies.json#jenica-portfolio"
+    },
+    "movieflix": {
+      "projects": "content/projects.json#movieflix",
+      "caseStudy": "content/case-studies.json#movieflix"
+    },
+    "donut-house": {
+      "projects": "content/projects.json#donut-house",
+      "caseStudy": "content/case-studies.json#donut-house"
+    },
+    "jaron-portfolio": {
+      "projects": "content/projects.json#jaron-portfolio",
+      "caseStudy": "content/case-studies.json#jaron-portfolio"
+    },
+    "your-coffee": {
+      "projects": "content/projects.json#your-coffee",
+      "caseStudy": "content/case-studies.json#your-coffee"
+    },
+    "python-keybr": {
+      "projects": "content/projects.json#python-keybr",
+      "caseStudy": "content/case-studies.json#python-keybr"
+    },
+    "distrozsh": {
+      "projects": "content/projects.json#distrozsh",
+      "caseStudy": "content/case-studies.json#distrozsh"
+    },
+    "starbucks-portal": {
+      "projects": "content/projects.json#starbucks-portal",
+      "caseStudy": "content/case-studies.json#starbucks-portal"
+    },
+    "smart-expense": {
+      "projects": "content/projects.json#smart-expense",
+      "caseStudy": "content/case-studies.json#smart-expense"
+    },
+    "monthsary": {
+      "projects": "content/projects.json#monthsary",
+      "caseStudy": "content/case-studies.json#monthsary"
+    },
+    "johnvex-winops": {
+      "projects": "content/projects.json#johnvex-winops",
+      "caseStudy": "content/case-studies.json#johnvex-winops"
+    },
+    "jnglo": {
+      "projects": "content/projects.json#jnglo",
+      "caseStudy": "content/case-studies.json#jnglo"
+    },
+    "arkosenyo": {
+      "projects": "content/projects.json#arkosenyo",
+      "caseStudy": "content/case-studies.json#arkosenyo"
+    },
+    "taitechmarine": {
+      "projects": "content/projects.json#taitechmarine",
+      "caseStudy": "content/case-studies.json#taitechmarine"
+    },
+    "shoesonthego": {
+      "projects": "content/projects.json#shoesonthego",
+      "caseStudy": "content/case-studies.json#shoesonthego"
+    },
+    "archeon": {
+      "projects": "content/projects.json#archeon",
+      "caseStudy": "content/case-studies.json#archeon"
+    },
+    "bedrock": {
+      "projects": "content/projects.json#bedrock",
+      "caseStudy": "content/case-studies.json#bedrock"
+    },
+    "aurvel": {
+      "projects": "content/projects.json#aurvel",
+      "caseStudy": "content/case-studies.json#aurvel"
+    },
+    "rajt-marine-services": {
+      "projects": "content/projects.json#rajt-marine-services",
+      "caseStudy": "content/case-studies.json#rajt-marine-services"
+    },
+    "aurevia": {
+      "projects": "content/projects.json#aurevia",
+      "caseStudy": "content/case-studies.json#aurevia"
+    },
+    "voyara": {
+      "projects": "content/projects.json#voyara",
+      "caseStudy": "content/case-studies.json#voyara"
+    },
+    "aurelia": {
+      "projects": "content/projects.json#aurelia",
+      "caseStudy": "content/case-studies.json#aurelia"
+    }
+  },
+  "services": {
+    "business-websites": "content/services.json#pages.business-websites",
+    "website-redesign": "content/services.json#pages.website-redesign",
+    "technical-seo": "content/services.json#pages.technical-seo",
+    "cms-solutions": "content/services.json#pages.cms-solutions",
+    "crm-development": "content/services.json#pages.crm-development",
+    "admin-dashboard-development": "content/services.json#pages.admin-dashboard-development",
+    "portfolio-websites": "content/services.json#pages.portfolio-websites",
+    "booking-systems": "content/services.json#pages.booking-systems",
+    "custom-solutions": "content/services.json#pages.custom-solutions"
+  },
+  "assets": [
+    {
+      "from": "public/source/projects/atlas-enterprise/atlas-enterprise-capture.webp",
+      "to": "assets/masters/projects/atlas-enterprise.webp"
+    },
+    {
+      "from": "public/source/projects/atlas-enterprise/atlas-company-selection.webp",
+      "to": "assets/masters/projects/atlas-enterprise-2.webp"
+    },
+    {
+      "from": "public/source/projects/atlas-enterprise/atlas-customers.webp",
+      "to": "assets/masters/projects/atlas-enterprise-3.webp"
+    },
+    {
+      "from": "public/source/projects/atlas-enterprise/atlas-operations.webp",
+      "to": "assets/masters/projects/atlas-enterprise-4.webp"
+    },
+    {
+      "from": "public/source/projects/nexora-icon.webp",
+      "to": "assets/masters/logos/nexora.webp"
+    },
+    {
+      "from": "public/source/projects/nexora-icon.webp",
+      "to": "assets/masters/logos/nexora.webp"
+    },
+    {
+      "from": "public/source/projects/compressme/compressme-screenshot.png",
+      "to": "assets/masters/projects/compressme.png"
+    },
+    {
+      "from": "public/source/projects/compressme/compressme-icon.png",
+      "to": "assets/masters/logos/compressme.png"
+    },
+    {
+      "from": "public/source/projects/jenica-portfolio/jenica-portfolio-scroll.webp",
+      "to": "assets/masters/projects/jenica-portfolio.webp"
+    },
+    {
+      "from": "public/source/projects/jenica-portfolio/favicon.svg",
+      "to": "assets/masters/logos/jenica-portfolio.svg"
+    },
+    {
+      "from": "public/source/projects/movieflix/movieflix-ss.png",
+      "to": "assets/masters/projects/movieflix.png"
+    },
+    {
+      "from": "public/source/projects/movieflix/logo.svg",
+      "to": "assets/masters/logos/movieflix.svg"
+    },
+    {
+      "from": "public/source/projects/donut-house/donut-house.png",
+      "to": "assets/masters/projects/donut-house.png"
+    },
+    {
+      "from": "public/source/projects/jaron-portfolio/jaron-portfolio-scroll.webp",
+      "to": "assets/masters/projects/jaron-portfolio.webp"
+    },
+    {
+      "from": "public/source/projects/jaron-portfolio/favicon.svg",
+      "to": "assets/masters/logos/jaron-portfolio.svg"
+    },
+    {
+      "from": "public/source/projects/your-coffee/your-coffee.png",
+      "to": "assets/masters/projects/your-coffee.png"
+    },
+    {
+      "from": "public/source/projects/starbucks-portal/startbucks-portal-screenshot.png",
+      "to": "assets/masters/projects/starbucks-portal.png"
+    },
+    {
+      "from": "public/source/projects/smart-expenses/smart-expenses.png",
+      "to": "assets/masters/projects/smart-expense.png"
+    },
+    {
+      "from": "public/source/projects/smart-expenses/smart-expense-icon.png",
+      "to": "assets/masters/logos/smart-expense.png"
+    },
+    {
+      "from": "public/source/projects/monthsary/monthsary-scroll.webp",
+      "to": "assets/masters/projects/monthsary.webp"
+    },
+    {
+      "from": "public/source/projects/monthsary/monthsary-icon.webp",
+      "to": "assets/masters/logos/monthsary.webp"
+    },
+    {
+      "from": "public/source/projects/winops/winops-preview.webp",
+      "to": "assets/masters/projects/johnvex-winops.webp"
+    },
+    {
+      "from": "public/source/projects/winops/winops-icon.webp",
+      "to": "assets/masters/logos/johnvex-winops.webp"
+    },
+    {
+      "from": "public/source/projects/jnglo/capture.png",
+      "to": "assets/masters/projects/jnglo.png"
+    },
+    {
+      "from": "public/source/projects/arkosenyo/capture.png",
+      "to": "assets/masters/projects/arkosenyo.png"
+    },
+    {
+      "from": "public/source/projects/taitechmarine/capture.png",
+      "to": "assets/masters/projects/taitechmarine.png"
+    },
+    {
+      "from": "public/source/projects/shoesonthego/capture.png",
+      "to": "assets/masters/projects/shoesonthego.png"
+    },
+    {
+      "from": "public/source/projects/archeon/capture.png",
+      "to": "assets/masters/projects/archeon.png"
+    },
+    {
+      "from": "public/source/projects/bedrock/Bedrock Events — Celebrations, Beautifully Brought to Life_ - demo-bedrock.vercel.app.png",
+      "to": "assets/masters/projects/bedrock.png"
+    },
+    {
+      "from": "public/source/projects/Aurvel/Time, Refined. - AURVÉL - demo-aurvel.vercel.app.png",
+      "to": "assets/masters/projects/aurvel.png"
+    },
+    {
+      "from": "public/source/projects/RAJ & T Marine Services/RAJ & T Marine Services — Unofficial Redesign Concept_ - demo-rajt-marine-services.vercel.app.png",
+      "to": "assets/masters/projects/rajt-marine-services.png"
+    },
+    {
+      "from": "public/source/projects/aurevia/Aurevia Journeys — Go far. Feel closer. - aurevia-xi-ten.vercel.app.png",
+      "to": "assets/masters/projects/aurevia.png"
+    },
+    {
+      "from": "public/source/projects/voyara/Voyara Operations — Workspace - voyara-ruddy.vercel.app.png",
+      "to": "assets/masters/projects/voyara.png"
+    },
+    {
+      "from": "public/source/projects/aurelia/Aurelia Grand — Stay Beautifully - aurelia-five-teal.vercel.app.png",
+      "to": "assets/masters/projects/aurelia.png"
+    },
+    {
+      "from": "public/source/avatar/sophie.svg",
+      "to": "assets/masters/avatars/sophie.svg"
+    },
+    {
+      "from": "public/source/avatar/aneka.svg",
+      "to": "assets/masters/avatars/aneka.svg"
+    },
+    {
+      "from": "public/source/avatar/felix.svg",
+      "to": "assets/masters/avatars/felix.svg"
+    },
+    {
+      "from": "public/source/avatar/milo.svg",
+      "to": "assets/masters/avatars/milo.svg"
+    },
+    {
+      "from": "public/source/avatar/luna.svg",
+      "to": "assets/masters/avatars/luna.svg"
+    },
+    {
+      "from": "public/source/me/portrait.webp",
+      "to": "assets/masters/person/portrait.webp"
+    },
+    {
+      "from": "public/source/me/john_aboutme.png",
+      "to": "assets/masters/person/desk.png"
+    },
+    {
+      "from": "public/source/do/djing.jpg",
+      "to": "assets/masters/person/djing.jpg"
+    },
+    {
+      "from": "public/favicon.ico",
+      "to": "public/favicon.ico"
+    },
+    {
+      "from": "public/apple-touch-icon.png",
+      "to": "public/apple-touch-icon.png"
+    },
+    {
+      "from": "public/google1c03abb64b8da92a.html",
+      "to": "public/google1c03abb64b8da92a.html"
+    },
+    {
+      "from": "public/John Angelo De Joya - Johnvexcoder.pdf",
+      "to": "public/John Angelo De Joya - Johnvexcoder.pdf"
+    },
+    {
+      "from": "app/icon.svg",
+      "to": "public/icon.svg"
+    },
+    {
+      "from": "public/icons/skills/bash.svg",
+      "to": "assets/icons/bash.svg"
+    },
+    {
+      "from": "public/icons/skills/chatgpt.svg",
+      "to": "assets/icons/chatgpt.svg"
+    },
+    {
+      "from": "public/icons/skills/claude.svg",
+      "to": "assets/icons/claude.svg"
+    },
+    {
+      "from": "public/icons/skills/cloudflare.svg",
+      "to": "assets/icons/cloudflare.svg"
+    },
+    {
+      "from": "public/icons/skills/codex.svg",
+      "to": "assets/icons/codex.svg"
+    },
+    {
+      "from": "public/icons/skills/css3.svg",
+      "to": "assets/icons/css3.svg"
+    },
+    {
+      "from": "public/icons/skills/debian.svg",
+      "to": "assets/icons/debian.svg"
+    },
+    {
+      "from": "public/icons/skills/docker.svg",
+      "to": "assets/icons/docker.svg"
+    },
+    {
+      "from": "public/icons/skills/express.svg",
+      "to": "assets/icons/express.svg"
+    },
+    {
+      "from": "public/icons/skills/framermotion.svg",
+      "to": "assets/icons/framermotion.svg"
+    },
+    {
+      "from": "public/icons/skills/git.svg",
+      "to": "assets/icons/git.svg"
+    },
+    {
+      "from": "public/icons/skills/github.svg",
+      "to": "assets/icons/github.svg"
+    },
+    {
+      "from": "public/icons/skills/gsap.svg",
+      "to": "assets/icons/gsap.svg"
+    },
+    {
+      "from": "public/icons/skills/hostinger.svg",
+      "to": "assets/icons/hostinger.svg"
+    },
+    {
+      "from": "public/icons/skills/html5.svg",
+      "to": "assets/icons/html5.svg"
+    },
+    {
+      "from": "public/icons/skills/java.svg",
+      "to": "assets/icons/java.svg"
+    },
+    {
+      "from": "public/icons/skills/javascript.svg",
+      "to": "assets/icons/javascript.svg"
+    },
+    {
+      "from": "public/icons/skills/linux.svg",
+      "to": "assets/icons/linux.svg"
+    },
+    {
+      "from": "public/icons/skills/mysql.svg",
+      "to": "assets/icons/mysql.svg"
+    },
+    {
+      "from": "public/icons/skills/netlify.svg",
+      "to": "assets/icons/netlify.svg"
+    },
+    {
+      "from": "public/icons/skills/nextjs.svg",
+      "to": "assets/icons/nextjs.svg"
+    },
+    {
+      "from": "public/icons/skills/nginx.svg",
+      "to": "assets/icons/nginx.svg"
+    },
+    {
+      "from": "public/icons/skills/nodejs.svg",
+      "to": "assets/icons/nodejs.svg"
+    },
+    {
+      "from": "public/icons/skills/opencode.svg",
+      "to": "assets/icons/opencode.svg"
+    },
+    {
+      "from": "public/icons/skills/php.svg",
+      "to": "assets/icons/php.svg"
+    },
+    {
+      "from": "public/icons/skills/playwright.svg",
+      "to": "assets/icons/playwright.svg"
+    },
+    {
+      "from": "public/icons/skills/postgresql.svg",
+      "to": "assets/icons/postgresql.svg"
+    },
+    {
+      "from": "public/icons/skills/proxmox.svg",
+      "to": "assets/icons/proxmox.svg"
+    },
+    {
+      "from": "public/icons/skills/python.svg",
+      "to": "assets/icons/python.svg"
+    },
+    {
+      "from": "public/icons/skills/react.svg",
+      "to": "assets/icons/react.svg"
+    },
+    {
+      "from": "public/icons/skills/redis.svg",
+      "to": "assets/icons/redis.svg"
+    },
+    {
+      "from": "public/icons/skills/sqlite.svg",
+      "to": "assets/icons/sqlite.svg"
+    },
+    {
+      "from": "public/icons/skills/tailscale.svg",
+      "to": "assets/icons/tailscale.svg"
+    },
+    {
+      "from": "public/icons/skills/tailwindcss.svg",
+      "to": "assets/icons/tailwindcss.svg"
+    },
+    {
+      "from": "public/icons/skills/threejs.svg",
+      "to": "assets/icons/threejs.svg"
+    },
+    {
+      "from": "public/icons/skills/typescript.svg",
+      "to": "assets/icons/typescript.svg"
+    },
+    {
+      "from": "public/icons/skills/ubuntu.svg",
+      "to": "assets/icons/ubuntu.svg"
+    },
+    {
+      "from": "public/icons/skills/vercel.svg",
+      "to": "assets/icons/vercel.svg"
+    },
+    {
+      "from": "public/icons/skills/vite.svg",
+      "to": "assets/icons/vite.svg"
+    },
+    {
+      "from": "public/icons/skills/vscode.svg",
+      "to": "assets/icons/vscode.svg"
+    },
+    {
+      "from": "public/icons/skills/wordpress.svg",
+      "to": "assets/icons/wordpress.svg"
+    },
+    {
+      "from": "public/icons/skills/zod.svg",
+      "to": "assets/icons/zod.svg"
+    },
+    {
+      "from": "public/icons/skills/zustand.svg",
+      "to": "assets/icons/zustand.svg"
+    },
+    {
+      "from": "public/licenses/Devicon.txt",
+      "to": "public/licenses/Devicon.txt"
+    },
+    {
+      "from": "public/licenses/Lucide.txt",
+      "to": "public/licenses/Lucide.txt"
+    },
+    {
+      "from": "public/licenses/OpenCode.txt",
+      "to": "public/licenses/OpenCode.txt"
+    },
+    {
+      "from": "public/licenses/Simple-Icons.txt",
+      "to": "public/licenses/Simple-Icons.txt"
+    },
+    {
+      "from": "public/demos/starbucks-login/css/styles.css",
+      "to": "public/demos/starbucks-login/css/styles.css"
+    },
+    {
+      "from": "public/demos/starbucks-login/index.html",
+      "to": "public/demos/starbucks-login/index.html"
+    },
+    {
+      "from": "public/demos/starbucks-login/success.html",
+      "to": "public/demos/starbucks-login/success.html"
+    },
+    {
+      "from": "public/demos/smart-expense/css/styles.css",
+      "to": "public/demos/smart-expense/css/styles.css"
+    },
+    {
+      "from": "public/demos/smart-expense/index.html",
+      "to": "public/demos/smart-expense/index.html"
+    },
+    {
+      "from": "public/demos/smart-expense/js/app.js",
+      "to": "public/demos/smart-expense/js/app.js"
+    }
+  ],
+  "routes": {
+    "/work/atlas-enterprise/": "/projects/atlas-enterprise/",
+    "/work/homelab-os/": "/projects/homelab-os/",
+    "/work/homelab-agent/": "/projects/homelab-agent/",
+    "/work/compressme/": "/projects/compressme/",
+    "/work/jenica-portfolio/": "/projects/jenica-portfolio/",
+    "/work/movieflix/": "/projects/movieflix/",
+    "/work/donut-house/": "/projects/donut-house/",
+    "/work/jaron-portfolio/": "/projects/jaron-portfolio/",
+    "/work/your-coffee/": "/projects/your-coffee/",
+    "/work/python-keybr/": "/projects/python-keybr/",
+    "/work/distrozsh/": "/projects/distrozsh/",
+    "/work/starbucks-portal/": "/projects/starbucks-portal/",
+    "/work/smart-expense/": "/projects/smart-expense/",
+    "/work/monthsary/": "/projects/monthsary/",
+    "/work/johnvex-winops/": "/projects/johnvex-winops/",
+    "/work/jnglo/": "/projects/jnglo/",
+    "/work/arkosenyo/": "/projects/arkosenyo/",
+    "/work/taitechmarine/": "/projects/taitechmarine/",
+    "/work/shoesonthego/": "/projects/shoesonthego/",
+    "/work/archeon/": "/projects/archeon/",
+    "/work/bedrock/": "/projects/bedrock/",
+    "/work/aurvel/": "/projects/aurvel/",
+    "/work/rajt-marine-services/": "/projects/rajt-marine-services/",
+    "/work/aurevia/": "/projects/aurevia/",
+    "/work/voyara/": "/projects/voyara/",
+    "/work/aurelia/": "/projects/aurelia/",
+    "/work/": "/projects/",
+    "/services/business-websites/": "/services/business-websites/",
+    "/services/website-redesign/": "/services/website-redesign/",
+    "/services/technical-seo/": "/services/technical-seo/",
+    "/services/cms-solutions/": "/services/cms-solutions/",
+    "/services/crm-development/": "/services/crm-development/",
+    "/services/admin-dashboard-development/": "/services/admin-dashboard-development/",
+    "/services/portfolio-websites/": "/services/portfolio-websites/",
+    "/services/booking-systems/": "/services/booking-systems/",
+    "/services/custom-solutions/": "/services/custom-solutions/"
+  }
+}

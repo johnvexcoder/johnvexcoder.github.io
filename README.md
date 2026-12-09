@@ -1,42 +1,79 @@
-# J0hnvexcoder — Signature Portfolio
+# J0hnvexcoder — portfolio
 
-The portfolio of John Angelo De Joya: freelance websites, full-stack applications and Linux infrastructure, based in Bulacan, Philippines. Production: https://johnvexcoder.github.io/.
+The portfolio of John Angelo De Joya, a freelance full-stack web developer in Bulacan, Philippines.
 
-Version 2.1.4 carries forward the portfolio’s visual identity and adds service workflows, updated profile sections, and refined homepage interactions. The shared content catalog describes 26 projects, nine individual service pages and 40 canonical landing pages. Project classifications distinguish client work, personal software and demonstrations; demos do not imply production backends, payments or verified client outcomes.
+Live at **https://johnvexcoder.github.io/**
 
-## Development
+## What it is
 
-Use Node.js 22.18 or later and the committed npm lockfile.
+A static site: home, about, nine service pages, twenty-six project case studies, contact, privacy policy and terms. It is built once and served as plain files from GitHub Pages; there is no server.
 
-```sh
+## Built with
+
+- Next.js (App Router, static export), React and TypeScript
+- Plain CSS with design tokens; dark theme only
+- GSAP with ScrollTrigger, SVG and CSS for motion
+- Web3Forms and hCaptcha for the forms
+- Google Analytics 4, loaded only after a visitor accepts it
+- Playwright and axe-core for browser and accessibility tests
+
+## Run it locally
+
+Node 22 or newer.
+
+```bash
 npm ci
 npm run dev
 ```
 
-```sh
-npm run check:hygiene
-npm run lint
-npm test
+Then open http://127.0.0.1:3030.
+
+## Build and check
+
+```bash
 npm run build
-npm run typecheck
-npm run check:seo
-npm run check:export
 ```
 
-Next.js 16.4.3 builds a static export in `out/`, with trailing-slash routes and unoptimized images selected from prepared responsive assets. Shared JSON content generates the HTML, public Markdown mirrors and lightweight browser catalogs. Markdown and `llms.txt` supplement the canonical HTML. Fonts served to visitors are Latin subsets; font masters in `assets/fonts/` support optional authoring only, with original licenses retained.
+This writes the site to `out/`, adds redirect pages for retired addresses, writes the sitemap and then checks the result. The build fails on a missing page, a duplicate title, a broken internal link, a wrong canonical address, invalid structured data or a sitemap that does not match the pages.
 
-## Publication and recovery
+```bash
+npm run serve
+```
 
-The single essential `.github/workflows/deploy-pages.yml` checks and builds locked source, uploads only `out/` and publishes through GitHub Pages. Only pushes to `main` or explicit workflow dispatch deploy; tag and Release creation do not deploy. Development branches remain unpublished. No hosting migration is part of this release.
+serves `out/` at http://127.0.0.1:4173 exactly as it will be published.
 
-`public/release.json` is generated during builds and identifies the package version, exact Git source SHA and canonical origin. The Next.js build ID uses that same SHA. Do not commit generated release metadata or hand-edit it to claim a different revision.
+## Test
 
-The annotated `v2.1.2` tag and the **Portfolio Version 2.1.2 — Pre-Deployment Backup** GitHub Release preserve the preceding live source and verified static archive. The ZIP includes its manifest, checksums and restore instructions. It is separate from the v2.1.3 release and the current source. Existing published tags remain unchanged. See `CHANGELOG.md` for the new release scope.
+```bash
+npm run validate
+npm run test:e2e
+```
 
-## Privacy and maintenance
+`validate` runs the type check, lint, unit tests, the build and a scan for secrets. `test:e2e` runs the browser tests against the built site; outside requests are blocked and the form, captcha and analytics providers are mocked, so no real message is ever sent.
 
-Contact requests use Web3Forms with hCaptcha, client-side validation and a honeypot. Verify provider configuration and actual delivery separately from mocked regression tests. Never publish private inquiries, environment secrets, browser profiles or account exports. Analytics loads only after explicit consent; localhost does not load the production tag. Keep GA4 Enhanced Measurement disabled when this integration owns page views and form events; details are in `docs/GA4-REBUILD.md`.
+## Where things live
 
-Local AI instructions, isolated tool installations, generated QA observations and private consolidation notes remain ignored and untracked. Useful source, tests, attribution, design and deployment documentation stay in Git. Historical documentation describes its stated date and is not a claim of current Google indexing or performance.
+| Folder | Contents |
+| --- | --- |
+| `app/` | Pages and routes |
+| `components/` | Interface pieces, grouped by page |
+| `content/` | Projects, services and profile as JSON. Edit text here |
+| `assets/` | Original images; smaller versions are generated at build time |
+| `styles/` | Tokens and stylesheets |
+| `lib/` | Site settings, metadata, structured data, analytics, validation |
+| `scripts/` | Build steps and the export checks |
+| `tests/` | Unit and browser tests |
 
-Sitemap delivery and Google processing are separate checks. Verify the public sitemap and stored Search Console records after publishing; deployment alone does not prove indexing or ranking. No sitemap renaming, hosting change or indexing promise is implied.
+After changing content, build locally and commit `content/lastmod.json` with your change: it records the day each page last changed, and the sitemap reads it.
+
+## Publish
+
+Publishing is manual. In GitHub, open **Actions → Validate and publish (manual) → Run workflow**, tick **publish** and type `replace the live site`. The workflow runs every check and test first and only publishes if all of them pass.
+
+The previous version of the site is kept as release `v2.1.5` and branch `portfolio-v2.1.5-backup`.
+
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/johnvexcoder/) · [GitHub](https://github.com/johnvexcoder) · or the contact form on the site.
+
+The code is published for reference. The text, photographs, screenshots and the J0hnvexcoder name and mark are not licensed for reuse.

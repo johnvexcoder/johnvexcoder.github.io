@@ -1,120 +1,181 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import ArrowUpRight from "@/components/ArrowUpRight";
-import EditorialPage, { editorialMetadata } from "@/components/EditorialPage";
-import WorkThumbnail from "@/components/WorkThumbnail";
-import { publicPage } from "@/lib/public-pages";
-import { profile, projects } from "@/lib/content";
-export const metadata = editorialMetadata("about");
+import { ArrowUpRight, Download } from "lucide-react";
+import "@/styles/pages.css";
+import "@/styles/profile.css";
+import "@/styles/about.css";
+import ClosingCta from "@/components/shell/ClosingCta";
+import Crumbs from "@/components/ui/Crumbs";
+import Head from "@/components/ui/Head";
+import JsonLd from "@/components/ui/JsonLd";
+import Picture from "@/components/ui/Picture";
+import Story from "@/components/about/Story";
+import { Learning, Qualifications } from "@/components/home/Person";
+import Timeline from "@/components/home/Timeline";
+import { about, profile } from "@/lib/content";
+import { contactHref, site } from "@/lib/site";
+import { breadcrumbSchema, graph, pageMetadata, personSchema, refs, webPageSchema } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
+
+const title = "John Angelo De Joya (J0hnvexcoder) | Web Developer, Bulacan";
+const description = "John Angelo De Joya (J0hnvexcoder, Johnvexcoder) is a freelance full-stack web developer in Bulacan, Philippines. Experience, training and the story behind the name.";
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about/" },
+];
+
+export const metadata: Metadata = pageMetadata({ title, description, path: "/about/", card: "about", type: "profile" });
+
 export default function AboutPage() {
-  const page = publicPage("about");
   return (
-    <EditorialPage id="about">
-      <section className="profile-approach" aria-labelledby="approach-title">
-        <div>
-          <h2 id="approach-title">Understand. Build. Verify.</h2>
-          <p>
-            I start with the user and the constraints. Clear interfaces,
-            maintainable code and verified deployment belong in the same
-            conversation.
-          </p>
-        </div>
-        <div>
-          {page.paragraphs.slice(1, 3).map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-      </section>
-      <section
-        className="profile-practice editorial-section"
-        aria-labelledby="practice-title"
-      >
-        <div className="profile-section-heading">
-          <h2 id="practice-title">Across the stack.</h2>
-          <p>
-            From the part people experience to the systems that keep it working.
-          </p>
-        </div>
-        <div className="capability-ledger">
-          {profile.capabilities.map((c) => (
-            <section key={c.id}>
-              <div>
-                <h3>{c.label}</h3>
-                <p>{c.title}</p>
-              </div>
-              <div>
-                <p>{c.copy}</p>
-                <p className="technology-line">{c.tech.join(" · ")}</p>
-              </div>
-            </section>
-          ))}
-        </div>
-      </section>
-      <section
-        className="editorial-section experience-ledger"
-        aria-labelledby="experience-title"
-      >
-        <div className="profile-section-heading">
-          <h2 id="experience-title">Experience &amp; delivery.</h2>
-          <p>Contract work, client delivery and hands-on technical practice.</p>
-        </div>
-        <ol>
-          {profile.experience.map((e) => (
-            <li key={`${e.date}-${e.place}`}>
-              <p className="experience-date">{e.date}</p>
-              <div>
-                <h3>{e.title}</h3>
-                <p className="experience-place">{e.place}</p>
-                <p>{e.copy}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section
-        className="editorial-section profile-evidence"
-        aria-labelledby="evidence-title"
-      >
-        <div className="profile-section-heading">
-          <h2 id="evidence-title">Practice, made visible.</h2>
-          <Link className="text-link" href="/work/">
-            Browse all projects <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="profile-evidence-grid">
-          {["jenica-portfolio", "compressme", "homelab-os"].map((id) => {
-            const p = projects.find((p) => p.id === id)!;
-            return (
-              <Link key={id} href={`/work/${id}/`} prefetch={false}>
-                <WorkThumbnail project={p} />
-                <small>{p.classification}</small>
-                <h3>
-                  {p.name}
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </h3>
-                <p>{p.shortDescription}</p>
+    <>
+      <JsonLd json={graph({ ...webPageSchema({ path: "/about/", name: title, description, type: "ProfilePage" }), mainEntity: refs.person, primaryImageOfPage: { "@id": absoluteUrl("/#photo") } }, breadcrumbSchema(trail), personSchema())} />
+      <header className="page-head">
+        <div className="wrap page-split">
+          <div className="page-split__copy">
+            <Crumbs trail={trail} />
+            <h1>{about.heading}</h1>
+            <p className="lede">{about.lead}</p>
+            <ul className="page-head__facts about-facts">
+              <li>{profile.location}</li>
+              <li>{profile.timezone}</li>
+              <li>{profile.experience.filter((role) => role.current).length} current roles</li>
+            </ul>
+            <div className="actions">
+              <Link href={contactHref()} className="btn btn--primary" data-ev="service_inquiry_click" data-ev-service_id="overview" data-ev-location="about-hero">
+                Start a project
+                <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
-            );
-          })}
+              <a className="btn btn--ghost" href={site.resume.href} download={site.resume.fileName} data-ev="resume_download" data-ev-location="about-hero">
+                <Download size={17} aria-hidden="true" />
+                Download résumé
+                <span className="sr-only"> (PDF)</span>
+              </a>
+            </div>
+          </div>
+          <figure className="page-split__art about-photo">
+            <Picture id="person/desk" alt="John Angelo De Joya at his desk, working on a ThinkPad" sizes="(max-width: 940px) 92vw, 540px" priority maxWidth={1280} />
+            <svg viewBox="0 0 540 440" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d="M0 70V24a24 24 0 0124-24h60" />
+              <path d="M540 370v46a24 24 0 01-24 24h-60" />
+            </svg>
+          </figure>
         </div>
-        <p className="evidence-boundary">
-          The homelab is an independent learning and development environment. It
-          does not imply client uptime guarantees or enterprise production
-          scale.{" "}
-          <Link href="/work/homelab-agent/">
-            Explore the Linux telemetry agent.
-          </Link>
-        </p>
-      </section>
-      <section className="availability-strip">
-        <div>
-          <h2>Based here. Working remotely.</h2>
-          <p>{page.paragraphs[3]}</p>
+      </header>
+
+      <section className="section section--tight" aria-labelledby="story-title">
+        <div className="wrap">
+          <Head label="The name" title="John, Vex and Coder." id="story-title" split>
+            <p>The handle is three things about me joined into one word. None of it is a certification or a title; it is where the work comes from.</p>
+          </Head>
+          <Story />
         </div>
-        <Link className="button primary" href="/contact/">
-          Let’s discuss your project{" "}
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </Link>
       </section>
-    </EditorialPage>
+
+      <section className="section section--raised" aria-labelledby="path-title">
+        <div className="wrap about-path">
+          <div>
+            <p className="trace" data-watch>
+              <span className="label">How I got here</span>
+              <i aria-hidden="true" />
+            </p>
+            <h2 id="path-title">{site.tagline}</h2>
+          </div>
+          <div className="about-path__copy" data-reveal>
+            <p>{about.path}</p>
+            <p>{about.now}</p>
+            <h3>Independent work</h3>
+            <ul className="tags">
+              {about.independentWork.map((item) => (
+                <li key={item} className="tag">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="about-note">{about.securityNote}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="career-title">
+        <div className="wrap about-career">
+          <header>
+            <p className="trace" data-watch>
+              <span className="label">Experience</span>
+              <i aria-hidden="true" />
+            </p>
+            <h2 id="career-title">Every role, newest first.</h2>
+            <p className="lede">Client engagements, portfolio builds and earlier work, listed as they happened. Roles marked current are ongoing.</p>
+            <a className="link" href={site.resume.href} download={site.resume.fileName} data-ev="resume_download" data-ev-location="about-career">
+              <Download size={16} aria-hidden="true" />
+              Résumé as a PDF
+            </a>
+          </header>
+          <Timeline roles={profile.experience} />
+        </div>
+      </section>
+
+      <section className="section section--tight" aria-labelledby="record-title">
+        <div className="wrap">
+          <h2 id="record-title" className="sr-only">
+            Education, achievements and training
+          </h2>
+          <div className="about-record card" data-reveal>
+            <div>
+              <h3>Education and achievements</h3>
+              <p className="about-record__note">Formal qualifications and awards.</p>
+              <Qualifications />
+            </div>
+            <div>
+              <h3>Continuous learning</h3>
+              <p className="about-record__note">Technical training and coursework. Open a record for what it covered.</p>
+              <Learning />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--tight" aria-labelledby="next-title">
+        <div className="wrap">
+          <Head label="In the workshop" title="What I am building next." id="next-title" split>
+            <p>Personal products that are planned or in development. None of them is released, so there is nothing to try yet.</p>
+          </Head>
+          <ul className="cols-3">
+            {profile.concepts.map((concept) => (
+              <li key={concept.name} className="about-concept card" data-reveal>
+                <p className="tag tag--kind">{concept.stage}</p>
+                <h3>{concept.name}</h3>
+                <p>{concept.description}</p>
+                <ul className="tags">
+                  {concept.capabilities.map((item) => (
+                    <li key={item} className="tag">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section--tight" aria-labelledby="away-title">
+        <div className="wrap about-away">
+          <figure className="about-away__photo" data-reveal>
+            <Picture id="person/djing" alt="John Angelo De Joya behind a DJ controller" sizes="(max-width: 860px) 92vw, 560px" maxWidth={1280} />
+          </figure>
+          <div>
+            <p className="trace" data-watch>
+              <span className="label">Away from the keyboard</span>
+              <i aria-hidden="true" />
+            </p>
+            <h2 id="away-title">Music, food and quiet time.</h2>
+            <p className="lede">{about.away}</p>
+          </div>
+        </div>
+      </section>
+
+      <ClosingCta location="about" />
+    </>
   );
 }

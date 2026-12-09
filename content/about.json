@@ -1,0 +1,22 @@
+{
+  "heading": "Curiosity, put into practice.",
+  "identity": "John Angelo De Joya. Developer. Systems builder. Always learning.",
+  "lead": "I'm John Angelo De Joya, also known as John De Joya. I publish my work as J0hnvexcoder, using the handle johnvexcoder. Based in Bulacan, Philippines, I build websites and full-stack applications, from UI/UX and frontend interfaces to backend APIs, databases, administration tools and Linux infrastructure.",
+  "path": "My formal degree is in Hospitality Management — but my technical experience comes from real projects, client work, and building and operating my own systems. I learned through self-study, experimentation, and work that solves actual problems rather than theory alone.",
+  "now": "I'm currently building my first server cluster, studying network architecture and service communication, and continuing to learn information security fundamentals.",
+  "away": "Away from the keyboard: DJing, EDM and music production, cooking, family, and quiet time.",
+  "values": ["Reliable", "Useful", "Secure", "Practical"],
+  "qualifications": [
+    { "title": "Youth Leadership Award", "period": "2024 — 2025", "kind": "Award" },
+    { "title": "Bachelor of Science in Hospitality Management", "period": "2024 — 2025", "kind": "Degree" },
+    { "title": "NC II Bartending", "period": "2023", "kind": "National Certificate" },
+    { "title": "NC II Bread and Pastry", "period": "2024", "kind": "National Certificate" }
+  ],
+  "independentWork": ["Homelab administration", "Open-source development", "Linux server management", "Independent web development", "Self-hosted infrastructure"],
+  "securityNote": "First information security certification in progress. This is a learning path, not a completed certification.",
+  "story": [
+    { "part": "John", "title": "The person", "copy": "John is the person behind the identity, and the name used throughout the development work and the systems: John Angelo De Joya, building from Bulacan, Philippines." },
+    { "part": "Vex", "title": "The security interest", "copy": "Vex stands for an interest in cybersecurity: penetration testing, finding and preventing vulnerabilities, data protection and privacy. It is an area of study and practice, not a certification or a professional security title." },
+    { "part": "Coder", "title": "The craft", "copy": "Coder is the passion for full-stack development and for building systems: Linux, terminals, servers and homelab engineering." }
+  ]
+}

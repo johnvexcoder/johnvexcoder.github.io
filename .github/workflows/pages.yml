@@ -1,0 +1,97 @@
+# Validates the static export and, only when explicitly asked, publishes it to GitHub Pages.
+#
+# This workflow has no automatic trigger. Pushing this repository runs nothing; it starts only when
+# someone presses "Run workflow" in the Actions tab. Publishing additionally needs both inputs below,
+# because it replaces the live site at https://johnvexcoder.github.io/.
+# Publishing replaces the live site. It runs only when started by hand with the typed confirmation.
+name: Validate and publish (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish to GitHub Pages after validation (replaces the live site)"
+        type: boolean
+        default: false
+      confirm:
+        description: 'To publish, type exactly: replace the live site'
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  NEXT_PUBLIC_SITE_URL: https://johnvexcoder.github.io
+  SITE_INDEXING: production
+
+jobs:
+  validate:
+    name: Build and validate the export
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install exactly what the lockfile records
+        run: npm ci
+      - name: Indexable builds are only allowed for the production address
+        run: |
+          if [ "$SITE_INDEXING" = "production" ] && [ "$NEXT_PUBLIC_SITE_URL" != "https://johnvexcoder.github.io" ]; then
+            echo "::error::An indexable build must use the production address. Set SITE_INDEXING=preview for any other host."
+            exit 1
+          fi
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      # Builds image derivatives, the static export, the /work/ redirect documents and .nojekyll,
+      # then fails on any route, canonical, sitemap, redirect, link or social-card fault.
+      - run: npm run build
+      - run: npm run check:secrets
+      - name: Files GitHub Pages and Search Console depend on
+        run: |
+          for file in .nojekyll 404.html sitemap.xml robots.txt favicon.ico google1c03abb64b8da92a.html index.html; do
+            test -f "out/$file" || { echo "::error::out/$file is missing"; exit 1; }
+          done
+          grep -q "Sitemap: https://johnvexcoder.github.io/sitemap.xml" out/robots.txt
+          ! grep -q 'content="noindex' out/index.html
+      - name: Install browsers for the end-to-end tests
+        run: npx playwright install --with-deps chromium firefox webkit
+      # Every third-party request is blocked or mocked in these tests: no message, review or analytics hit is really sent.
+      - run: npm run test:e2e
+        env:
+          CI: "true"
+      - name: Keep the test report when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+      - name: Package the export for Pages
+        if: ${{ inputs.publish && inputs.confirm == 'replace the live site' }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  publish:
+    name: Publish to GitHub Pages
+    needs: validate
+    if: ${{ inputs.publish && inputs.confirm == 'replace the live site' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,97 @@
+/* ---------- Contact ---------- */
+.page-head--short h1 {
+  max-width: 20ch;
+}
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
+  gap: clamp(22px, 4vw, 56px);
+  align-items: start;
+}
+.contact__side {
+  position: sticky;
+  top: calc(var(--header-h) + var(--header-top) + 20px);
+  display: grid;
+  gap: 26px;
+}
+.contact__side h2 {
+  margin-bottom: 10px;
+  font-size: var(--step-1);
+}
+.contact__side p {
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.contact__side p + p {
+  margin-top: 8px;
+}
+.contact__side p a {
+  color: var(--text);
+  text-decoration-color: var(--amber-line);
+  text-underline-offset: 0.25em;
+}
+.contact__steps {
+  display: grid;
+  gap: 10px;
+  counter-reset: step;
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.contact__steps li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  counter-increment: step;
+}
+.contact__steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.contact__channels {
+  border-top: 1px solid var(--line);
+}
+.contact__channels a {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background-color var(--fast) ease;
+}
+.contact__channels a > span:first-child {
+  color: var(--text-mute);
+}
+.contact__channels b {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.contact__channels svg {
+  color: var(--amber);
+}
+.contact__channels a:hover {
+  background: var(--blue-wash);
+}
+@media (max-width: 940px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact__side {
+    position: static;
+  }
+}
