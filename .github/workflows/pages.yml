@@ -42,6 +42,8 @@ jobs:
           cache: npm
       - name: Install exactly what the lockfile records
         run: npm ci
+      - name: Generate the image sizes and their manifest (not stored in the repository)
+        run: npm run media
       - name: Indexable builds are only allowed for the production address
         run: |
           if [ "$SITE_INDEXING" = "production" ] && [ "$NEXT_PUBLIC_SITE_URL" != "https://johnvexcoder.github.io" ]; then
