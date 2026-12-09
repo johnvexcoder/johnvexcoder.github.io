@@ -50,8 +50,11 @@ New colors are introduced only as scoped component variables derived from these 
 
 ## 4. Typography
 
-- **Signature Sans** (Adwaita-derived, self-hosted `public/fonts/SignatureSans-latin.woff2`,
-  preloaded) for all UI and prose.
+- **Signature Sans** (Adwaita-derived, self-hosted) for all UI and prose. Split by
+  `unicode-range` from `scripts/prepare-fonts.py`: `SignatureSans-latin.woff2` (preloaded:
+  Latin, Latin-1, typographic punctuation and every character in use) and
+  `SignatureSans-latin-symbols.woff2` (rarer arrows, currency and marks, fetched on demand).
+  Rerun the script after adding new symbols so they stay in the preloaded file.
 - **SignatureMono** (`--mono`) for technical labels, code, measurements, eyebrows.
 - Scale: page title `--page-title: clamp(36px, 4.2vw, 58px)`; section heading
   `--page-heading: clamp(26px, 2.7vw, 36px)`; body 16px; labels 14px; mono eyebrows

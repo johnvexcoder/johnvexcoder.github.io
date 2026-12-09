@@ -6,6 +6,7 @@ import {
   introPhase,
   introProgress,
   introBootstrap,
+  INTRO_HOLD_MAX,
   NETWORK_START,
   NETWORK_END,
   NETWORK_OLD,
@@ -72,8 +73,14 @@ function boot({ visited = false, reduced = false, storageFails = false } = {}) {
   const dataset = {},
     timers = [];
   let marked = false;
-  const events = new Map();
+  const events = new Map(),
+    windowEvents = new Map(),
+    dispatched = [];
   vm.runInNewContext(introBootstrap, {
+    addEventListener(name, fn) {
+      windowEvents.set(name, fn);
+    },
+    window: {},
     document: {
       documentElement: { dataset },
       addEventListener(name, fn) {
@@ -82,6 +89,14 @@ function boot({ visited = false, reduced = false, storageFails = false } = {}) {
       removeEventListener(name) {
         events.delete(name);
       },
+      dispatchEvent(event) {
+        dispatched.push(event.type);
+      },
+    },
+    Event: class {
+      constructor(type) {
+        this.type = type;
+      }
     },
     matchMedia: () => ({ matches: reduced }),
     sessionStorage: {
@@ -100,14 +115,24 @@ function boot({ visited = false, reduced = false, storageFails = false } = {}) {
       timers.push({ fn, ms });
     },
   });
-  return { dataset, timers, marked, events };
+  return { dataset, timers, marked, events, windowEvents, dispatched };
 }
 test("first session plays, refresh skips, reduced motion skips and storage failure leaves the hero usable", () => {
   const first = boot();
   assert.equal(first.dataset.introBoot, "playing");
   assert.ok(first.marked);
-  assert.equal(first.timers[0].ms, 4200);
+  // The first frame is held until load + idle, or the cap, whichever is first.
+  assert.equal(first.dataset.introHold, "");
+  assert.equal(first.timers[0].ms, INTRO_HOLD_MAX);
+  assert.ok(first.windowEvents.has("load"));
+  first.windowEvents.get("load")();
+  first.timers[1].fn();
+  assert.equal("introHold" in first.dataset, false);
+  assert.deepEqual(first.dispatched, ["j0-intro-start"]);
   first.timers[0].fn();
+  assert.deepEqual(first.dispatched, ["j0-intro-start"]);
+  assert.equal(first.timers[2].ms, 4200);
+  first.timers[2].fn();
   assert.equal(first.dataset.introBoot, "complete");
   const early = boot();
   early.events.get("keydown")({ key: "Escape" });

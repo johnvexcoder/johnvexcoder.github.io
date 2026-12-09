@@ -99,10 +99,40 @@ test("assets referenced by projects, reviews, fonts and résumé exist", () => {
   ])
     assert.ok(fs.existsSync(f), f);
 });
+test("split Signature Sans faces match the generated font manifest", () => {
+  const css = fs.readFileSync("app/globals.css", "utf8");
+  const [sans] = read("docs/seo/FONT-ASSETS.json");
+  assert.equal(sans.files.length, 2);
+  for (const file of sans.files) {
+    const face = css.match(
+      new RegExp(
+        `src: url\\("/fonts/${file.file}"\\)[^}]*unicode-range: ([^;]+);`,
+      ),
+    );
+    assert.ok(face, file.file);
+    assert.equal(face[1], file.unicodeRange, file.file);
+    assert.equal(fs.statSync(`public/fonts/${file.file}`).size, file.bytes);
+  }
+  // Only the core file is preloaded; the symbols file loads on demand.
+  const layout = fs.readFileSync("app/layout.tsx", "utf8");
+  assert.match(layout, /href="\/fonts\/SignatureSans-latin\.woff2"/);
+  assert.doesNotMatch(layout, /SignatureSans-latin-symbols/);
+});
 test("portrait retains transparency and long captures retain measured image dimensions", async () => {
   const portrait = await sharp("public/source/me/portrait.webp").metadata();
   assert.ok(portrait.hasAlpha);
   assert.equal(portrait.width, 960);
+  // Every AVIF candidate the hero offers exists at its declared width, with alpha.
+  const hero = fs.readFileSync("components/Hero.tsx", "utf8");
+  const avif = hero.match(/PORTRAIT_AVIF =\s*"([^"]+)"/)[1].split(",");
+  assert.ok(avif.length >= 4);
+  for (const candidate of avif) {
+    const [src, width] = candidate.trim().split(" ");
+    const m = await sharp("public" + src).metadata();
+    assert.equal(m.format, "heif", src);
+    assert.ok(m.hasAlpha, src);
+    assert.equal(`${m.width}w`, width, src);
+  }
   const media = read("content/media.json");
   for (const p of projects.filter((p) => p.scrollImage)) {
     const m = await sharp("public" + p.scrollImage).metadata();
