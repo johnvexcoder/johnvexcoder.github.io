@@ -20,7 +20,8 @@
     "check:export": "node scripts/check-export.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
     "og": "node scripts/build-og.mjs",
-    "validate": "npm run typecheck && npm run lint && npm test && npm run build && npm run check:secrets"
+    "validate": "npm run typecheck && npm run lint && npm test && npm run build && npm run check:secrets",
+    "test:live": "LIVE_PRODUCTION=1 playwright test -c playwright.live.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",
