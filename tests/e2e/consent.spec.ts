@@ -67,12 +67,42 @@ test.describe("with analytics accepted", () => {
     await page.getByRole("link", { name: "About" }).first().click();
     await expect(page).toHaveURL(/\/about\/$/);
     await page.goto("/reset/secret-token-123/");
-    const views = (await dataLayer(page)).filter((entry) => entry[0] === "event" && entry[1] === "page_view").map((entry) => (entry[2] as Record<string, string>).page_location);
-    expect(views).toEqual(["https://johnvexcoder.github.io/404/"]);
+    // The view is sent once the page has hydrated, which can be after the load event: wait for it, then make
+    // sure no second one follows.
+    const views = async () => (await dataLayer(page)).filter((entry) => entry[0] === "event" && entry[1] === "page_view").map((entry) => (entry[2] as Record<string, string>).page_location);
+    await expect.poll(views).toEqual(["https://johnvexcoder.github.io/404/"]);
+    await page.waitForTimeout(500);
+    expect(await views()).toEqual(["https://johnvexcoder.github.io/404/"]);
     await page.goto("/");
     await page.getByRole("link", { name: "About" }).first().click();
     await expect(page).toHaveURL(/\/about\/$/);
     await expect.poll(async () => (await dataLayer(page)).filter((entry) => entry[1] === "page_view").map((entry) => (entry[2] as Record<string, string>).page_location)).toEqual(["https://johnvexcoder.github.io/", "https://johnvexcoder.github.io/about/"]);
+  });
+
+  test("a page view after client-side navigation carries the new page's title and the previous page as referrer", async ({ page }) => {
+    // Regression: the view used to be sent before the framework had set the new title, so GA4 received an
+    // empty page_title (seen live on /services/) and kept the first page's referrer for every later page.
+    await mockGoogleTag(page);
+    await page.goto("/");
+    const views = async () => (await dataLayer(page)).filter((entry) => entry[0] === "event" && entry[1] === "page_view").map((entry) => entry[2] as Record<string, string>);
+    const titles = [await page.title()];
+    const steps = [
+      { go: () => page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: "Services", exact: true }).click(), path: "/services/" },
+      { go: () => page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: "About", exact: true }).click(), path: "/about/" },
+      { go: () => page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: "Projects", exact: true }).click(), path: "/projects/" },
+    ];
+    for (const [i, step] of steps.entries()) {
+      await step.go();
+      await expect(page).toHaveURL(new RegExp(`${step.path}$`));
+      await expect.poll(async () => (await views()).length).toBe(i + 2);
+      await expect.poll(() => page.title()).not.toBe(titles.at(-1));
+      titles.push(await page.title());
+    }
+    const sent = await views();
+    expect(sent.map((view) => view.page_location)).toEqual(["/", "/services/", "/about/", "/projects/"].map((path) => `https://johnvexcoder.github.io${path}`));
+    expect(sent.map((view) => view.page_title)).toEqual(titles);
+    expect(sent[0]).not.toHaveProperty("page_referrer");
+    expect(sent.slice(1).map((view) => view.page_referrer)).toEqual(sent.slice(0, -1).map((view) => view.page_location));
   });
 
   test("interaction events carry only short identifiers", async ({ page }) => {

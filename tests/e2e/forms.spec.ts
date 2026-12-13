@@ -206,9 +206,27 @@ test.describe("analytics after a successful message", () => {
     await form.getByRole("button", { name: "Send message" }).click();
     await expect(page.getByRole("heading", { name: "Message sent." })).toBeVisible();
     const layer = await dataLayer(page);
-    const event = layer.find((entry) => entry[0] === "event" && entry[1] === "contact_submission_success");
-    expect(event?.[2]).toEqual({ form_source: "home-quick", send_to: "G-11E1T1HREX" });
+    const named = (name: string) => layer.filter((entry) => entry[0] === "event" && entry[1] === name);
+    // Starting the form is reported once, as intent; the success only after the provider confirmed delivery.
+    expect(named("contact_form_start").map((entry) => entry[2])).toEqual([{ form_source: "home-quick", form_type: "quick-contact", send_to: "G-11E1T1HREX" }]);
+    expect(named("contact_submission_success").map((entry) => entry[2])).toEqual([{ form_source: "home-quick", form_type: "quick-contact", send_to: "G-11E1T1HREX" }]);
+    expect(layer.findIndex((entry) => entry[1] === "contact_form_start")).toBeLessThan(layer.findIndex((entry) => entry[1] === "contact_submission_success"));
     const everything = JSON.stringify(layer);
     for (const secret of [person.name, person.email, "ana.reyes", person.message, "e2e-captcha-token"]) expect(everything).not.toContain(secret);
+  });
+
+  test("a message the provider rejects is never reported as sent", async ({ page }) => {
+    await mockGoogleTag(page);
+    await mockCaptcha(page);
+    await mockWeb3Forms(page, { status: 400, body: { success: false, message: "Invalid" } });
+    await page.goto("/");
+    const form = await fillQuick(page);
+    await form.getByTestId("captcha").click();
+    await form.getByRole("button", { name: "Send message" }).click();
+    await expect(form.getByRole("button", { name: "Send message" })).toBeEnabled();
+    await page.waitForTimeout(500);
+    const layer = await dataLayer(page);
+    expect(layer.filter((entry) => entry[1] === "contact_submission_success")).toHaveLength(0);
+    expect(layer.filter((entry) => entry[1] === "contact_form_start")).toHaveLength(1);
   });
 });

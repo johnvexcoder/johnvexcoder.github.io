@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useRef, useState, type FormEvent } from "react";
 import { submitForm, type Workflow } from "@/lib/forms";
-import { track } from "@/lib/analytics";
+import { getConsent, track } from "@/lib/analytics";
 import type { Errors, Values } from "@/lib/validation";
 import type { CaptchaHandle } from "./Captcha";
 
@@ -39,7 +39,15 @@ export function useSubmission({ workflow, validate, toFields, source }: Options)
   /** Callback ref for the verification widget, so the returned object carries no ref of its own. */
   const captcha = useCallback((handle: CaptchaHandle | null) => void (captchaHandle.current = handle), []);
 
-  const activate = useCallback(() => setActive(true), []);
+  const started = useRef(false);
+  /** First interaction with the form. Contact forms report it once as intent; nothing has been sent yet. */
+  const activate = useCallback(() => {
+    setActive(true);
+    // Counted only once analytics is accepted, so a visitor who accepts later is still counted on their next focus.
+    if (started.current || workflow === "review" || getConsent() !== "granted") return;
+    started.current = true;
+    track("contact_form_start", { form_source: source, form_type: workflow });
+  }, [source, workflow]);
 
   const onSubmit = useCallback(
     async (event: FormEvent<HTMLFormElement>) => {
@@ -74,7 +82,9 @@ export function useSubmission({ workflow, validate, toFields, source }: Options)
       setToken("");
       if (result.ok) {
         setStatus("sent");
-        track(workflow === "review" ? "review_submitted" : "contact_submission_success", { form_source: source });
+        // Only after the provider confirms delivery: a click on the submit button is never reported as a success.
+        if (workflow === "review") track("review_submitted");
+        else track("contact_submission_success", { form_source: source, form_type: workflow });
         form.reset();
       } else {
         setStatus("failed");

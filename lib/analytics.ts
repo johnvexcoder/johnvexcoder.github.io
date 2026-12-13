@@ -1,6 +1,6 @@
 "use client";
 import { integrations } from "./site";
-import { CONSENT_KEY, parseConsent, sanitizeEvent, sanitizePath, ownedCookie, type Consent } from "./analytics-core";
+import { CONSENT_KEY, parseConsent, sanitizeEvent, sanitizePath, ownedCookie, titleReady, TITLE_WAIT_MS, type Consent } from "./analytics-core";
 
 const ID = integrations.gaMeasurementId;
 const COOKIE_PREFIX = "j0portfolio";
@@ -11,6 +11,10 @@ declare global { interface Window { dataLayer?: unknown[]; gtag?: Gtag } }
 let memory: Consent | null = null;
 let initialized = false;
 let lastPath: string | null = null;
+let lastLocation: string | null = null;
+let lastTitle = "";
+/** A page view still waiting for its title; calling it sends it now. */
+let pending: (() => void) | null = null;
 const listeners = new Set<() => void>();
 
 export function getConsent(): Consent | null {
@@ -65,20 +69,47 @@ export function setConsent(value: Consent) {
   memory = value;
   try { localStorage.setItem(CONSENT_KEY, value); } catch { /* choice lasts for this page only */ }
   if (value === "granted") start();
-  else { stop(); initialized = false; lastPath = null; }
+  else { stop(); initialized = false; lastPath = null; lastLocation = null; lastTitle = ""; pending?.(); }
   listeners.forEach((fn) => fn());
   // The loaded library keeps timers alive; a reload is the only reliable way to end them after withdrawal.
   if (value === "denied" && wasRunning) location.reload();
 }
 
-/** Call on every route change. Sends at most one view per distinct pathname transition. */
+/**
+ * Call on every route change. Sends at most one view per distinct pathname transition.
+ *
+ * After a client-side navigation the new title arrives shortly after the route changes, so the view waits
+ * for it (see titleReady) instead of reporting an empty or previous title. In-site navigations report the
+ * previous page as the referrer; gtag would otherwise repeat the referrer of the first page load.
+ */
 export function trackPageView(pathname: string, knownRoutes: readonly string[]) {
   if (getConsent() !== "granted") return;
   start();
   if (!initialized || pathname === lastPath) return;
   lastPath = pathname;
+  pending?.();
   const path = sanitizePath(pathname, knownRoutes);
-  window.gtag?.("event", "page_view", { page_location: `${integrations.gaOrigin}${path}`, page_title: path === "/404/" ? "Page not found" : document.title, send_to: ID });
+  const location = `${integrations.gaOrigin}${path}`;
+  const referrer = lastLocation;
+  const previousTitle = lastTitle;
+  lastLocation = location;
+
+  let observer: MutationObserver | null = null;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const send = () => {
+    observer?.disconnect();
+    clearTimeout(timer);
+    if (pending === send) pending = null;
+    if (!initialized || getConsent() !== "granted") return;
+    const title = path === "/404/" ? "Page not found" : document.title;
+    lastTitle = title;
+    window.gtag?.("event", "page_view", { page_location: location, page_title: title, ...(referrer ? { page_referrer: referrer } : {}), send_to: ID });
+  };
+  if (path === "/404/" || titleReady(document.title, previousTitle)) return send();
+  pending = send;
+  observer = new MutationObserver(() => titleReady(document.title, previousTitle) && send());
+  observer.observe(document.head, { childList: true, subtree: true, characterData: true });
+  timer = setTimeout(send, TITLE_WAIT_MS);
 }
 
 export function track(name: string, params: Record<string, unknown> = {}) {

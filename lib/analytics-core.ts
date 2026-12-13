@@ -10,7 +10,10 @@ export const events: Record<string, readonly string[]> = {
   project_explore: ["project", "action", "location"],
   project_demo: ["project", "action", "location"],
   project_reference: ["project", "action", "location"],
-  contact_submission_success: ["form_source"],
+  // Sent only after the form provider confirms delivery. form_type separates a project inquiry from a quick message.
+  contact_submission_success: ["form_source", "form_type"],
+  // First interaction with a contact form. Intent only: nothing has been sent.
+  contact_form_start: ["form_source", "form_type"],
   review_submitted: [],
   contact_email_click: ["location"],
   contact_social_click: ["network", "location"],
@@ -37,6 +40,14 @@ export function sanitizePath(pathname: string, known: readonly string[]) {
   const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
   return known.includes(path) ? path : "/404/";
 }
+
+/**
+ * After a client-side navigation the framework swaps the document title a moment after the route changes,
+ * and for an instant there may be none. A page view waits for a title that is present and new; a full page
+ * load already has its title, and two pages that share one fall back to a short timeout.
+ */
+export const titleReady = (current: string, previous: string) => current.trim() !== "" && current !== previous;
+export const TITLE_WAIT_MS = 1500;
 
 export const ownedCookie = (name: string, prefix: string, measurementId: string) =>
   name === `${prefix}_ga` || name.startsWith(`${prefix}_ga_`) || name === "_ga" || name === `_ga_${measurementId.replace(/^G-/, "")}`;

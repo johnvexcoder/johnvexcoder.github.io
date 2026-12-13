@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseConsent, sanitizeEvent, sanitizePath, ownedCookie, events } from "../../lib/analytics-core.ts";
+import { parseConsent, sanitizeEvent, sanitizePath, ownedCookie, events, titleReady } from "../../lib/analytics-core.ts";
 
 test("only an explicit stored choice counts as consent", () => {
   assert.equal(parseConsent("granted"), "granted");
@@ -42,4 +42,21 @@ test("only this site's analytics cookies are removed on withdrawal", () => {
   assert.ok(ownedCookie("_ga", "j0portfolio", "G-ABC123"));
   assert.ok(ownedCookie("_ga_ABC123", "j0portfolio", "G-ABC123"));
   for (const name of ["session", "_ga_OTHER", "j0portfolio", "theme", "_gid_other"]) assert.equal(ownedCookie(name, "j0portfolio", "G-ABC123"), false, name);
+});
+
+test("a page view waits for a title that is present and belongs to the new page", () => {
+  // Regression: the title is briefly empty, or still the previous page's, right after a client-side navigation.
+  assert.equal(titleReady("", "Home | J0hnvexcoder"), false);
+  assert.equal(titleReady("   ", ""), false);
+  assert.equal(titleReady("Home | J0hnvexcoder", "Home | J0hnvexcoder"), false);
+  assert.equal(titleReady("About | J0hnvexcoder", "Home | J0hnvexcoder"), true);
+  // A full page load already has its title and nothing before it.
+  assert.equal(titleReady("Home | J0hnvexcoder", ""), true);
+});
+
+test("intent and confirmed delivery are separate events, and both say which form", () => {
+  assert.deepEqual(sanitizeEvent("contact_form_start", { form_source: "contact-page", form_type: "project-inquiry", message: "hi" }), { form_source: "contact-page", form_type: "project-inquiry" });
+  assert.deepEqual(sanitizeEvent("contact_submission_success", { form_source: "home-quick", form_type: "quick-contact" }), { form_source: "home-quick", form_type: "quick-contact" });
+  // Clicking an email link is not an email sent: there is no "email sent" event to confuse it with.
+  assert.equal(Object.hasOwn(events, "email_sent"), false);
 });
