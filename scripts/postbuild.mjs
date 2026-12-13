@@ -45,6 +45,7 @@ const recorded = existsSync(lastmodFile) ? JSON.parse(readFileSync(lastmodFile, 
 const today = new Date().toISOString().slice(0, 10);
 const next = {};
 const entries = [];
+const urls = [];
 let changed = 0;
 for (const route of canonicalRoutes) {
   const file = join(out, route, "index.html");
@@ -55,6 +56,7 @@ for (const route of canonicalRoutes) {
   if (!kept) changed++;
   next[route] = { hash, date: kept ? recorded[route].date : today };
   const images = pageImages(html).map((src) => `\n    <image:image><image:loc>${escapeHtml(origin + src)}</image:loc></image:image>`);
+  urls.push(origin + route);
   entries.push(`  <url>\n    <loc>${escapeHtml(origin + route)}</loc>\n    <lastmod>${next[route].date}</lastmod>${images.join("")}\n  </url>`);
 }
 const stale = changed > 0 || Object.keys(recorded).length !== Object.keys(next).length;
@@ -66,9 +68,16 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${indexable ? entries.join("\n") : ""}\n</urlset>\n`,
 );
 
+// The same URLs as a plain-text sitemap (one absolute URL per line, UTF-8), a format Google also accepts.
+// It is a diagnostic companion for Search Console, not a second source: submitting it beside sitemap.xml
+// separates "Google cannot fetch this host" from "Google cannot process this XML file". robots.txt keeps
+// naming only sitemap.xml. A preview build writes no sitemap.txt.
+rmSync(join(out, "sitemap.txt"), { force: true });
+if (indexable) writeFileSync(join(out, "sitemap.txt"), urls.join("\n") + "\n");
+
 // Next also writes the not-found page as two ordinary folders. On a static host they would answer 200 and
 // read as "soft 404" pages; only 404.html, which GitHub Pages serves with a real 404 status, is kept.
 for (const folder of ["404", "_not-found"]) rmSync(join(out, folder), { recursive: true, force: true });
 
 writeFileSync(join(out, ".nojekyll"), "");
-console.log(`postbuild: ${Object.keys(legacyRedirects).length} redirect documents, sitemap with ${indexable ? entries.length : 0} URLs (${changed} changed since the last record), .nojekyll`);
+console.log(`postbuild: ${Object.keys(legacyRedirects).length} redirect documents, sitemap with ${indexable ? entries.length : 0} URLs (${changed} changed since the last record), sitemap.txt, .nojekyll`);

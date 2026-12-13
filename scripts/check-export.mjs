@@ -116,6 +116,16 @@ else {
   const xml = read("sitemap.xml");
   if (!xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>') || !xml.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')) fail("sitemap.xml: wrong declaration or namespace");
   for (const m of xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) if (!m[1].startsWith(origin + "/") || !has(m[1].replace(origin, ""))) fail(`sitemap image does not exist: ${m[1]}`);
+  // The plain-text companion lists exactly the same URLs, one per line, and nothing else.
+  if (indexable) {
+    if (!has("sitemap.txt")) fail("missing sitemap.txt");
+    else {
+      const text = read("sitemap.txt");
+      const lines = text.split("\n");
+      if (lines.pop() !== "" || lines.join("\n") !== listed.join("\n")) fail("sitemap.txt does not list exactly the URLs of sitemap.xml, one per line");
+      if (/[^\x21-\x7e\n]/.test(text)) fail("sitemap.txt contains characters other than printable ASCII URLs");
+    }
+  } else if (has("sitemap.txt")) fail("a preview build must not publish sitemap.txt");
   // Change dates must be the recorded ones, and the record must describe the pages as they are now.
   if (indexable) {
     const recorded = existsSync(lastmodFile) ? JSON.parse(readFileSync(lastmodFile, "utf8")) : {};
