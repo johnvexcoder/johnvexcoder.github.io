@@ -457,18 +457,19 @@
     "industry": null,
     "featured": true,
     "openSource": false,
-    "summary": "A fictional Next.js bakery storefront with product customization, a shopping cart and simulated checkout.",
-    "description": "Donut House is an interactive bakery storefront demonstration built with Next.js. Visitors can browse products, customize choices and follow a simulated cart and checkout journey.",
-    "metaDescription": "Donut House demonstrates product discovery, custom donut boxes, saved items and checkout in a Next.js storefront. No real orders or payments are processed.",
+    "summary": "A Next.js donut shop storefront with live three.js donuts, a box builder, saved favorites and a demo checkout.",
+    "description": "Donut House is a donut shop storefront where every donut is built in the browser with three.js. Visitors can spin the hero donut, follow one from dough to box, customize products and try a demo checkout.",
+    "metaDescription": "Donut House is a Next.js donut shop demo with live three.js donuts that follow your chosen glaze and toppings, plus a box builder and checkout.",
     "facts": [
       "Live Vercel demo",
-      "Custom box builder",
-      "Persistent cart + wishlist"
+      "Live 3D donuts (three.js)",
+      "Box builder + demo checkout"
     ],
     "technologies": [
       "Next.js",
       "React",
       "TypeScript",
+      "Three.js",
       "Tailwind CSS",
       "Framer Motion",
       "Zustand",
@@ -481,34 +482,34 @@
     "links": {
       "demo": "https://donut-house.vercel.app/",
       "demoKind": "live",
-      "repository": null,
-      "documentation": null,
+      "repository": "https://github.com/johnvexcoder/donut-house",
+      "documentation": "https://github.com/johnvexcoder/donut-house/blob/main/README.md",
       "releases": null
     },
     "shots": [
       {
         "media": "projects/donut-house",
-        "alt": "Donut House storefront showing donut collections and custom box presentation"
+        "alt": "Donut House home page with a spinnable 3D galaxy-glaze donut, a flavor picker and a grid of glazed donuts for sale"
       }
     ],
     "logo": null,
     "caseStudy": {
-      "overview": "Donut House is an interactive bakery storefront demonstration built with Next.js. Visitors can browse products, customize choices and follow a simulated cart and checkout journey.",
-      "problemHeading": "A storefront with connected choices.",
-      "problem": "A custom box is more complicated than a single product purchase: choices need to remain understandable as items, quantities and options change. The design challenge is to carry those decisions from discovery into the cart without losing context.",
-      "problemSolution": "A custom box is more complicated than a single product purchase: choices need to remain understandable as items, quantities and options change. The design challenge is to carry those decisions from discovery into the cart without losing context.",
-      "decisionHeading": "Keep shopping state separate from presentation.",
-      "approach": "Next.js, React and TypeScript structure the storefront. Zustand manages shopping state, Zod validates structured inputs, and separate product, cart and checkout helpers keep calculations away from presentation components.",
-      "decisions": "A shared cart store keeps selections consistent between the product page, box builder and checkout. Moving calculations into helpers makes quantities and totals easier to check independently of the layout. Input validation handles incomplete selections before they enter the demonstration checkout; it does not turn browser state into a trusted order record.",
+      "overview": "Donut House is a donut shop storefront where every donut is built in the browser with three.js. Visitors can spin the hero donut, follow one from dough to box, customize products and try a demo checkout.",
+      "problemHeading": "Show the donut the customer is actually building.",
+      "problem": "Product photos can't show every combination of size, glaze and toppings. The storefront needs to show the exact donut a customer is choosing, and carry those choices from the product page into the box and the bag.",
+      "problemSolution": "Product photos can't show every combination of size, glaze and toppings. The storefront needs to show the exact donut a customer is choosing, and carry those choices from the product page into the box and the bag.",
+      "decisionHeading": "Build every donut in the browser.",
+      "approach": "Next.js, React and TypeScript structure the storefront. Each donut is a three.js model: fried dough, a glaze that pours over the edges and toppings that fall into place. Zustand keeps the bag and favorites in one store, and Zod validates structured inputs.",
+      "decisions": "Generating donuts in 3D lets each product page follow any option the customer picks, without a photo for every combination. A shared store keeps selections consistent between product pages, the box builder and checkout. A scroll-driven section follows one ring from raw dough to a box of 4, 6 or 12, explaining the product without a block of text.",
       "features": [
-        "Catalog discovery, search, filters and saved items",
-        "Product options and a custom box builder",
-        "Persistent cart and demonstration checkout"
+        "A spinnable hero donut that re-glazes when you pick a flavor",
+        "Live 3D product pages and a box builder for 4, 6 or 12 pieces",
+        "Menu filters, search (Ctrl K), bag, favorites and a demo checkout"
       ],
-      "result": "The live demo is accessible, and source review confirms product/cart helpers and checkout calculations. This demonstrates a customer-facing workflow; it does not establish a bakery operation, payment integration or fulfilled order.",
-      "tradeoff": "Persistent shopping state is useful, but real commerce would also require trusted server-side order handling, inventory, payment and operational policies. Those are outside this demo's verified scope.",
+      "result": "The live demo and public source show the full shopping flow with real-time 3D. This demonstrates a customer-facing workflow; it does not establish a bakery operation, payment integration or fulfilled order.",
+      "tradeoff": "Real-time 3D asks more of a device than photos do. Real commerce would also need trusted server-side orders, inventory and payments, which are outside this demo.",
       "status": "Portfolio commerce concept. No real orders, payments or delivery service.",
-      "demonstrates": "Connected interaction design, structured state management, validation and reusable commerce logic."
+      "demonstrates": "Real-time 3D product presentation, connected interaction design and structured state management."
     },
     "serviceIds": [
       "business-websites"
@@ -788,60 +789,63 @@
   {
     "id": "starbucks-portal",
     "order": 11,
-    "name": "Starbucks Login",
+    "name": "Aurora Coffee",
     "classification": "Personal project",
     "category": "Web",
     "status": "demo",
-    "type": "Unofficial frontend practice demo",
+    "type": "Fictional membership sign-in demonstration",
     "industry": null,
     "featured": false,
     "openSource": false,
-    "summary": "An unofficial responsive login-interface demo with frontend validation. It does not connect to Starbucks accounts.",
-    "description": "Starbucks Login is an unofficial responsive login-interface demo built for frontend practice. Validation and feedback run in the browser; the page does not authenticate users against Starbucks services.",
-    "metaDescription": "An unofficial Starbucks-inspired login interface demonstrating responsive layout and client-side validation. It is a practice demo, not real authentication.",
+    "summary": "A fictional coffee-membership sign-in and rewards demo on Vercel serverless functions, with real password and session security.",
+    "description": "Aurora Coffee is a sign-in and rewards home page for a fictional coffee membership. Vercel serverless functions render the pages and handle sign-in with zero npm dependencies; the brand, illustration and copy are original.",
+    "metaDescription": "Aurora Coffee is a fictional coffee-membership sign-in and rewards demo on Vercel serverless functions, with scrypt-hashed passwords and signed sessions.",
     "facts": [
-      "Not affiliated with Starbucks"
+      "Live Vercel demo",
+      "Zero npm dependencies",
+      "24 automated tests"
     ],
     "technologies": [
-      "HTML",
-      "CSS",
+      "Node.js",
+      "Vercel",
       "JavaScript",
-      "UI/UX"
+      "HTML",
+      "CSS"
     ],
-    "disclaimer": "Unofficial practice project, not affiliated with Starbucks. No live demo is published.",
+    "disclaimer": "Fictional brand — demo account only, no real memberships or payments",
     "previewLabel": null,
     "imageWithheld": false,
     "links": {
-      "demo": null,
-      "demoKind": null,
-      "repository": null,
-      "documentation": null,
+      "demo": "https://aurora-coffee-virid.vercel.app/",
+      "demoKind": "live",
+      "repository": "https://github.com/johnvexcoder/aurora-coffee",
+      "documentation": "https://github.com/johnvexcoder/aurora-coffee/blob/main/README.md",
       "releases": null
     },
     "shots": [
       {
-        "media": "projects/starbucks-portal",
-        "alt": "Unofficial Starbucks-inspired login form with email and password fields"
+        "media": "projects/aurora-coffee",
+        "alt": "Aurora Coffee sign-in page with a green members' lounge panel, an email and password form and the demo account box"
       }
     ],
     "logo": null,
     "caseStudy": {
-      "overview": "Starbucks Login is an unofficial responsive login-interface demo built for frontend practice. Validation and feedback run in the browser; the page does not authenticate users against Starbucks services.",
-      "problemHeading": "Clear feedback in a compact form.",
-      "problem": "A login interface needs understandable fields and clear feedback when input is incomplete or incorrect. This small project focuses on that interaction rather than account management.",
-      "problemSolution": "A login interface needs understandable fields and clear feedback when input is incomplete or incorrect. This small project focuses on that interaction rather than account management.",
-      "decisionHeading": "Validate the interface without implying authentication.",
-      "approach": "The portfolio publishes static HTML, CSS and JavaScript. A client-side submit handler prevents server submission and checks demonstration values, then presents success or error feedback.",
-      "decisions": "Preventing the browser’s default submission keeps this exercise within its static demo boundary. Field checks and explicit error states make the interaction understandable. The success state demonstrates feedback design only; authentication belongs on a trusted server in an operational system.",
+      "overview": "Aurora Coffee is a sign-in and rewards home page for a fictional coffee membership. Vercel serverless functions render the pages and handle sign-in with zero npm dependencies; the brand, illustration and copy are original.",
+      "problemHeading": "A sign-in that looks finished and is actually secure.",
+      "problem": "A sign-in page is where a membership brand first asks for trust. It needs clear feedback when something goes wrong, and the security behind it has to be real rather than decorative.",
+      "problemSolution": "A sign-in page is where a membership brand first asks for trust. It needs clear feedback when something goes wrong, and the security behind it has to be real rather than decorative.",
+      "decisionHeading": "Server-rendered pages, platform crypto, no dependencies.",
+      "approach": "Each route is a Vercel serverless function that returns server-rendered HTML. Passwords are hashed with scrypt from node:crypto and compared in constant time, sessions are stateless cookies signed with HMAC-SHA256, and every form carries a CSRF token checked against an HttpOnly cookie. One hand-written stylesheet provides the light and dark themes.",
+      "decisions": "Using only the platform's own crypto and Request/Response APIs keeps the project free of npm dependencies, so there is nothing third-party to update or audit. Unknown emails are checked against a decoy hash, so they take as long as a wrong password and get the same message. A strict Content-Security-Policy with no inline scripts limits what injected markup could do.",
       "features": [
-        "Responsive login layout",
-        "Required fields and client-side feedback",
-        "Demonstration-only success and error states"
+        "Sign-in with inline validation, show/hide password and a Caps Lock warning",
+        "Member home with a rewards ring, a digital member card and recent visits",
+        "Lockout after 5 wrong passwords, CSRF tokens and a strict CSP"
       ],
-      "result": "The published source implements the input and feedback loop. No account is created and no identity is authenticated against a production service.",
-      "tradeoff": "Client-side checks are appropriate for this demonstration but are not authentication security. A real login system would need server-side identity, session and abuse controls.",
-      "status": "Unofficial, noncommissioned practice project with no Starbucks affiliation.",
-      "demonstrates": "Accessible form presentation and concise frontend validation behavior."
+      "result": "The live demo signs in with a published demo account, and the repository includes 24 tests that run the real functions with real Request objects. Aurora Coffee is a fictional brand: no memberships, rewards or payments are real.",
+      "tradeoff": "Vercel functions don't share memory, so without a database each instance keeps its own lockout counter. That is enough for a demo; an exact lockout needs a shared store such as Upstash Redis, which the code picks up from environment variables.",
+      "status": "Portfolio concept with a fictional brand. Demo account only; no real memberships or payments.",
+      "demonstrates": "Secure authentication on serverless functions, accessible form design and a dependency-free build."
     },
     "serviceIds": [
       "business-websites"
@@ -859,58 +863,59 @@
     "classification": "Personal project",
     "category": "Web",
     "status": "demo",
-    "type": "Browser-local application demo",
+    "type": "Browser-local budgeting dashboard",
     "industry": null,
     "featured": false,
     "openSource": false,
-    "summary": "A browser-local expense tracking dashboard demo with editable records and Chart.js category charts.",
-    "description": "Smart Expense Visualizer is a browser-based expense tracking dashboard demonstration. JavaScript records and category charts help inspect a local collection of entries without a server account.",
-    "metaDescription": "Smart Expense Visualizer combines expense entry, category charts, summary cards and a sortable table. Demo records stay in the browser using localStorage.",
+    "summary": "A monthly expense dashboard in Philippine pesos with per-category budgets, six-month trends and CSV import and export.",
+    "description": "Smart Expense Visualizer is a monthly expense dashboard in Philippine pesos. It shows spending against budget first, then where the money goes and how it trends over six months. Expenses, budgets and categories stay in the browser.",
+    "metaDescription": "Smart Expense Visualizer tracks monthly spending in pesos against per-category budgets, with six-month trends and CSV import/export. Data stays in your browser.",
     "facts": [
-      "Live demo",
-      "localStorage (no database)",
-      "Dark/light theme"
+      "Live Vercel demo",
+      "localStorage (no account)",
+      "CSV import + export"
     ],
     "technologies": [
       "JavaScript",
-      "Chart.js",
-      "Tailwind",
+      "Tailwind CSS",
+      "Java",
+      "Spring Boot",
       "localStorage"
     ],
     "disclaimer": "Live Demo — Data stays in your browser",
     "previewLabel": null,
     "imageWithheld": false,
     "links": {
-      "demo": "/demos/smart-expense/",
-      "demoKind": "local",
-      "repository": null,
-      "documentation": null,
+      "demo": "https://smart-expense-visualizer-weld.vercel.app/",
+      "demoKind": "live",
+      "repository": "https://github.com/johnvexcoder/Smart-Expense-Visualizer",
+      "documentation": "https://github.com/johnvexcoder/Smart-Expense-Visualizer/blob/main/README.md",
       "releases": null
     },
     "shots": [
       {
         "media": "projects/smart-expense",
-        "alt": "Expense dashboard showing summary cards, a category chart and transaction table"
+        "alt": "Smart Expense Visualizer dashboard with sample data: budget status, category budgets, a six-month trend and transactions"
       }
     ],
     "logo": "logos/smart-expense",
     "caseStudy": {
-      "overview": "Smart Expense Visualizer is a browser-based expense tracking dashboard demonstration. JavaScript records and category charts help inspect a local collection of entries without a server account.",
-      "problemHeading": "Seeing individual entries and category totals.",
-      "problem": "A transaction list alone makes spending patterns hard to inspect. The dashboard connects each entry to category totals, summary cards and a chart that changes with the records.",
-      "problemSolution": "A transaction list alone makes spending patterns hard to inspect. The dashboard connects each entry to category totals, summary cards and a chart that changes with the records.",
-      "decisionHeading": "Keep records inspectable alongside the chart.",
-      "approach": "JavaScript manages the records and browser storage, while Chart.js renders category totals. A sortable table complements the chart so individual transactions remain inspectable.",
-      "decisions": "A chart provides an overview, while the table preserves access to individual entries. Recalculating summaries from the records keeps the chart and totals aligned after deletion. Browser storage enables continuity on one device without introducing an account or implying a remote backup.",
+      "overview": "Smart Expense Visualizer is a monthly expense dashboard in Philippine pesos. It shows spending against budget first, then where the money goes and how it trends over six months. Expenses, budgets and categories stay in the browser.",
+      "problemHeading": "Am I within budget this month?",
+      "problem": "A list of transactions doesn't answer the question most people open an expense tracker for: how much have I spent this month, and am I within budget? The dashboard puts that answer first, then shows where the money goes.",
+      "problemSolution": "A list of transactions doesn't answer the question most people open an expense tracker for: how much have I spent this month, and am I within budget? The dashboard puts that answer first, then shows where the money goes.",
+      "decisionHeading": "Answer the budget question first, keep every entry editable.",
+      "approach": "Vanilla JavaScript handles state, rendering, validation and CSV import and export, and stores expenses, budgets and categories in localStorage. Category meters, the share bar and the six-month trend are plain HTML and CSS rather than a chart library. Spring Boot serves the page locally; the live demo is a static deploy on Vercel.",
+      "decisions": "The month status compares spending with the budget and with how far the month has gone, then projects the month-end total, so overspending shows up early. Category colours come from a colour-blind-safe palette and every bar has a visible label and amount. CSV export is guarded against spreadsheet formula injection, and imports are validated and checked for duplicates.",
       "features": [
-        "Validated expense entry and deletion",
-        "Category chart and spending summaries",
-        "Sortable transactions and local persistence"
+        "Month status with remaining budget, a safe daily amount and a projected total",
+        "Editable categories with per-category budgets and a six-month trend",
+        "Inline editing with Undo, search, sorting and CSV import and export"
       ],
-      "result": "The published HTML and script provide the interactive record/chart workflow. Records are stored in the current browser rather than a server-side account or financial database.",
-      "tradeoff": "Local storage keeps the demo simple but provides no cross-device synchronization, shared accounts or guaranteed backup. Clearing site data removes records.",
-      "status": "Interactive browser demo; not a financial-accounting service. The published version loads UI libraries from CDNs.",
-      "demonstrates": "Data-driven interface updates, local state persistence and visual reporting."
+      "result": "The live demo and public source provide the full budgeting workflow, including labelled sample data that loads and clears in one click. Records stay in the current browser; there is no account or server-side storage.",
+      "tradeoff": "localStorage keeps the app private and simple, but there is no sync between devices and no backup beyond CSV export. Clearing site data removes the records.",
+      "status": "Interactive browser demo; not a financial-accounting service. Tailwind loads from a pinned CDN build.",
+      "demonstrates": "Budget-first information design, accessible data display and local state persistence."
     },
     "serviceIds": [
       "admin-dashboard-development",

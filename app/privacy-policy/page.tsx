@@ -167,7 +167,7 @@ export default function PrivacyPolicyPage() {
               </table>
             </div>
             <p>
-              The Smart Expense demo linked from the Projects section keeps the sample entries you type in your browser only. Other project demos open on their own addresses and are separate websites.
+              Project demos linked from the Projects section open on their own addresses and are separate websites. The Smart Expense demo, for example, keeps the entries you type in your own browser.
             </p>
           </section>
 
