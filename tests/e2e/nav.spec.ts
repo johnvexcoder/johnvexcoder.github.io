@@ -45,8 +45,10 @@ test("mobile navigation: the menu opens, navigates and closes", async ({ page },
   await page.goto("/");
   const burger = page.getByRole("button", { name: "Open menu" });
   await expect(burger).toBeVisible();
-  const box = await burger.boundingBox();
-  expect(Math.min(box!.width, box!.height), "touch target").toBeGreaterThanOrEqual(44);
+  // Layout size, not the on-screen box: the header may still be sliding in, and a fractional position
+  // reports a 44 px button as 43.999998 px.
+  const size = await burger.evaluate((el: HTMLElement) => Math.min(el.offsetWidth, el.offsetHeight));
+  expect(size, "touch target").toBeGreaterThanOrEqual(44);
   await burger.click();
   const panel = page.locator("#mobile-menu");
   await expect(panel).toBeVisible();
