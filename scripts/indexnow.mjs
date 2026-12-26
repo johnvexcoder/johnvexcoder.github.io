@@ -2,8 +2,9 @@
 // Copilot), Yandex, Seznam, Naver and the other engines that share IndexNow notices then recrawl those pages
 // within hours instead of waiting for their next sitemap read. Google does not use IndexNow.
 //
-//   node scripts/indexnow.mjs plan             Compares the built sitemap (out/sitemap.xml) with the one that is
-//                                              live now. In CI the list becomes the step output "urls" (JSON).
+//   node scripts/indexnow.mjs plan             Compares the built sitemap (out/sitemap.xml) and pages with the ones
+//                                              that are live now. In CI the list becomes the step output "urls"
+//                                              (JSON).
 //   node scripts/indexnow.mjs send [--dry-run] Sends the URLs in INDEXNOW_URLS once the live site serves the
 //                                              key file. --dry-run prints the request instead of sending it.
 //
@@ -12,7 +13,7 @@
 import { appendFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { indexable, indexNowKey, indexNowKeyFile, origin, out } from "./lib.mjs";
+import { fingerprint, indexable, indexNowKey, indexNowKeyFile, origin, out } from "./lib.mjs";
 
 export const endpoint = "https://api.indexnow.org/indexnow";
 
@@ -28,17 +29,60 @@ export function parseSitemap(xml) {
   return pages;
 }
 
+/** Pages listed in both sitemaps whose <lastmod> differs. */
+export const redated = (live, built) => new Set([...built].filter(([loc, date]) => live.has(loc) && live.get(loc) !== date).map(([loc]) => loc));
+
 /**
- * The addresses a deploy should announce: pages that are new, pages whose change date moved, and pages that
- * are no longer listed (so the engine recrawls them and finds the redirect or the 404). Only this site's own
- * addresses are kept, sorted, each once.
+ * The addresses a deploy should announce: pages that are new, pages listed in both sitemaps that `changed`
+ * names (by default, those whose change date moved), and pages that are no longer listed (so the engine
+ * recrawls them and finds the redirect or the 404). Only this site's own addresses are kept, sorted, each once.
  */
-export function changedUrls(live, built, site = origin) {
+export function changedUrls(live, built, site = origin, changed = redated(live, built)) {
   const urls = new Set();
-  for (const [loc, date] of built) if (live.get(loc) !== date) urls.add(loc);
+  for (const loc of built.keys()) if (!live.has(loc) || changed.has(loc)) urls.add(loc);
   for (const loc of live.keys()) if (!built.has(loc)) urls.add(loc);
   return [...urls].filter((url) => url.startsWith(`${site}/`)).sort();
 }
+
+/**
+ * Pages listed in both sitemaps whose content differs between the live site and this build. A <lastmod> only
+ * names the day, so a second deploy on the same day changes pages without moving any date. Each live page is
+ * fingerprinted the way postbuild dates pages (title, description, main text, alt text, structured data), so
+ * build noise such as script file names never counts as a change. A live page that cannot be read falls back
+ * to its date; `unread` counts those.
+ */
+export async function changedPages(live, built, { readLive, readBuilt, concurrency = 6 }) {
+  const shared = [...built.keys()].filter((loc) => live.has(loc));
+  const changed = new Set();
+  let unread = 0;
+  let next = 0;
+  const worker = async () => {
+    while (next < shared.length) {
+      const loc = shared[next++];
+      let html = null;
+      try {
+        html = await readLive(loc);
+      } catch {
+        html = null;
+      }
+      if (typeof html !== "string") {
+        unread++;
+        if (live.get(loc) !== built.get(loc)) changed.add(loc);
+      } else if (fingerprint(html) !== fingerprint(readBuilt(loc))) changed.add(loc);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, shared.length) }, worker));
+  return { changed, unread };
+}
+
+/** The live HTML of a page, or null when the live site does not serve it. */
+async function fetchPage(loc) {
+  const response = await fetch(loc, { cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(15_000) });
+  return response.ok ? response.text() : null;
+}
+
+/** The built HTML of one of this site's addresses. */
+const builtPage = (loc) => readFileSync(join(out, new URL(loc).pathname, "index.html"), "utf8");
 
 /** The request body IndexNow expects: the host without its scheme, the key, and where the key file is. */
 export const payload = (urls, site = origin, key = indexNowKey) => ({ host: new URL(site).host, key, keyLocation: `${site}/${key}.txt`, urlList: urls });
@@ -65,7 +109,9 @@ async function plan() {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const live = parseSitemap(await response.text());
       if (!live.size) throw new Error("it lists no pages");
-      urls = changedUrls(live, built);
+      const { changed, unread } = await changedPages(live, built, { readLive: fetchPage, readBuilt: builtPage });
+      if (unread) warn(`${unread} live page(s) could not be read, so their sitemap dates were compared instead.`);
+      urls = changedUrls(live, built, origin, changed);
     } catch (error) {
       // Without the live sitemap there is no way to tell what changed, and announcing every page on every
       // deploy would be the kind of repetition IndexNow treats as spam. The sitemap still covers this deploy.
