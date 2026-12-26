@@ -2,7 +2,7 @@
 // redirect documents for the retired /work/ URLs, the sitemap and the .nojekyll marker.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { canonicalRoutes, escapeHtml, fingerprint, indexable, lastmodFile, legacyRedirects, origin, out, pageImages, projects, siteToday } from "./lib.mjs";
+import { canonicalRoutes, escapeHtml, fingerprint, indexable, indexNowKey, indexNowKeyFile, lastmodFile, legacyRedirects, origin, out, pageImages, projects, siteToday } from "./lib.mjs";
 
 if (!existsSync(out)) {
   console.error("postbuild: out/ not found. Did the build fail?");
@@ -79,5 +79,10 @@ if (indexable) writeFileSync(join(out, "sitemap.txt"), urls.join("\n") + "\n");
 // read as "soft 404" pages; only 404.html, which GitHub Pages serves with a real 404 status, is kept.
 for (const folder of ["404", "_not-found"]) rmSync(join(out, folder), { recursive: true, force: true });
 
+// The IndexNow key file (see scripts/indexnow.mjs). Only an indexable build publishes it: a preview host
+// must not be able to send change notices for the production site.
+rmSync(join(out, indexNowKeyFile), { force: true });
+if (indexable) writeFileSync(join(out, indexNowKeyFile), indexNowKey);
+
 writeFileSync(join(out, ".nojekyll"), "");
-console.log(`postbuild: ${Object.keys(legacyRedirects).length} redirect documents, sitemap with ${indexable ? entries.length : 0} URLs (${changed} changed since the last record), sitemap.txt, .nojekyll`);
+console.log(`postbuild: ${Object.keys(legacyRedirects).length} redirect documents, sitemap with ${indexable ? entries.length : 0} URLs (${changed} changed since the last record), sitemap.txt, IndexNow key file, .nojekyll`);

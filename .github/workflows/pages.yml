@@ -2,6 +2,7 @@
 #
 # Runs on every push to main, and can also be started by hand from the Actions tab.
 # The site is published only if every check and browser test passes; otherwise the live site stays as it was.
+# After a publish, the pages it added, changed or removed are announced to IndexNow (Bing and others).
 name: Validate and publish
 
 on:
@@ -25,6 +26,8 @@ jobs:
     name: Build and validate the export
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      indexnow-urls: ${{ steps.indexnow.outputs.urls }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -68,6 +71,11 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+      # Compares the new sitemap with the live one: pages added, re-dated or removed by this deploy.
+      # Nothing is sent here; the notice goes out only after the site is published (job "indexnow").
+      - name: List the pages this deploy changes
+        id: indexnow
+        run: node scripts/indexnow.mjs plan
       - name: Package the export for Pages
         uses: actions/upload-pages-artifact@v3
         with:
@@ -86,3 +94,21 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tells Bing and the other IndexNow engines which pages changed, so they recrawl them within hours.
+  # Runs only after a successful publish and only when something changed. It never fails the run:
+  # a refused or unreachable notice is reported as a warning, and the sitemap still lists every page.
+  indexnow:
+    name: Announce changed pages to IndexNow
+    needs: [validate, publish]
+    if: needs.validate.outputs.indexnow-urls != '' && needs.validate.outputs.indexnow-urls != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/indexnow.mjs send
+        env:
+          INDEXNOW_URLS: ${{ needs.validate.outputs.indexnow-urls }}

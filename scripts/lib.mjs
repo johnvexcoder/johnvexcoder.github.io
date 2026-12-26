@@ -39,6 +39,14 @@ export function walk(dir, files = []) {
 
 export const escapeHtml = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
+/**
+ * IndexNow key. Public by design: search engines that receive a change notice fetch /<key>.txt from this
+ * site and accept the notice only if the file holds this exact value. It proves the notice comes from the
+ * site's owner; it grants no access to anything. Changing it means the next notice re-verifies the new file.
+ */
+export const indexNowKey = "7a1acdb3d5592e8e9dc558cb49fce15c";
+export const indexNowKeyFile = `${indexNowKey}.txt`;
+
 /** Where the date each page last changed is recorded. Committed, so dates survive between builds. */
 export const lastmodFile = join(root, "content", "lastmod.json");
 // The site's calendar day in the Philippines (UTC+8), as YYYY-MM-DD. Change dates follow the owner's day,

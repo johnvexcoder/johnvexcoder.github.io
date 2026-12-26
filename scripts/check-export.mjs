@@ -3,7 +3,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import sharp from "sharp";
-import { canonicalRoutes, fingerprint, indexable, lastmodFile, legacyRedirects, origin, out, siteToday, walk } from "./lib.mjs";
+import { canonicalRoutes, fingerprint, indexable, indexNowKey, indexNowKeyFile, lastmodFile, legacyRedirects, origin, out, siteToday, walk } from "./lib.mjs";
 
 const problems = [];
 const fail = (message) => problems.push(message);
@@ -126,6 +126,11 @@ else {
       if (/[^\x21-\x7e\n]/.test(text)) fail("sitemap.txt contains characters other than printable ASCII URLs");
     }
   } else if (has("sitemap.txt")) fail("a preview build must not publish sitemap.txt");
+  // IndexNow verifies each change notice by fetching this file, so it must hold the key and nothing else.
+  if (indexable) {
+    if (!has(indexNowKeyFile)) fail(`missing the IndexNow key file ${indexNowKeyFile}`);
+    else if (read(indexNowKeyFile) !== indexNowKey) fail(`${indexNowKeyFile} does not contain exactly the IndexNow key`);
+  } else if (has(indexNowKeyFile)) fail("a preview build must not publish the IndexNow key file");
   // Change dates must be the recorded ones, and the record must describe the pages as they are now.
   if (indexable) {
     const recorded = existsSync(lastmodFile) ? JSON.parse(readFileSync(lastmodFile, "utf8")) : {};

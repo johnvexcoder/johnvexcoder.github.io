@@ -1,5 +1,5 @@
 // Scans the source tree and the static export for anything that looks like a private credential.
-// Only three identifiers are meant to be public, and they are listed here by name.
+// Only four identifiers are meant to be public, and they are listed here by name.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join, relative } from "node:path";
 import { out, root, walk } from "./lib.mjs";
@@ -8,6 +8,8 @@ const allowed = {
   "Web3Forms public access key": "e3a6dce6-8fe3-491f-b09c-ec0fc353846a",
   "hCaptcha site key": "50b2fe65-b00b-4b9e-ad62-3ba471098be2",
   "GA4 measurement ID": "G-11E1T1HREX",
+  // Published at /<key>.txt on purpose: it is how IndexNow checks that a change notice comes from this site.
+  "IndexNow key": "7a1acdb3d5592e8e9dc558cb49fce15c",
 };
 const patterns = [
   ["private key block", /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
