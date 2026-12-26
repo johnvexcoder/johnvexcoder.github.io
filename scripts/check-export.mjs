@@ -3,7 +3,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import sharp from "sharp";
-import { canonicalRoutes, fingerprint, indexable, lastmodFile, legacyRedirects, origin, out, walk } from "./lib.mjs";
+import { canonicalRoutes, fingerprint, indexable, lastmodFile, legacyRedirects, origin, out, siteToday, walk } from "./lib.mjs";
 
 const problems = [];
 const fail = (message) => problems.push(message);
@@ -129,7 +129,7 @@ else {
   // Change dates must be the recorded ones, and the record must describe the pages as they are now.
   if (indexable) {
     const recorded = existsSync(lastmodFile) ? JSON.parse(readFileSync(lastmodFile, "utf8")) : {};
-    const today = new Date().toISOString().slice(0, 10);
+    const today = siteToday();
     for (const route of canonicalRoutes) {
       if (!has(join(route, "index.html"))) continue;
       const entry = recorded[route];

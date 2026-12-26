@@ -41,6 +41,9 @@ export const escapeHtml = (value) => value.replaceAll("&", "&amp;").replaceAll("
 
 /** Where the date each page last changed is recorded. Committed, so dates survive between builds. */
 export const lastmodFile = join(root, "content", "lastmod.json");
+// The site's calendar day in the Philippines (UTC+8), as YYYY-MM-DD. Change dates follow the owner's day,
+// not the build machine's, so a CI runner and a laptop agree and an evening change in Manila is not dated the day before.
+export const siteToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Manila", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
 const text = (html) =>
   html

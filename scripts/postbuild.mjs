@@ -2,7 +2,7 @@
 // redirect documents for the retired /work/ URLs, the sitemap and the .nojekyll marker.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { canonicalRoutes, escapeHtml, fingerprint, indexable, lastmodFile, legacyRedirects, origin, out, pageImages, projects } from "./lib.mjs";
+import { canonicalRoutes, escapeHtml, fingerprint, indexable, lastmodFile, legacyRedirects, origin, out, pageImages, projects, siteToday } from "./lib.mjs";
 
 if (!existsSync(out)) {
   console.error("postbuild: out/ not found. Did the build fail?");
@@ -42,7 +42,7 @@ for (const [from, to] of Object.entries(legacyRedirects)) {
 // recorded in content/lastmod.json, and only pages that differ get today's date. Rebuilding without changing
 // a page leaves its date alone. A preview build publishes no URLs.
 const recorded = existsSync(lastmodFile) ? JSON.parse(readFileSync(lastmodFile, "utf8")) : {};
-const today = new Date().toISOString().slice(0, 10);
+const today = siteToday();
 const next = {};
 const entries = [];
 const urls = [];
