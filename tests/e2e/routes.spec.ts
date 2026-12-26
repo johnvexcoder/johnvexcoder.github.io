@@ -82,8 +82,8 @@ test("an unknown address returns the 404 page with a real 404 status", async ({ 
   await expect(page.getByRole("main").getByRole("link").first()).toBeVisible();
 });
 
-test("retired /work/ addresses hand over to the matching /projects/ page", async ({ request }) => {
-  for (const [from, to] of [["/work/", "/projects/"], ["/work/smart-expense/", "/projects/smart-expense/"]]) {
+test("retired addresses hand over to the matching /projects/ page", async ({ request }) => {
+  for (const [from, to] of [["/work/", "/projects/"], ["/work/smart-expense/", "/projects/smart-expense/"], ["/demos/smart-expense/", "/projects/smart-expense/"]]) {
     const response = await request.get(from);
     expect(response.status()).toBe(200);
     const html = await response.text();

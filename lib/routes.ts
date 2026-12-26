@@ -18,5 +18,7 @@ export const legacyRedirects: Record<string, string> = {
   "/work/": "/projects/",
   // An address from the first version of the site that still has links pointing at it.
   "/projects/starbucks-login/": "/projects/starbucks-portal/",
+  // The old bundled copy of Smart Expense. The live demo now runs on its own site, linked from the case study.
+  "/demos/smart-expense/": "/projects/smart-expense/",
   ...Object.fromEntries(projects.map((p) => [`/work/${p.id}/`, `/projects/${p.id}/`])),
 };

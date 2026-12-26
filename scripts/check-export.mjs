@@ -215,8 +215,7 @@ for (const file of htmlFiles) {
     if (!resolves(ref)) fail(`${page}: broken reference ${ref}`);
     else if (/^\/[^.?#]*[^/.?#]$/.test(ref.split("#")[0].split("?")[0]) && existsSync(join(out, ref.split("#")[0].split("?")[0], "index.html"))) fail(`${page}: link without trailing slash ${ref}`);
   }
-  // The bundled Smart Expense demo is a separate, self-contained app and is not held to the site's own rules.
-  if (!page.startsWith("/demos/") && /\son(click|load|error)="/.test(html)) fail(`${page}: inline event handler`);
+  if (/\son(click|load|error)="/.test(html)) fail(`${page}: inline event handler`);
 }
 
 // 6b. Only the listed pages may be indexed: every other HTML document is a redirect, the 404 page,
@@ -237,7 +236,7 @@ for (const file of walk(out)) {
   if (/\.map$/.test(name)) fail(`source map in export: ${name}`);
   if (/(^|\/)\.env/.test(name)) fail(`environment file in export: ${name}`);
   // An SVG with a repeated attribute on its root is invalid XML and renders as a broken image.
-  if (/\.svg$/.test(name) && !name.startsWith("demos/")) {
+  if (/\.svg$/.test(name)) {
     const root = readFileSync(file, "utf8").match(/<svg\b[^>]*>/)?.[0];
     if (!root) fail(`${name}: no <svg> root`);
     else {

@@ -26,7 +26,7 @@ export const canonicalRoutes = [
   "/terms-and-conditions/",
 ];
 
-export const legacyRedirects = { "/work/": "/projects/", "/projects/starbucks-login/": "/projects/starbucks-portal/", ...Object.fromEntries(projects.map((p) => [`/work/${p.id}/`, `/projects/${p.id}/`])) };
+export const legacyRedirects = { "/work/": "/projects/", "/projects/starbucks-login/": "/projects/starbucks-portal/", "/demos/smart-expense/": "/projects/smart-expense/", ...Object.fromEntries(projects.map((p) => [`/work/${p.id}/`, `/projects/${p.id}/`])) };
 
 export function walk(dir, files = []) {
   for (const name of readdirSync(dir)) {

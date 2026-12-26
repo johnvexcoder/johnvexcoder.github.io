@@ -11,7 +11,7 @@ if (!existsSync(out)) {
 
 // GitHub Pages cannot send HTTP redirects. Each retired URL becomes a small static document that
 // refreshes to its replacement immediately, names it as canonical and offers a plain link.
-const names = { "/work/": "Projects", "/projects/starbucks-login/": "Aurora Coffee", ...Object.fromEntries(projects.map((p) => [`/work/${p.id}/`, p.name])) };
+const names = { "/work/": "Projects", "/projects/starbucks-login/": "Aurora Coffee", "/demos/smart-expense/": "Smart Expense Visualizer", ...Object.fromEntries(projects.map((p) => [`/work/${p.id}/`, p.name])) };
 for (const [from, to] of Object.entries(legacyRedirects)) {
   const target = origin + to;
   const label = escapeHtml(names[from]);
