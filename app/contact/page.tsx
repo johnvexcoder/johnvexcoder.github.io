@@ -7,7 +7,7 @@ import Crumbs from "@/components/ui/Crumbs";
 import JsonLd from "@/components/ui/JsonLd";
 import InquiryForm from "@/components/forms/InquiryForm";
 import { profile } from "@/lib/content";
-import { contactChannels } from "@/lib/site";
+import { businessProfile, contactChannels, serviceAreaList } from "@/lib/site";
 import { breadcrumbSchema, graph, pageMetadata, refs, webPageSchema } from "@/lib/seo";
 
 const title = "Hire a Web Developer in the Philippines | J0hnvexcoder";
@@ -67,7 +67,15 @@ export default function ContactPage() {
             <section aria-labelledby="where-title">
               <h2 id="where-title">Where I work</h2>
               <p>
-                {profile.location}, {profile.timezone}. I work with businesses in the Philippines and with remote teams.
+                {profile.location}, {profile.timezone}. I work with clients in {serviceAreaList}, and remotely with businesses across the Philippines and teams abroad.
+              </p>
+              <p>
+                You can also find me on Google Maps:{" "}
+                <a href={businessProfile.href} target="_blank" rel="noopener noreferrer" data-ev="contact_social_click" data-ev-network="google-business-profile" data-ev-location="contact-page">
+                  {businessProfile.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                .
               </p>
               <p>
                 Not sure which service fits? <A href="/services/">Compare the services</A> first, or just describe the problem.

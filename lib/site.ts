@@ -40,7 +40,25 @@ export const contactChannels = [
   { id: "upwork", label: "Upwork", href: "https://www.upwork.com/freelancers/~0139e1651f7aab54b3", text: "Upwork profile" },
 ] as const;
 
-export const sameAs = contactChannels.filter((c) => ["linkedin", "github", "x", "telegram", "upwork"].includes(c.id)).map((c) => c.href);
+/** The verified Google Business Profile: a service-area business with no public address. */
+export const businessProfile = { label: "Google Business Profile", href: "https://www.google.com/maps?cid=10341393898216620942" } as const;
+
+/**
+ * Where clients are served locally: the home province plus the service areas the Business Profile lists
+ * (its Baliwag entry is inside Bulacan). Keep in step with the profile, since Google compares the two.
+ * Remote work across the Philippines and abroad is stated separately.
+ */
+export const serviceAreas = [
+  { name: "Bulacan", full: "Bulacan, Philippines" },
+  { name: "Pampanga", full: "Pampanga, Philippines" },
+  { name: "Metro Manila", full: "Metro Manila, Philippines" },
+  { name: "Subic", full: "Subic, Zambales, Philippines" },
+] as const;
+
+/** "Bulacan, Pampanga, Metro Manila and Subic", in the site's list style (no serial comma). */
+export const serviceAreaList = serviceAreas.map((a) => a.name).join(", ").replace(/, ([^,]+)$/, " and $1");
+
+export const sameAs = [...contactChannels.filter((c) => ["linkedin", "github", "x", "telegram", "upwork"].includes(c.id)).map((c) => c.href), businessProfile.href];
 
 export const primaryNav = [
   { href: "/", label: "Home" },

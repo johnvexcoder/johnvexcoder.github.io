@@ -1,170 +1,170 @@
 {
   "/": {
-    "hash": "db6dc90488e9086a",
-    "date": "2026-12-09"
+    "hash": "e7824417b7bb81c1",
+    "date": "2026-12-27"
   },
   "/about/": {
-    "hash": "00058a3d748120aa",
-    "date": "2026-12-09"
+    "hash": "00579841eeebacf8",
+    "date": "2026-12-27"
   },
   "/services/": {
-    "hash": "e1ff719a3bae3b74",
+    "hash": "bae36a185f3351c5",
     "date": "2026-12-27"
   },
   "/services/business-websites/": {
-    "hash": "f79f36002ebf2122",
+    "hash": "377d4f0668021e6a",
     "date": "2026-12-27"
   },
   "/services/website-redesign/": {
-    "hash": "58f213d9c30b3b82",
-    "date": "2026-12-09"
+    "hash": "fcaaa0ce43345476",
+    "date": "2026-12-27"
   },
   "/services/technical-seo/": {
-    "hash": "10dceba55aa6cd68",
-    "date": "2026-12-09"
+    "hash": "033b3592a7029c55",
+    "date": "2026-12-27"
   },
   "/services/cms-solutions/": {
-    "hash": "2d27252223f2965e",
-    "date": "2026-12-09"
+    "hash": "fc891f4208c0a8e2",
+    "date": "2026-12-27"
   },
   "/services/crm-development/": {
-    "hash": "55fb334ef3d0e3df",
-    "date": "2026-12-09"
+    "hash": "3e6e05c840d807ac",
+    "date": "2026-12-27"
   },
   "/services/admin-dashboard-development/": {
-    "hash": "da392f2c8a2e1b44",
+    "hash": "24a91f4b938a1415",
     "date": "2026-12-27"
   },
   "/services/portfolio-websites/": {
-    "hash": "a333ff075428a4c9",
+    "hash": "900c52cb3ad74608",
     "date": "2026-12-27"
   },
   "/services/booking-systems/": {
-    "hash": "6a340ea3b905d54c",
-    "date": "2026-12-09"
+    "hash": "2cc759051a9b450d",
+    "date": "2026-12-27"
   },
   "/services/custom-solutions/": {
-    "hash": "b78bb42a4330257f",
+    "hash": "2b552b76449452a1",
     "date": "2026-12-27"
   },
   "/projects/": {
-    "hash": "d1bf60f42f78018a",
-    "date": "2026-12-09"
+    "hash": "2981ce14b553e0b2",
+    "date": "2026-12-27"
   },
   "/projects/atlas-enterprise/": {
-    "hash": "0717592c0b65be16",
-    "date": "2026-12-09"
+    "hash": "8bc239aff2eb479a",
+    "date": "2026-12-27"
   },
   "/projects/homelab-os/": {
-    "hash": "9773ad1337d8c1dc",
-    "date": "2026-12-09"
+    "hash": "d50ac56be0b9901e",
+    "date": "2026-12-27"
   },
   "/projects/homelab-agent/": {
-    "hash": "3606ce84c91da24d",
-    "date": "2026-12-09"
+    "hash": "2ce6a93d97ae0ae1",
+    "date": "2026-12-27"
   },
   "/projects/compressme/": {
-    "hash": "f4b937755f105c06",
-    "date": "2026-12-09"
+    "hash": "20e9cac75aea9d67",
+    "date": "2026-12-27"
   },
   "/projects/jenica-portfolio/": {
-    "hash": "95bb2d3bf3f1dea1",
-    "date": "2026-12-09"
+    "hash": "0735ede3911edf4b",
+    "date": "2026-12-27"
   },
   "/projects/movieflix/": {
-    "hash": "502f6a2216ba1bc6",
-    "date": "2026-12-09"
+    "hash": "2655de234490cd55",
+    "date": "2026-12-27"
   },
   "/projects/donut-house/": {
-    "hash": "d2c79189d710100e",
-    "date": "2026-12-09"
+    "hash": "8f1af0c4814f9778",
+    "date": "2026-12-27"
   },
   "/projects/jaron-portfolio/": {
-    "hash": "104750f4657ca428",
-    "date": "2026-12-09"
+    "hash": "0bb1f142ffe3c95e",
+    "date": "2026-12-27"
   },
   "/projects/your-coffee/": {
-    "hash": "5081159bb5c63e1c",
-    "date": "2026-12-09"
+    "hash": "5cf8c4d026df8098",
+    "date": "2026-12-27"
   },
   "/projects/python-keybr/": {
-    "hash": "7383df13441c5bac",
-    "date": "2026-12-09"
+    "hash": "afd86088f423b05d",
+    "date": "2026-12-27"
   },
   "/projects/distrozsh/": {
-    "hash": "844f0b334737a0df",
-    "date": "2026-12-09"
+    "hash": "665d7e06b3114889",
+    "date": "2026-12-27"
   },
   "/projects/starbucks-portal/": {
-    "hash": "2c2cf110bb88c8fb",
-    "date": "2026-12-09"
+    "hash": "e21deaae6ee467e2",
+    "date": "2026-12-27"
   },
   "/projects/smart-expense/": {
-    "hash": "38eadfd47199cb68",
-    "date": "2026-12-09"
+    "hash": "d8f984a90fb083f6",
+    "date": "2026-12-27"
   },
   "/projects/monthsary/": {
-    "hash": "89a7666f5131e283",
-    "date": "2026-12-09"
+    "hash": "639f9182066abf3d",
+    "date": "2026-12-27"
   },
   "/projects/johnvex-winops/": {
-    "hash": "3b0f52ff296b5f38",
-    "date": "2026-12-09"
+    "hash": "6afb6735a6920377",
+    "date": "2026-12-27"
   },
   "/projects/jnglo/": {
-    "hash": "2bee3c32358b9bc1",
-    "date": "2026-12-09"
+    "hash": "bd090941c62407b5",
+    "date": "2026-12-27"
   },
   "/projects/arkosenyo/": {
-    "hash": "aeeb049774721fb4",
-    "date": "2026-12-09"
+    "hash": "2d614f9ca1dda860",
+    "date": "2026-12-27"
   },
   "/projects/taitechmarine/": {
-    "hash": "132de8704e87c4c4",
-    "date": "2026-12-09"
+    "hash": "8440c78b02dbf3dc",
+    "date": "2026-12-27"
   },
   "/projects/shoesonthego/": {
-    "hash": "24573775bc7989f0",
-    "date": "2026-12-09"
+    "hash": "286da472a8316096",
+    "date": "2026-12-27"
   },
   "/projects/archeon/": {
-    "hash": "31fe28fd3a1b9e27",
-    "date": "2026-12-09"
+    "hash": "f3806d6671ddff0a",
+    "date": "2026-12-27"
   },
   "/projects/bedrock/": {
-    "hash": "4cace627b66eb7f6",
-    "date": "2026-12-09"
+    "hash": "42683081834d956c",
+    "date": "2026-12-27"
   },
   "/projects/aurvel/": {
-    "hash": "9d8f49e8a957b3c2",
-    "date": "2026-12-09"
+    "hash": "57cbe4222e4e4962",
+    "date": "2026-12-27"
   },
   "/projects/rajt-marine-services/": {
-    "hash": "381617e68615de56",
-    "date": "2026-12-09"
+    "hash": "f7048cee1ff44f53",
+    "date": "2026-12-27"
   },
   "/projects/aurevia/": {
-    "hash": "5829de792fe63d72",
-    "date": "2026-12-09"
+    "hash": "28cfc3851fa897e0",
+    "date": "2026-12-27"
   },
   "/projects/voyara/": {
-    "hash": "40ea055e978d9aae",
-    "date": "2026-12-09"
+    "hash": "93bd692ef118210a",
+    "date": "2026-12-27"
   },
   "/projects/aurelia/": {
-    "hash": "fb333e1864aad1ef",
-    "date": "2026-12-09"
+    "hash": "b4457fdf419b4e5b",
+    "date": "2026-12-27"
   },
   "/contact/": {
-    "hash": "6b421591ecdedaeb",
-    "date": "2026-12-09"
+    "hash": "40fa48fdd22d6af8",
+    "date": "2026-12-27"
   },
   "/privacy-policy/": {
-    "hash": "002870106667e769",
-    "date": "2026-12-09"
+    "hash": "f9819a78667c25a0",
+    "date": "2026-12-27"
   },
   "/terms-and-conditions/": {
-    "hash": "bd59a0212fd6e443",
-    "date": "2026-12-09"
+    "hash": "b75dcbedb8b5e446",
+    "date": "2026-12-27"
   }
 }

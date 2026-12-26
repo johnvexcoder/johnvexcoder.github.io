@@ -1,5 +1,5 @@
 import { projects, services } from "@/lib/content";
-import { absoluteUrl, contactChannels, site } from "@/lib/site";
+import { absoluteUrl, businessProfile, contactChannels, serviceAreaList, site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -13,8 +13,9 @@ export function GET() {
     "## Identity",
     `- Name: ${site.person}. Professional name: ${site.name} (also written Johnvexcoder; handle johnvexcoder).`,
     "- Role: freelance full-stack web developer.",
-    "- Location: Bulacan, Philippines (UTC+8). Works remotely with businesses in the Philippines and teams abroad.",
+    `- Location: Bulacan, Philippines (UTC+8). Serves clients in ${serviceAreaList}, and works remotely with businesses across the Philippines and teams abroad.`,
     ...contactChannels.filter((c) => ["linkedin", "github", "x", "upwork"].includes(c.id)).map((c) => `- ${c.label}: ${c.href}`),
+    `- ${businessProfile.label}: ${businessProfile.href}`,
     "",
     "## Main pages",
     `- [Home](${absoluteUrl("/")})`,

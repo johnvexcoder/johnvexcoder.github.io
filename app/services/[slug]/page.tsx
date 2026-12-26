@@ -15,7 +15,7 @@ import ServiceIcon from "@/components/ui/ServiceIcon";
 import ProjectCard from "@/components/projects/ProjectCard";
 import ServiceScene from "@/components/services/Scenes";
 import { projectById, projectKind, projectsForService, serviceById, services } from "@/lib/content";
-import { absoluteUrl, contactHref } from "@/lib/site";
+import { absoluteUrl, contactHref, serviceAreas } from "@/lib/site";
 import { breadcrumbSchema, cardUrl, graph, pageMetadata, refs, webPageSchema } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -72,7 +72,7 @@ export default async function ServicePage({ params }: Params) {
             url: absoluteUrl(path),
             image: cardUrl(`service-${service.id}`),
             provider: refs.person,
-            areaServed: { "@type": "Country", name: "Philippines" },
+            areaServed: [...serviceAreas.map((a) => ({ "@type": "AdministrativeArea", name: a.full })), { "@type": "Country", name: "Philippines" }],
           },
           { "@type": "FAQPage", "@id": absoluteUrl(`${path}#faq`), mainEntity: service.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
         )}
