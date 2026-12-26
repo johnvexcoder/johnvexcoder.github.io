@@ -11,7 +11,7 @@ import Head from "@/components/ui/Head";
 import JsonLd from "@/components/ui/JsonLd";
 import ServiceIcon from "@/components/ui/ServiceIcon";
 import ServiceScene from "@/components/services/Scenes";
-import { services, servicesOverview, websiteCare } from "@/lib/content";
+import { projectById, projectKind, services, servicesOverview, websiteCare } from "@/lib/content";
 import { absoluteUrl, contactHref } from "@/lib/site";
 import { breadcrumbSchema, graph, pageMetadata, refs, webPageSchema } from "@/lib/seo";
 
@@ -38,7 +38,7 @@ export default function ServicesPage() {
         <div className="wrap page-split">
           <div className="page-split__copy">
             <Crumbs trail={trail} />
-            <h1>{servicesOverview.headline}</h1>
+            <h1>{servicesOverview.pageHeadline}</h1>
             <p className="lede">Web development services for businesses in the Philippines and remote teams: new websites, redesigns, technical SEO, and the content, customer and operations systems behind them.</p>
             <div className="actions">
               <Link href={contactHref()} className="btn btn--primary" data-ev="service_inquiry_click" data-ev-service_id="overview" data-ev-location="services-hero">
@@ -55,6 +55,46 @@ export default function ServicesPage() {
           </div>
         </div>
       </header>
+
+      <section className="section section--tight" id="start-here" aria-labelledby="start-here-title">
+        <div className="wrap">
+          <Head label="Start here" title="Which service fits your situation?" id="start-here-title" split>
+            <p>{servicesOverview.startHere}</p>
+          </Head>
+          <ul className="svc-fit">
+            {services.map((service) => (
+              <li key={service.id} className="svc-fit__row">
+                <p className="svc-fit__situation">{service.situation}</p>
+                <p className="svc-fit__service">
+                  <A href={`/services/${service.id}/`} data-ev="service_explore" data-ev-service_id={service.id} data-ev-location="services-fit">
+                    <ServiceIcon id={service.id} size={18} />
+                    {service.name}
+                  </A>
+                </p>
+                <p className="svc-fit__proof">
+                  <span className="svc-fit__label">Shown in</span>
+                  {service.projectIds.length > 0 ? (
+                    service.projectIds.map((id, n) => {
+                      const project = projectById(id)!;
+                      return (
+                        <span key={id}>
+                          {n > 0 && ", "}
+                          <A href={`/projects/${id}/`} data-ev="project_explore" data-ev-project={id} data-ev-action="case-study" data-ev-location="services-fit">
+                            {project.name}
+                          </A>{" "}
+                          <span className="svc-fit__kind">({projectKind(project).toLowerCase()})</span>
+                        </span>
+                      );
+                    })
+                  ) : (
+                    <span>this portfolio, which publishes its own checks</span>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="section section--tight" id="all-services" aria-labelledby="all-services-title">
         <div className="wrap">

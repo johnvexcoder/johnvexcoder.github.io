@@ -14,7 +14,7 @@ import JsonLd from "@/components/ui/JsonLd";
 import ServiceIcon from "@/components/ui/ServiceIcon";
 import ProjectCard from "@/components/projects/ProjectCard";
 import ServiceScene from "@/components/services/Scenes";
-import { projectById, serviceById, services } from "@/lib/content";
+import { projectById, projectKind, projectsForService, serviceById, services } from "@/lib/content";
 import { absoluteUrl, contactHref } from "@/lib/site";
 import { breadcrumbSchema, cardUrl, graph, pageMetadata, refs, webPageSchema } from "@/lib/seo";
 
@@ -52,6 +52,8 @@ export default async function ServicePage({ params }: Params) {
     { name: service.name, path },
   ];
   const work = service.projectIds.map((id) => projectById(id)!);
+  /** Other case studies tagged with this service, so every related project is reachable from its service page. */
+  const moreWork = projectsForService(service.id).filter((project) => !service.projectIds.includes(project.id));
   const others = services.filter((item) => item.id !== service.id);
   const end = closing[service.id];
 
@@ -198,6 +200,21 @@ export default async function ServicePage({ params }: Params) {
               Browse all projects
               <ArrowUpRight size={16} aria-hidden="true" />
             </A>
+          )}
+          {moreWork.length > 0 && (
+            <div className="svc-more-work">
+              <h3>More projects in this area</h3>
+              <ul>
+                {moreWork.map((project) => (
+                  <li key={project.id}>
+                    <A href={`/projects/${project.id}/`} data-ev="project_explore" data-ev-project={project.id} data-ev-action="case-study" data-ev-location="service-more">
+                      {project.name}
+                    </A>
+                    <span>{projectKind(project)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </div>
       </section>
