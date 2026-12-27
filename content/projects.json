@@ -13,7 +13,7 @@
     "openSource": false,
     "summary": "An interactive, browser-local enterprise operations demonstration across five fictional industries.",
     "description": "Atlas Enterprise extends the earlier Voyara Operations concept into a multi-industry software demonstration. Company workspaces connect customer records, sales, operational activity and reporting using fictional data saved in the browser.",
-    "metaDescription": "Atlas Enterprise is a browser-local operations simulation with five fictional industries, CRM, reporting and event history. Explore its implementation and limits.",
+    "metaDescription": "Atlas Enterprise is a browser-local operations simulation with five fictional industries, CRM, reporting and event history. See how it works and its limits.",
     "facts": [
       "Five fictional industries",
       "Saved local event journals",

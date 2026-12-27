@@ -26,7 +26,7 @@ test("every project and service has its own description for search", () => {
   const described = [...projects.map((p) => [p.id, p.metaDescription]), ...services.map((s) => [s.id, s.description])];
   for (const [id, description] of described) {
     assert.ok(description?.trim(), `${id}: description`);
-    assert.ok(description.length >= 70 && description.length <= 165, `${id}: description is ${description.length} characters`);
+    assert.ok(description.length >= 70 && description.length <= 160, `${id}: description is ${description.length} characters`);
   }
   assert.ok(unique(described.map(([, description]) => description)), "descriptions are unique");
   assert.ok(unique(services.map((s) => s.title)), "service titles are unique");

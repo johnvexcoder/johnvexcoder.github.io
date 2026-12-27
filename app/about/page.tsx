@@ -18,7 +18,7 @@ import { breadcrumbSchema, graph, pageMetadata, personSchema, refs, webPageSchem
 import { absoluteUrl } from "@/lib/site";
 
 const title = "John Angelo De Joya (J0hnvexcoder) | Web Developer, Bulacan";
-const description = "John Angelo De Joya (J0hnvexcoder, Johnvexcoder) is a freelance full-stack web developer in Bulacan, Philippines. Experience, training and the story behind the name.";
+const description = "John Angelo De Joya (J0hnvexcoder, Johnvexcoder) is a freelance web developer in Bulacan, Philippines. Experience, training and the story behind the name.";
 const trail = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about/" },

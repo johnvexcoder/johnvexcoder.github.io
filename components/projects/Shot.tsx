@@ -6,7 +6,8 @@ type Props = { project: Project; index?: number; sizes: string; maxWidth?: numbe
 
 /**
  * A project's visual in a browser-style frame: the real screenshot (travelling when it is a full page),
- * or an original conceptual diagram when no screenshot is published for that project.
+ * or an original conceptual diagram when no screenshot is published for that project. Screenshots always carry
+ * their alternative text; `decorative` hides only the diagram, whose drawing says nothing the card does not.
  */
 export default function Shot({ project, index = 0, sizes, maxWidth = Infinity, priority, compact, decorative, natural }: Props) {
   const shot = project.shots[index];
@@ -20,7 +21,7 @@ export default function Shot({ project, index = 0, sizes, maxWidth = Infinity, p
     const ratio = entry.height! / entry.width!;
     // Logo-like artwork is shown whole; wide screenshots fill the frame; anything taller travels.
     const fit = entry.width! <= 512 ? "contain" : ratio <= 0.66 || (natural && entry.kind !== "fullpage") ? "cover" : "scroll";
-    body = <ScrollPreview variants={variants} width={entry.width!} height={entry.height!} alt={decorative ? "" : shot.alt} sizes={sizes} priority={priority} fit={fit} />;
+    body = <ScrollPreview variants={variants} width={entry.width!} height={entry.height!} alt={shot.alt} sizes={sizes} priority={priority} fit={fit} />;
   } else if (hasDiagram(project.id)) {
     body = (
       <div className="shot__view shot__view--diagram">

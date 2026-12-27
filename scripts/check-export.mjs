@@ -40,7 +40,7 @@ for (const route of canonicalRoutes) {
   if (!description) fail(`${route}: no meta description`);
   else if (descriptions.has(description)) fail(`${route}: description duplicates ${descriptions.get(description)}`);
   else descriptions.set(description, route);
-  if (description && (description.length < 70 || description.length > 170)) fail(`${route}: description is ${description.length} characters`);
+  if (description && (description.length < 70 || description.length > 160)) fail(`${route}: description is ${description.length} characters`);
   if (canonical !== origin + route) fail(`${route}: canonical is ${canonical}`);
   if (indexable && /noindex/.test(robots)) fail(`${route}: noindex in a production build`);
   if (!indexable && !/noindex/.test(robots)) fail(`${route}: preview build is indexable`);
@@ -54,6 +54,7 @@ for (const route of canonicalRoutes) {
   if (image && !image.startsWith(origin + "/")) fail(`${route}: og:image is not an absolute address on this site`);
   for (const tag of (html.match(/<main\b[\s\S]*<\/main>/)?.[0] ?? "").match(/<img\b[^>]*>/g) ?? []) {
     if (!/\salt="/.test(tag)) fail(`${route}: image without an alt attribute: ${tag.slice(0, 80)}`);
+    if (/\ssrc="\/media\/projects\//.test(tag) && /\salt=""/.test(tag)) fail(`${route}: project photo with empty alternative text: ${tag.slice(0, 120)}`);
     if (!/\swidth="/.test(tag) || !/\sheight="/.test(tag)) fail(`${route}: image without dimensions: ${tag.slice(0, 80)}`);
   }
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];

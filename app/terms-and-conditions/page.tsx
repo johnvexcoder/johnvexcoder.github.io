@@ -8,7 +8,7 @@ import { profile } from "@/lib/content";
 import { breadcrumbSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const title = "Terms & Conditions — J0hnvexcoder";
-const description = "Terms for using the J0hnvexcoder portfolio: what the site is for, project previews and demos, intellectual property, contact and review forms, and external links.";
+const description = "Terms for using the J0hnvexcoder portfolio: what the site is for, project demos, intellectual property, contact and review forms, and external links.";
 const trail = [
   { name: "Home", path: "/" },
   { name: "Terms & Conditions", path: "/terms-and-conditions/" },

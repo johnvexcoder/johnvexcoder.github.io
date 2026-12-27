@@ -21,7 +21,7 @@ import { graph, pageMetadata, personSchema, refs, webPageSchema, websiteSchema }
 
 const title = "Freelance Web Developer Philippines | J0hnvexcoder";
 const description =
-  "John Angelo De Joya (J0hnvexcoder) is a freelance full-stack web developer in Bulacan, Philippines, building websites, web applications and the Linux systems behind them.";
+  "John Angelo De Joya (J0hnvexcoder) is a freelance full-stack web developer in Bulacan, Philippines, building websites, web apps and Linux systems.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/", card: "home" });
 
