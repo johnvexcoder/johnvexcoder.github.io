@@ -54,6 +54,16 @@ test("a page view waits for a title that is present and belongs to the new page"
   assert.equal(titleReady("Home | J0hnvexcoder", ""), true);
 });
 
+test("a page view is not sent with the title of the page the visit started on", () => {
+  // Regression: the server-rendered title of the first page stays in the document. Between the old page's title
+  // being removed and the new one being added, document.title is briefly that first title again.
+  const home = "Home | J0hnvexcoder", services = "Services | J0hnvexcoder";
+  assert.equal(titleReady(home, services, home), false);
+  assert.equal(titleReady("About | J0hnvexcoder", services, home), true);
+  // Going back to the first page: its own title is the right one, so no entry title is passed.
+  assert.equal(titleReady(home, services), true);
+});
+
 test("intent and confirmed delivery are separate events, and both say which form", () => {
   assert.deepEqual(sanitizeEvent("contact_form_start", { form_source: "contact-page", form_type: "project-inquiry", message: "hi" }), { form_source: "contact-page", form_type: "project-inquiry" });
   assert.deepEqual(sanitizeEvent("contact_submission_success", { form_source: "home-quick", form_type: "quick-contact" }), { form_source: "home-quick", form_type: "quick-contact" });

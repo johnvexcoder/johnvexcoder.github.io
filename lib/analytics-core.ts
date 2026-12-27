@@ -43,10 +43,12 @@ export function sanitizePath(pathname: string, known: readonly string[]) {
 
 /**
  * After a client-side navigation the framework swaps the document title a moment after the route changes,
- * and for an instant there may be none. A page view waits for a title that is present and new; a full page
- * load already has its title, and two pages that share one fall back to a short timeout.
+ * and for an instant there may be none, or the title of the page the visit started on: that one is part of
+ * the server-rendered document and shows through whenever no newer title is in place. A page view waits for
+ * a title that is present, new and not that first one (`entry`, omitted when the visitor is back on that
+ * page). A full page load already has its title, and two pages that share one fall back to a short timeout.
  */
-export const titleReady = (current: string, previous: string) => current.trim() !== "" && current !== previous;
+export const titleReady = (current: string, previous: string, entry = "") => current.trim() !== "" && current !== previous && current !== entry;
 export const TITLE_WAIT_MS = 1500;
 
 export const ownedCookie = (name: string, prefix: string, measurementId: string) =>

@@ -13,6 +13,8 @@ let initialized = false;
 let lastPath: string | null = null;
 let lastLocation: string | null = null;
 let lastTitle = "";
+/** The page this document was loaded on. Its title stays in the document for the whole visit. */
+let entry: { path: string; title: string } | null = null;
 /** A page view still waiting for its title; calling it sends it now. */
 let pending: (() => void) | null = null;
 const listeners = new Set<() => void>();
@@ -83,6 +85,8 @@ export function setConsent(value: Consent) {
  * previous page as the referrer; gtag would otherwise repeat the referrer of the first page load.
  */
 export function trackPageView(pathname: string, knownRoutes: readonly string[]) {
+  // Recorded before the consent check: a visitor may accept only after moving to another page.
+  entry ??= { path: pathname, title: document.title };
   if (getConsent() !== "granted") return;
   start();
   if (!initialized || pathname === lastPath) return;
@@ -92,6 +96,8 @@ export function trackPageView(pathname: string, knownRoutes: readonly string[]) 
   const location = `${integrations.gaOrigin}${path}`;
   const referrer = lastLocation;
   const previousTitle = lastTitle;
+  const entryTitle = pathname === entry.path ? "" : entry.title;
+  const ready = () => titleReady(document.title, previousTitle, entryTitle);
   lastLocation = location;
 
   let observer: MutationObserver | null = null;
@@ -105,9 +111,9 @@ export function trackPageView(pathname: string, knownRoutes: readonly string[]) 
     lastTitle = title;
     window.gtag?.("event", "page_view", { page_location: location, page_title: title, ...(referrer ? { page_referrer: referrer } : {}), send_to: ID });
   };
-  if (path === "/404/" || titleReady(document.title, previousTitle)) return send();
+  if (path === "/404/" || ready()) return send();
   pending = send;
-  observer = new MutationObserver(() => titleReady(document.title, previousTitle) && send());
+  observer = new MutationObserver(() => ready() && send());
   observer.observe(document.head, { childList: true, subtree: true, characterData: true });
   timer = setTimeout(send, TITLE_WAIT_MS);
 }
