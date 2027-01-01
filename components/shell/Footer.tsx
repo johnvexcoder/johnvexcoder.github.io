@@ -2,9 +2,10 @@ import { ArrowUpRight } from "lucide-react";
 import A from "@/components/ui/A";
 import { services } from "@/lib/content";
 import { contactChannels, site } from "@/lib/site";
+import CopyrightYear from "./CopyrightYear";
 import FooterActions from "./FooterActions";
 
-const year = new Date().getFullYear();
+const builtYear = new Date().getFullYear();
 
 /** Decorative trace pattern along the top edge. Three signals run while the footer is on screen. */
 function Circuit() {
@@ -87,7 +88,9 @@ export default function Footer() {
       </div>
 
       <div className="wrap foot__base">
-        <p>© {year} {site.person}</p>
+        <p>
+          © <CopyrightYear built={builtYear} /> {site.name}
+        </p>
         <ul className="foot__utils">
           <li>
             <A href="/privacy-policy/" className="foot__util">Privacy Policy</A>

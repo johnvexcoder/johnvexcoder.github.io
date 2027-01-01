@@ -98,6 +98,16 @@ test("the review form is reachable only from the footer", async ({ page }) => {
   await expect(page.getByRole("main").getByRole("link", { name: /review/i })).toHaveCount(0);
 });
 
+test("the footer copyright names J0hnvexcoder and moves to the new year without a deploy", async ({ page }) => {
+  const line = page.locator("footer .foot__base > p");
+  const now = new Date().getFullYear();
+  await page.goto("/");
+  await expect(line).toHaveText(`© ${now} J0hnvexcoder`);
+  await page.clock.setFixedTime(new Date(now + 1, 5, 15));
+  await page.reload();
+  await expect(line).toHaveText(`© ${now + 1} J0hnvexcoder`);
+});
+
 test("the site is dark only, with no theme switch", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
