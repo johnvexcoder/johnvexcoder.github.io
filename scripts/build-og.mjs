@@ -14,6 +14,7 @@ if (!existsSync(out)) {
   process.exit(1);
 }
 const only = process.argv.slice(2);
+const brand = JSON.parse(readFileSync(join(root, "lib/brand-mark.json"), "utf8"));
 const media = JSON.parse(readFileSync(join(root, "content/generated/media.json"), "utf8")).images;
 const target = join(root, "public/og");
 mkdirSync(target, { recursive: true });
@@ -50,8 +51,8 @@ body{width:1200px;height:630px;overflow:hidden;background:#080c14;color:#e6ecf5;
 .glow{position:absolute;right:-120px;top:-80px;width:760px;height:760px;background:radial-gradient(closest-side,rgba(118,183,255,.2),transparent)}
 .copy{position:absolute;left:64px;top:56px;bottom:56px;width:540px;display:flex;flex-direction:column}
 .copy--wide{width:820px}
-.brand{display:flex;align-items:center;gap:14px;font-family:Sora;font-weight:600;font-size:26px;letter-spacing:-.02em}
-.brand i{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid rgba(118,183,255,.5);border-radius:11px;background:#111b2b;color:#76b7ff;font-style:normal;font-size:24px}
+.brand{display:flex;align-items:center;gap:14px;height:44px;font-family:Sora;font-weight:600;font-size:26px;letter-spacing:-.02em}
+.brand svg{display:block;width:50px;overflow:visible}
 .brand b{font-weight:600}.brand b span{color:#76b7ff}
 .kicker{margin-top:auto;color:#76b7ff;font-size:24px;font-weight:500}
 h1{margin-top:14px;font-family:Sora;font-weight:600;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
@@ -80,13 +81,14 @@ h1{margin-top:14px;font-family:Sora;font-weight:600;letter-spacing:-.035em;line-
 const size = (title) => (title.length <= 16 ? 78 : title.length <= 26 ? 66 : title.length <= 38 ? 56 : title.length <= 52 ? 48 : 42);
 const frame = (inner, cls = "") => `<div class="frame ${cls}"><div class="frame__bar"><i></i><i></i><i></i></div>${inner}</div>`;
 const shot = (src, fit) => `<div class="frame__view${fit ? " frame__view--fit" : ""}"><img src="${src}" alt=""></div>`;
+const logo = `<svg viewBox="${brand.viewBox}"><path fill="#e6ecf5" d="${brand.brackets}"/><path fill="none" stroke="#76b7ff" stroke-width="${brand.width}" stroke-linecap="round" d="${brand.slash}"/></svg>`;
 const traces = `<svg class="traces" viewBox="0 0 520 630"><path d="M520 120H360l-40 40H180"/><path d="M520 330H400l-46 46H250v90"/><path d="M520 520H420l-36-36H300"/><path class="hot" d="M360 120l-40 40H250"/><circle cx="180" cy="160" r="6"/><circle cx="250" cy="466" r="6"/><circle cx="300" cy="484" r="6"/></svg>`;
 
 function page({ kicker, title, sub, path, visual, wide }) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css}</style></head><body>
 <div class="glow"></div><div class="grid"></div>${visual}
 <div class="copy${wide ? " copy--wide" : ""}">
-<div class="brand"><i>J</i><b>J<span>0</span>hnvexcoder</b></div>
+<div class="brand">${logo}<b>J<span>0</span>hnvexcoder</b></div>
 <p class="kicker">${escapeHtml(kicker)}</p>
 <h1 style="font-size:${size(title)}px">${escapeHtml(title)}</h1>
 ${sub ? `<p class="sub">${escapeHtml(sub)}</p>` : ""}

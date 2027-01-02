@@ -146,8 +146,8 @@ write("testimonials.json", read("testimonials.json").map((t, i) => {
 copy("public/source/me/portrait.webp", "assets/masters/person/portrait.webp");
 copy("public/source/me/john_aboutme.png", "assets/masters/person/desk.png");
 copy("public/source/do/djing.jpg", "assets/masters/person/djing.jpg");
-for (const f of ["favicon.ico", "apple-touch-icon.png", "google1c03abb64b8da92a.html", "John Angelo De Joya - Johnvexcoder.pdf"]) copy("public/" + f, "public/" + f);
-copy("app/icon.svg", "public/icon.svg");
+for (const f of ["google1c03abb64b8da92a.html", "John Angelo De Joya - Johnvexcoder.pdf"]) copy("public/" + f, "public/" + f);
+// The site icons are not copied from v2 any more: tools/build-brand.mjs makes them from the current logo.
 import { readdirSync } from "node:fs";
 for (const f of readdirSync(join(SRC, "public/icons/skills"))) copy(`public/icons/skills/${f}`, `assets/icons/${f}`);
 for (const f of ["Devicon.txt", "Lucide.txt", "OpenCode.txt", "Simple-Icons.txt"]) copy(`public/licenses/${f}`, `public/licenses/${f}`);

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import A from "@/components/ui/A";
+import BrandMark from "@/components/ui/BrandMark";
 import ServiceIcon from "@/components/ui/ServiceIcon";
 
 type Item = { id: string; name: string };
@@ -73,7 +74,7 @@ export default function Header({ services }: { services: Item[] }) {
     <header className="site-header" ref={header} data-open={menu || panel ? "" : undefined}>
       <div className="site-header__bar">
         <Link href="/" className="brand">
-          <span className="brand__mark" aria-hidden="true">J</span>
+          <BrandMark />
           <span className="brand__word">
             J<b>0</b>hnvexcoder
           </span>

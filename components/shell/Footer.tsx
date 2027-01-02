@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import A from "@/components/ui/A";
+import BrandMark from "@/components/ui/BrandMark";
 import { services } from "@/lib/content";
 import { contactChannels, site } from "@/lib/site";
 import CopyrightYear from "./CopyrightYear";
@@ -36,7 +37,7 @@ export default function Footer() {
       <div className="wrap foot__grid">
         <div className="foot__brand">
           <p className="brand brand--foot">
-            <span className="brand__mark" aria-hidden="true">J</span>
+            <BrandMark />
             <span className="brand__word">
               J<b>0</b>hnvexcoder
             </span>

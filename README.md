@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-on-dark.svg">
+  <img src="assets/brand/logo-on-light.svg" width="96" alt="J0hnvexcoder logo: a code symbol drawn as one continuous line">
+</picture>
+
 # J0hnvexcoder — portfolio
 
 The portfolio of John Angelo De Joya, a freelance full-stack web developer in Bulacan, Philippines.
@@ -58,13 +63,27 @@ npm run test:e2e
 | `app/` | Pages and routes |
 | `components/` | Interface pieces, grouped by page |
 | `content/` | Projects, services and profile as JSON. Edit text here |
-| `assets/` | Original images; smaller versions are generated at build time |
+| `assets/` | Original images; smaller versions are generated at build time. The logo files are in `assets/brand/` |
 | `styles/` | Tokens and stylesheets |
 | `lib/` | Site settings, metadata, structured data, analytics, validation |
 | `scripts/` | Build steps and the export checks |
 | `tests/` | Unit and browser tests |
+| `tools/` | Scripts run by hand, such as the one that makes the logo files |
 
 After changing content, build locally and commit `content/lastmod.json` with your change: it records the day each page last changed, and the sitemap reads it.
+
+## Logo
+
+The logo is the code symbol `</>` drawn as one continuous line. Its shape is stored once, in `lib/brand-mark.json`, and the header, footer, site icons and link preview images all use it. After changing it:
+
+```bash
+node tools/build-brand.mjs
+npm run build
+npm run og
+npm run build
+```
+
+The first command writes the site icons and the files in `assets/brand/`. `npm run og` redraws the preview images shown when a page is shared.
 
 ## Publish
 

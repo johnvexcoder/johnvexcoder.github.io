@@ -22,10 +22,10 @@ export const metadata: Metadata = {
   creator: site.person,
   publisher: site.person,
   formatDetection: { telephone: false, email: false, address: false },
-  // The original "J" mark, unchanged: the same three files the previous site served.
+  // The logo on a navy tile. All three files are made by tools/build-brand.mjs.
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
       { url: "/icon.svg", type: "image/svg+xml" },
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],

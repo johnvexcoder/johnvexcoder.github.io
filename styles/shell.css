@@ -42,18 +42,19 @@
   color: var(--text);
 }
 .brand__mark {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  background: linear-gradient(160deg, rgba(118, 183, 255, 0.16), rgba(118, 183, 255, 0.02));
-  color: var(--blue);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 1;
+  display: block;
+  flex: none;
+  width: 34px;
+  height: auto;
+  overflow: visible;
+}
+.brand__brackets {
+  fill: var(--text);
+}
+.brand__slash {
+  fill: none;
+  stroke: var(--blue);
+  stroke-linecap: round;
 }
 .brand__word {
   font-family: var(--font-display);
